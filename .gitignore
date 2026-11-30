@@ -1,0 +1,11 @@
+# Publish only the site: ignore everything, then allow what it uses
+/*
+!/.gitignore
+!/index.html
+!/serve.mjs
+!/assets/
+
+.DS_Store
+# earlier hero versions, not used by the page
+/assets/hero-ivan*
+/assets/hero-motion*
