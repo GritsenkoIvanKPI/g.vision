@@ -711,23 +711,65 @@
   @media (min-width: 640px) { .vr { --d: 33vw; } }
   @media (min-width: 1024px) { .vr { --d: min(20.4vw, 400px); } }
 
-  /* ---------- FAQ ---------- */
-  .faq-grid { display: grid; gap: var(--s3); }
-  @media (min-width: 1024px) { .faq-grid { grid-template-columns: 1fr 1fr; } .faq-grid .display { position: sticky; top: 140px; align-self: start; } }
-  .faq-side p { margin: var(--s4) 0 var(--s3); max-width: 420px; }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary {
-    list-style: none; cursor: pointer; display: flex; gap: 22px; align-items: flex-start; padding: 22px 0;
-    font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -0.01em; border-radius: 4px; transition: transform .4s var(--spring);
+  /* ---------- FAQ: categories + accordion cards ---------- */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  @media (min-width: 1024px) { .faq-grid { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); column-gap: var(--s7); align-items: start; } .faq-side { position: sticky; top: calc(var(--header-h) + 32px); } }
+  .faq-lead { margin: var(--s3) 0 0; max-width: 420px; font-size: 17px; line-height: 1.7; color: var(--mute-2); }
+  .faq-tabs { margin-top: var(--s4); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 1024px) { .faq-tabs { margin-top: var(--s5); grid-template-columns: 1fr; gap: 6px; } }
+  .faq-tab {
+    position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: transparent; color: var(--white); font: inherit; font-size: 15px; line-height: 1.25; text-align: left; cursor: pointer;
+    transition: transform .5s var(--spring);
   }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary:hover { transform: translateX(4px); }
-  .faq summary:active { transform: translateX(2px); }
-  .faq summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
-  .faq summary .plus { flex: none; width: 24px; height: 24px; margin-top: 3px; color: var(--accent-2); transition: transform .5s var(--spring); }
-  .faq details[open] summary .plus { transform: rotate(45deg); }
-  .faq .answer { padding: 0 0 22px 46px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.8); max-width: 600px; }
-  .faq details[open] .answer { animation: fade-up .5s var(--ease-out) both; }
+  .faq-tab::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--surface); opacity: 0; transition: opacity .3s var(--ease-out); }
+  .faq-tab .ti { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,.06); color: var(--accent-2); transition: transform .6s var(--spring); }
+  .faq-tab .ti svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .faq-tab .tc { display: none; margin-left: auto; padding-left: 12px; font-size: 13px; color: var(--mute-2); font-variant-numeric: tabular-nums; }
+  .faq-tab:hover::before { opacity: .6; }
+  .faq-tab:hover .ti { transform: rotate(-8deg) scale(1.06); }
+  .faq-tab:active { transform: scale(.97); }
+  .faq-tab:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .faq-tab[aria-selected="true"] { border-color: var(--accent); color: var(--on-accent); box-shadow: 0 14px 30px -18px rgba(245,234,2,.55); }
+  .faq-tab[aria-selected="true"]::before { opacity: 1; background: var(--accent); }
+  .faq-tab[aria-selected="true"] .ti { background: rgba(17,17,19,.1); color: var(--on-accent); }
+  .faq-tab[aria-selected="true"] .tc { color: rgba(17,17,19,.6); }
+  @media (min-width: 1024px) { .faq-tab { min-height: 60px; padding: 0 18px 0 14px; gap: 12px; font-size: 17px; white-space: nowrap; } .faq-tab .tc { display: block; } .faq-tab:hover { transform: translateX(4px); } .faq-tab:active { transform: translateX(2px) scale(.99); } }
+  .faq-ask { display: none; }
+  @media (min-width: 1024px) {
+    .faq-ask { display: grid; gap: 14px; margin-top: var(--s5); padding: var(--s4); border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04); }
+    .faq-ask b { font-family: var(--f-display); font-size: 19px; letter-spacing: -0.02em; }
+    .faq-ask p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute-2); }
+    .faq-ask .btn { justify-self: start; }
+  }
+  .faq-panel { display: grid; gap: 10px; }
+  .faq-panel[hidden] { display: none; }
+  .faq-panel.is-in { animation: fade-up .5s var(--ease-out) both; }
+  .faq-item {
+    position: relative; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04); transition: transform .5s var(--spring);
+  }
+  .faq-item::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 1px solid rgba(245,234,2,.45); box-shadow: 0 30px 60px -36px rgba(0,0,0,.9), 0 0 0 4px rgba(245,234,2,.05); opacity: 0; transition: opacity .35s var(--ease-out); }
+  .faq-item[open]::after { opacity: 1; }
+  .faq-item summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--s3); padding: 20px 20px 20px 22px; border-radius: inherit;
+    font-family: var(--f-display); font-weight: 600; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; letter-spacing: -0.015em; color: var(--white);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .faq-item:not([open]):hover { transform: translateY(-2px); }
+  .faq-item:active { transform: scale(.995); }
+  .faq-item .tg { flex: none; margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); color: var(--white); transition: transform .6s var(--spring); }
+  .faq-item .tg svg { width: 16px; height: 16px; transition: transform .6s var(--spring); }
+  .faq-item summary:hover .tg { transform: scale(1.06); }
+  .faq-item[open] .tg svg { transform: rotate(45deg); }
+  .faq-item[open] .tg { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .faq-item .answer { padding: 0 22px 22px; max-width: 640px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.72); }
+  .faq-item .answer b { color: var(--white); font-weight: 500; }
+  .faq-item[open] .answer { animation: fade-up .5s var(--ease-out) both; }
+  @media (min-width: 640px) { .faq-item summary { padding: 24px 24px 24px 28px; } .faq-item .answer { padding: 0 28px 26px; font-size: 17px; } }
+  .faq-more { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; color: var(--mute-2); }
+  @media (min-width: 1024px) { .faq-more { display: none; } }
 
   /* ---------- Final CTA ---------- */
   .contact-grid { margin-top: var(--head); display: grid; gap: var(--block); }
@@ -884,6 +926,10 @@
   <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-q-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></symbol>
+  <symbol id="i-q-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-q-result" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></symbol>
+  <symbol id="i-q-own" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 2v20M2 12h20"/></symbol>
   <symbol id="i-plus-b" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="4.5" d="M12 2v20M2 12h20"/></symbol>
   <symbol id="i-ne" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M6 18 18 6M8 6h10v10"/></symbol>
@@ -1312,40 +1358,107 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq" class="section band-black wrap">
+<section id="faq" class="section band-black wrap" aria-labelledby="faq-title">
   <div class="faq-grid">
     <div class="faq-side">
-      <h2 class="display display--xl reveal">FAQ</h2>
+      <h2 id="faq-title" class="display display--xl reveal">Відповідаємо<br><em class="hl">чесно</em></h2>
+      <p class="faq-lead reveal d1">Зібрали питання, які нам ставлять перед стартом найчастіше. Оберіть тему, яка вас хвилює.</p>
+      <div class="faq-tabs reveal d1" role="tablist" aria-label="Теми питань">
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-pay" aria-controls="faq-p-pay" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true"><svg><use href="#i-q-pay"/></svg></span>Оплата і ризики<span class="tc" aria-hidden="true">5</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-time" aria-controls="faq-p-time" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-time"/></svg></span>Терміни і процес<span class="tc" aria-hidden="true">4</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-result" aria-controls="faq-p-result" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-result"/></svg></span>Результат<span class="tc" aria-hidden="true">4</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-own" aria-controls="faq-p-own" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-own"/></svg></span>Доступи і підтримка<span class="tc" aria-hidden="true">5</span></button>
+      </div>
+      <div class="faq-ask reveal d2">
+        <b>Не знайшли свого питання?</b>
+        <p>Напишіть нам у Telegram, відповімо протягом 10 хвилин у робочий час.</p>
+        <a class="btn btn--white btn--sm" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-tg"/></svg>Поставити питання</a>
+      </div>
     </div>
-    <div class="faq reveal d1">
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки коштує сайт?</summary>
-        <div class="answer">Вартість залежить від типу сайту, обсягу й функцій. Розкажіть про бізнес: за добу безкоштовно зробимо перший екран і назвемо суму саме для вашого проєкту.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки часу займає розробка?</summary>
-        <div class="answer">Лендинг — 3 дні, багатосторінковий сайт — 10–20 днів, інтернет-магазин — від 1 місяця, редизайн — за домовленістю. Термін залежить від обсягу й від того, як швидко ви погоджуєте етапи.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки правок входить у вартість?</summary>
-        <div class="answer">Кількість раундів правок узгоджуємо до старту. Структуру, тексти й дизайн погоджуємо з вами по черзі, тож помилка не доїде до готового сайту.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Чи пишете ви тексти?</summary>
-        <div class="answer">Так, тексти входять у роботу під ключ: заголовки, описи послуг, заклики до дії. Від вас потрібні факти про бізнес і погодження.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>На чому ви робите сайти?</summary>
-        <div class="answer">На Webflow, WordPress/WooCommerce або власному коді. Обираємо під вашу задачу й бюджет і пояснюємо вибір простими словами. Змінювати тексти й фото зможете самі.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Що з хостингом і доменом?</summary>
-        <div class="answer">Допоможемо зареєструвати домен і налаштуємо хостинг. Оплачуються вони окремо, суму підкажемо під ваш проєкт.</div>
-      </details>
-      <details>
-        <summary><svg class="plus"><use href="#i-plus"/></svg>Як проходить оплата?</summary>
-        <div class="answer">Перший екран робимо безкоштовно, без передоплати. Сподобається, працюємо далі за договором і поетапно: ви бачите результат етапу й рухаєтеся далі. Після запуску всі доступи ваші.</div>
-      </details>
+    <div class="faq reveal d2">
+      <div class="faq-panel" role="tabpanel" id="faq-p-pay" aria-labelledby="faq-tab-pay">
+        <details class="faq-item" open>
+          <summary>Що, якщо перший екран мені не сподобається?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Нічого не платите і нічого не винні. Перший екран ми робимо безкоштовно саме для того, щоб ви оцінили наш підхід ще до будь-яких витрат. Можемо доопрацювати його за вашими коментарями або просто чесно розійтися.</div>
+        </details>
+        <details class="faq-item">
+          <summary>У чому підвох із безкоштовним першим екраном?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Підвоху немає. Нам простіше домовитися, коли ви бачите результат, а не обіцянки. Вам простіше обрати підрядника, коли видно, як він думає про ваш бізнес. Тому ризик на старті беремо на себе.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Скільки коштує сайт повністю?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Залежить від типу сайту, кількості сторінок і функцій. Точну суму називаємо після першої розмови і фіксуємо в договорі до старту робіт, тож вона не росте по ходу проєкту.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Як проходить оплата?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Без передоплати на старті. Далі працюємо за договором і платите поетапно: бачите результат етапу, погоджуєте і тільки тоді рухаємося далі. Ви не платите за те, чого ще не бачили.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи можуть з’явитися доплати в процесі?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Тільки якщо ви самі захочете додати щось нове, чого не було в домовленості. У такому разі спершу озвучимо вартість і терміни, і без вашої згоди нічого не робимо.</div>
+        </details>
+      </div>
+      <div class="faq-panel" role="tabpanel" id="faq-p-time" aria-labelledby="faq-tab-time" hidden>
+        <details class="faq-item" open>
+          <summary>Скільки часу займає розробка?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Лендинг: <b>від 3 днів</b>. Багатосторінковий сайт: <b>10–20 днів</b>. Інтернет-магазин: <b>від 1 місяця</b>. Перший екран показуємо вже за добу. Точні терміни прописуємо в договорі.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Скільки мого часу це забере?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Мінімум. Одна розмова на старті, щоб розібратися в бізнесі, далі лише погодження етапів у зручному месенджері. Тексти, структуру, дизайн і запуск робимо ми.</div>
+        </details>
+        <details class="faq-item">
+          <summary>У мене немає текстів, фото і техзавдання. Це проблема?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Ні, з цього починає більшість клієнтів. Техзавдання складаємо самі після розмови, тексти пишемо під ваших клієнтів, фото підбираємо або підкажемо, що варто зняти.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Скільки правок входить у роботу?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Працюємо, доки результат вам не подобається на 100%. Структуру, тексти й дизайн погоджуємо по черзі, тому правки вносимо одразу на потрібному етапі, а не переробляємо готовий сайт.</div>
+        </details>
+      </div>
+      <div class="faq-panel" role="tabpanel" id="faq-p-result" aria-labelledby="faq-tab-result" hidden>
+        <details class="faq-item" open>
+          <summary>Чи будуть із сайту заявки?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Сайт робимо під одну задачу: перетворити відвідувача на заявку. Кожен блок відповідає на сумніви клієнта і веде до дії, а заявки приходять туди, де вам зручно: в Telegram, на пошту чи в CRM. Підключаємо аналітику, щоб ви бачили, звідки приходять клієнти.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Не вийде шаблон, як у всіх?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Ні. Спершу розбираємося у вашій ніші, клієнтах і конкурентах, потім пишемо тексти і тільки після цього робимо дизайн під ваш бізнес. Перший екран, який ви отримаєте безкоштовно, це покаже.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Як сайт виглядатиме на телефоні?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Більшість клієнтів заходить із телефона, тому мобільну версію продумуємо так само ретельно, як і десктопну. Перевіряємо сайт на різних екранах і стежимо за швидкістю завантаження.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи знайдуть мій сайт у Google?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Базове SEO входить у роботу: структура, заголовки, мета-теги, швидкість, карта сайту і підключення до Google Search Console. Сайт готовий і до реклами, і до просування.</div>
+        </details>
+      </div>
+      <div class="faq-panel" role="tabpanel" id="faq-p-own" aria-labelledby="faq-tab-own" hidden>
+        <details class="faq-item" open>
+          <summary>Сайт буде повністю мій?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Так. Домен і хостинг оформлюємо на вас, після запуску передаємо всі доступи: адмінку, хостинг, аналітику. Ви ні від кого не залежите і можете працювати з будь-ким.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Чи зможу я сам змінювати тексти, ціни і фото?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Так, без програміста. Даємо зручну адмінку і коротку інструкцію, як оновлювати вміст сайту.</div>
+        </details>
+        <details class="faq-item">
+          <summary>На чому ви робите сайти?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">На Webflow, WordPress/WooCommerce або власному коді. Обираємо під вашу задачу і бюджет та пояснюємо вибір простими словами, без технічного жаргону.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Що з доменом і хостингом?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Допоможемо обрати й зареєструвати домен і налаштуємо хостинг. Оплачуються вони окремо, напряму провайдеру. Суму підкажемо під ваш проєкт.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Що буде після запуску, якщо щось зламається?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
+          <div class="answer">Ми не зникаємо після запуску. Допоможемо з технічними питаннями, оновимо тексти, додамо сторінки. Сайт росте разом із бізнесом.</div>
+        </details>
+      </div>
+      <div class="faq-more">Не знайшли свого питання?
+        <a class="btn btn--sm" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-tg"/></svg>Запитати в Telegram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1796,6 +1909,36 @@
       state.claimed = true; save(state); render(state);
     });
   })();
+
+/* ---------- FAQ: category tabs + one open card per category ---------- */
+(() => {
+  const tabs = [...document.querySelectorAll('.faq-tab')];
+  if (!tabs.length) return;
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if (on) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+    });
+  });
+  document.querySelectorAll('.faq-panel').forEach(panel => {
+    panel.addEventListener('toggle', e => {
+      if (!e.target.open) return;
+      panel.querySelectorAll('.faq-item[open]').forEach(d => { if (d !== e.target) d.open = false; });
+    }, true);
+  });
+})();
 </script>
 </body>
 </html>
