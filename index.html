@@ -420,56 +420,130 @@
   /* ---------- Included ---------- */
   .inc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
   .inc-head .lead { margin: 0; }
-  .inc-grid { display: grid; gap: var(--s2); }
-  @media (min-width: 768px) { .inc-grid { grid-template-columns: repeat(3, 1fr); } .inc-card--wide { grid-column: span 2; } }
-  .inc-card { display: flex; flex-direction: column; min-width: 0; padding: var(--s3); border-radius: 20px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
-  @media (min-width: 1024px) { .inc-card { padding: 28px; } }
-  .inc-card h3 { margin: 22px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
-  .inc-card p { margin: 8px 0 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; color: #d0d2d7; }
-  .inc-card--accent { background: var(--accent); border-color: var(--accent); }
-  .inc-card--accent h3 { color: var(--on-accent); }
-  .inc-card--accent p { color: #2b2a14; }
-  .inc-art { position: relative; height: 216px; border-radius: 12px; background: #141416; overflow: hidden; }
-  @media (min-width: 1024px) { .inc-art { height: 230px; } }
-  .inc-card--accent .inc-art { background: var(--on-accent); }
+  .inc { display: grid; gap: var(--s3); }
+  @media (min-width: 1024px) { .inc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); } }
 
-  .art-doc { position: absolute; left: 14%; right: 14%; top: 34px; bottom: -20px; padding: 24px 22px; border-radius: 10px; background: var(--surface-2); display: grid; align-content: start; gap: 13px; }
-  .art-doc b { height: 16px; width: 78%; border-radius: 4px; background: var(--accent); }
-  .art-doc i { height: 8px; border-radius: 4px; background: #65646c; }
-  .art-doc .short { width: 55%; }
-  .art-doc b, .art-doc i { transform-origin: left; transition: transform .9s var(--ease-out); }
-  .inc-card.reveal:not(.visible) .art-doc > * { transform: scaleX(.05); }
-  .art-doc > :nth-child(2) { transition-delay: .25s; } .art-doc > :nth-child(3) { transition-delay: .4s; } .art-doc > :nth-child(4) { transition-delay: .55s; } .art-doc > :nth-child(5) { transition-delay: .7s; }
+  /* list of what's included: buttons that drive the stage */
+  .inc-list { display: grid; align-content: center; }
+  .inc-tab {
+    position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: baseline; width: 100%; padding: 22px 0;
+    border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .inc-tab:last-child { border-bottom: 1px solid var(--line); }
+  .inc-tab i { font-style: normal; font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--accent-2); }
+  .inc-tab b, .inc-tab span { opacity: .4; transition: opacity .45s var(--ease-out), transform .6s var(--spring); }
+  .inc-tab b { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: var(--heading); }
+  .inc-tab span { grid-column: 2; margin-top: 8px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: #d0d2d7; }
+  .inc-tab[aria-pressed="true"] b, .inc-tab[aria-pressed="true"] span { opacity: 1; }
+  @media (hover: hover) { .inc-tab:hover b { opacity: .8; transform: translateX(6px); } .inc-tab[aria-pressed="true"]:hover b { opacity: 1; } }
+  .inc-tab:active b { transform: translateX(3px) scale(.99); }
+  .inc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  /* progress line on the active item; when it ends, the next item opens */
+  .inc-tab::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .inc-tab[aria-pressed="true"]::after { animation: inc-progress 5.5s linear forwards; }
+  .inc.is-paused .inc-tab::after, .inc.is-off .inc-tab::after { animation-play-state: paused; }
+  @keyframes inc-progress { to { transform: scaleX(1); } }
 
-  .art-dev { position: absolute; bottom: -16px; display: grid; align-content: start; gap: 9%; border: 1px solid #56555d; border-radius: 10px; background: var(--surface-2); transition: transform .9s var(--ease-out); }
-  .art-dev u { display: block; height: 6px; width: 30%; border-radius: 3px; background: #65646c; }
-  .art-dev b { display: block; height: 14px; width: 62%; border-radius: 4px; background: var(--white); }
-  .art-dev i { display: block; height: 8px; width: 46%; border-radius: 4px; background: #65646c; }
-  .art-dev span { display: block; height: 18px; width: 26%; border-radius: 9px; background: var(--accent); }
-  .art-dev--desk { left: 8%; width: 54%; height: 82%; padding: 20px; }
-  .art-dev--tab { left: 56%; width: 22%; height: 68%; padding: 16px 14px; }
-  .art-dev--ph { left: 81%; width: 11%; min-width: 46px; height: 54%; padding: 14px 10px; gap: 8%; }
-  .art-dev--tab, .art-dev--ph { box-shadow: -8px 0 24px rgba(0,0,0,.35); }
-  .art-dev--tab span, .art-dev--ph span { width: 60%; height: 14px; }
-  .art-dev--ph b, .art-dev--tab b { width: 90%; height: 10px; }
-  .inc-card.reveal:not(.visible) .art-dev { transform: translateY(40px); }
-  .art-dev--tab { transition-delay: .15s; } .art-dev--ph { transition-delay: .3s; }
+  /* stage: one scene, four states */
+  .inc-stage {
+    position: relative; isolation: isolate; container-type: inline-size; width: 100%; aspect-ratio: 16 / 12; border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--line);
+    background: radial-gradient(60% 55% at 88% 0%, rgba(245,234,2,.16), rgba(245,234,2,0) 70%), radial-gradient(50% 50% at 0% 100%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%), #141416;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .inc-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  @media (max-width: 599px) { .inc-stage { aspect-ratio: 1 / .92; } }
+  @media (min-width: 1024px) { .inc-stage { align-self: center; } }
+  @media (min-width: 1280px) { .inc-stage { align-self: stretch; aspect-ratio: auto; min-height: 560px; } }
 
-  .art-feed { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 14px; }
-  .art-msg { display: flex; align-items: center; gap: 14px; width: min(100%, 340px); padding: 8px 14px; border-radius: 12px; background: var(--surface-2); line-height: 1.3; border: 1px solid var(--line); transition: transform .8s var(--ease-out), opacity .6s var(--ease-out); }
-  .art-msg:first-child { background: var(--white); border-color: var(--white); color: var(--on-accent); }
-  .art-msg svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
-  .art-msg b { display: block; font-weight: 700; font-size: 15px; line-height: 1.25; }
-  .art-msg small { display: block; font-size: 14px; line-height: 1.3; color: #b9bbc1; }
-  .art-msg:first-child small { color: #55565b; }
-  .inc-card.reveal:not(.visible) .art-msg { opacity: 0; transform: translateY(18px); }
-  .art-msg:nth-child(2) { transition-delay: .2s; } .art-msg:nth-child(1) { transition-delay: .4s; }
+  .ib, .idev, .itoasts, .ilive { position: absolute; transition: transform .9s var(--spring), opacity .6s var(--ease-out); }
+  /* browser */
+  .ib { left: 7%; top: 11%; width: 86%; bottom: -6%; border-radius: 1.6cqw; background: #212024; border: 1px solid #3f3e45; overflow: hidden; transform-origin: 0 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 8px 18px -8px rgba(0,0,0,.5); }
+  .ib-bar { display: flex; align-items: center; gap: .9cqw; height: 6cqw; padding: 0 2cqw; border-bottom: 1px solid #333238; }
+  .ib-bar > i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: #4a4950; }
+  .ib-url { position: relative; display: flex; align-items: center; gap: .9cqw; margin-left: 2cqw; padding: .6cqw 1.6cqw; border-radius: 99px; background: #18171b; font-size: clamp(9px, 1.4cqw, 13px); line-height: 1; color: #8d9096; }
+  .ib-url em { width: 1cqw; height: 1cqw; border-radius: 50%; background: #4a4950; }
+  .ib-url em::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(245,234,2,.8); opacity: 0; transition: opacity .5s var(--ease-out) .6s; }
+  .ib-body { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4cqw; padding: 5cqw 4.5cqw; }
+  .ib-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+  .ib-row span { display: grid; align-content: start; gap: 1cqw; padding: 2cqw; border-radius: 1.2cqw; background: #2a292e; border: 1px solid #343339; }
+  .ib-row span::before { content: ""; width: 3.4cqw; aspect-ratio: 1; border-radius: .9cqw; background: rgba(245,234,2,.16); box-shadow: inset 0 0 0 1px rgba(245,234,2,.5); }
+  .ib-row span::after { content: ""; height: .8cqw; width: 70%; border-radius: 1cqw; background: #4a4950; }
+  .ib-copy { display: grid; align-content: start; gap: 1.6cqw; }
+  .ib-kick { width: 30%; height: .9cqw; border-radius: 1cqw; background: #4a4950; }
+  .ib-h { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 4.3cqw; line-height: 1.05; letter-spacing: -0.03em; color: var(--white); }
+  .ib-h span { display: inline-block; }
+  .ib-h .hl { color: var(--accent); }
+  .ib-ln { display: block; height: .9cqw; border-radius: 1cqw; background: #4a4950; transform-origin: left; }
+  .ib-ln--s { width: 72%; }
+  .ib-btn { justify-self: start; margin-top: 1cqw; padding: 1.2cqw 2.2cqw; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: clamp(9px, 1.5cqw, 14px); font-weight: 500; line-height: 1; white-space: nowrap; }
+  .ib-img { position: relative; border-radius: 1.4cqw; overflow: hidden; aspect-ratio: 1; background: #2b2a30; }
+  .ib-img img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; filter: grayscale(1); }
+  .ib-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 60%), rgba(245,234,2,.18); mix-blend-mode: multiply; }
+  .ib-caret { display: inline-block; width: .35cqw; height: 3.8cqw; margin-left: .4cqw; vertical-align: -0.5cqw; background: var(--accent); opacity: 0; }
 
-  .art-live { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; color: var(--white); }
-  .art-live b { font-weight: 700; font-size: 18px; }
-  .art-switch { position: relative; width: 108px; height: 58px; border-radius: 29px; background: var(--accent); }
-  .art-switch::after { content: ""; position: absolute; left: 6px; top: 6px; width: 46px; height: 46px; border-radius: 50%; background: var(--on-accent); transform: translateX(50px); transition: transform .8s .5s var(--spring); }
-  .inc-card.reveal:not(.visible) .art-switch::after { transform: none; }
+  /* devices for "design" */
+  .idev { top: 22%; border-radius: 1.6cqw; background: #212024; border: 1px solid #4a4950; padding: 2.4cqw 1.8cqw; display: grid; align-content: start; gap: 1.2cqw; opacity: 0; transform: translateX(40%); box-shadow: -14px 20px 40px -12px rgba(0,0,0,.7); }
+  .idev--tab { right: 19%; width: 25%; aspect-ratio: 3 / 4; }
+  .idev--ph { right: 6%; top: 32%; width: 12%; aspect-ratio: 9 / 18; padding: 2cqw 1.2cqw; border-radius: 1.8cqw; }
+  .idev b { height: 1.3cqw; width: 85%; border-radius: 1cqw; background: var(--white); }
+  .idev i { height: .7cqw; width: 65%; border-radius: 1cqw; background: #4a4950; }
+  .idev u { height: 1.8cqw; width: 50%; border-radius: 1cqw; background: var(--accent); }
+  .idev s { display: block; margin-top: .6cqw; aspect-ratio: 4 / 3; border-radius: 1cqw; background: linear-gradient(160deg, #3a3940, #26252a); }
+  .idev--ph b { height: 1cqw; } .idev--ph u { height: 1.4cqw; width: 70%; }
+
+  /* toasts for "leads" */
+  .itoasts { right: 6%; top: 16%; width: 52%; display: grid; gap: 1.4cqw; }
+  .itoast { display: flex; align-items: center; gap: 1.8cqw; padding: 1.5cqw 2cqw; border-radius: 1.6cqw; background: #2b2a30; border: 1px solid #45444b; line-height: 1.25; opacity: 0; transform: translateY(30%) scale(.96); transition: transform .8s var(--spring), opacity .5s var(--ease-out); box-shadow: 0 20px 40px -16px rgba(0,0,0,.8); }
+  .itoast:first-child { background: var(--white); border-color: var(--white); color: var(--on-accent); }
+  .itoast svg { flex: none; width: clamp(26px, 5cqw, 44px); height: clamp(26px, 5cqw, 44px); padding: clamp(6px, 1.2cqw, 11px); border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .itoast b { display: block; font-weight: 700; font-size: clamp(11px, 1.8cqw, 17px); }
+  .itoast small { display: block; font-size: clamp(10px, 1.5cqw, 14px); color: #b9bbc1; }
+  .itoast:first-child small { color: #55565b; }
+
+  @container (max-width: 600px) { .itoasts { left: 30%; right: 4%; width: auto; } .itoast span { min-width: 0; } .itoast small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  /* switch for "launch" */
+  .ilive { left: 50%; top: 50%; display: grid; justify-items: center; gap: 2cqw; padding: 4.5cqw 6cqw; border-radius: 2.4cqw; background: rgba(20,20,22,.86); border: 1px solid #45444b; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translate(-50%, -40%) scale(.94); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); }
+  .ilive b { font-family: var(--f-display); font-weight: 700; font-size: clamp(16px, 3.2cqw, 30px); letter-spacing: -0.02em; color: var(--white); }
+  .ilive small { font-size: clamp(11px, 1.6cqw, 15px); color: var(--mute-2); }
+  .iswitch { position: relative; width: clamp(64px, 13cqw, 120px); aspect-ratio: 1.9; border-radius: 99px; background: #3a3940; overflow: hidden; }
+  .iswitch::before { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0; transition: opacity .4s var(--ease-out) .55s; }
+  .iswitch::after { content: ""; position: absolute; left: 7%; top: 50%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--white); transform: translateY(-50%); transition: transform .7s var(--spring) .45s; }
+
+  /* --- state: texts --- */
+  .inc-stage[data-state="texts"] .ib-h span { animation: inc-word .7s var(--ease-out) both; }
+  .inc-stage[data-state="texts"] .ib-h span:nth-child(2) { animation-delay: .18s; }
+  .inc-stage[data-state="texts"] .ib-h span:nth-child(4) { animation-delay: .36s; }
+  .inc-stage[data-state="texts"] .ib-h span:nth-child(5) { animation-delay: .54s; }
+  .inc-stage[data-state="texts"] .ib-ln { animation: inc-line .8s var(--ease-out) both; }
+  .inc-stage[data-state="texts"] .ib-ln:nth-of-type(2) { animation-delay: .7s; } .inc-stage[data-state="texts"] .ib-ln:nth-of-type(3) { animation-delay: .82s; }
+  .inc-stage[data-state="texts"] .ib-caret { animation: inc-caret 1s steps(1) .9s infinite; }
+  @keyframes inc-word { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+  @keyframes inc-line { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes inc-caret { 0% { opacity: 1; } 50% { opacity: 0; } }
+  /* --- state: design --- */
+  .inc-stage[data-state="design"] .ib { transform: translate(-3%, 6%) scale(.66); }
+  .inc-stage[data-state="design"] .idev { opacity: 1; transform: none; }
+  .inc-stage[data-state="design"] .idev--ph { transition-delay: .12s; }
+  /* --- state: leads --- */
+  .inc-stage[data-state="leads"] .ib { opacity: .45; transform: scale(.97); }
+  .inc-stage[data-state="leads"] .itoast { opacity: 1; transform: none; }
+  .inc-stage[data-state="leads"] .itoast:nth-child(3) { transition-delay: .1s; }
+  .inc-stage[data-state="leads"] .itoast:nth-child(2) { transition-delay: .45s; }
+  .inc-stage[data-state="leads"] .itoast:nth-child(1) { transition-delay: .8s; }
+  /* --- state: launch --- */
+  .inc-stage[data-state="launch"] .ib { opacity: .4; transform: scale(.97); }
+  .inc-stage[data-state="launch"] .ib-url em::after { opacity: 1; }
+  .inc-stage[data-state="launch"] .ilive { opacity: 1; transform: translate(-50%, -50%); }
+  .inc-stage[data-state="launch"] .iswitch::before { opacity: 1; }
+  .inc-stage[data-state="launch"] .iswitch::after { transform: translate(119%, -50%); }
+
+  @media (min-width: 1024px) { .inc-list { order: -1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .inc-tab::after { animation: none !important; }
+    .inc-stage *, .inc-stage *::before, .inc-stage *::after { animation: none !important; transition: none !important; }
+  }
 
   .inc-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: var(--s4); }
   .inc-more-label { font-size: 17px; color: var(--white); }
@@ -970,44 +1044,37 @@
     <p class="lead soft reveal d1">Ось що ви отримаєте разом із сайтом.</p>
   </div>
 
-  <div class="inc-grid">
-    <article class="inc-card reveal">
-      <div class="inc-art" aria-hidden="true">
-        <div class="art-doc"><b></b><i></i><i></i><i></i><i class="short"></i></div>
-      </div>
-      <h3>Тексти</h3>
-      <p>Напишемо за вас. Ви лише погоджуєте.</p>
-    </article>
-
-    <article class="inc-card inc-card--wide reveal d1">
-      <div class="inc-art" aria-hidden="true">
-        <div class="art-dev art-dev--desk"><u></u><b></b><i></i><span></span></div>
-        <div class="art-dev art-dev--tab"><u></u><b></b><i></i><span></span></div>
-        <div class="art-dev art-dev--ph"><b></b><i></i><span></span></div>
-      </div>
-      <h3>Дизайн</h3>
-      <p>Зручний на комп’ютері, планшеті й телефоні.</p>
-    </article>
-
-    <article class="inc-card inc-card--wide reveal">
-      <div class="inc-art" aria-hidden="true">
-        <div class="art-feed">
-          <div class="art-msg"><svg><use href="#i-tg"/></svg><span><b>Нова заявка</b><small>Telegram · щойно</small></span></div>
-          <div class="art-msg"><svg><use href="#i-mail"/></svg><span><b>Нова заявка</b><small>Пошта · 5 хв тому</small></span></div>
-          <div class="art-msg"><svg><use href="#i-crm"/></svg><span><b>Новий клієнт</b><small>CRM · 12 хв тому</small></span></div>
+  <div class="inc is-off" data-inc>
+    <div class="inc-stage reveal" data-state="texts" aria-hidden="true">
+      <div class="ib">
+        <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
+        <div class="ib-body">
+          <div class="ib-copy">
+            <span class="ib-kick"></span>
+            <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
+            <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
+            <span class="ib-btn">Залишити заявку</span>
+          </div>
+          <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
+          <div class="ib-row"><span></span><span></span><span></span></div>
         </div>
       </div>
-      <h3>Заявки</h3>
-      <p>Приходять туди, де вам зручно.</p>
-    </article>
-
-    <article class="inc-card inc-card--accent reveal d1">
-      <div class="inc-art" aria-hidden="true">
-        <div class="art-live"><span class="art-switch"></span><b>Сайт онлайн</b></div>
+      <div class="idev idev--tab"><b></b><i></i><u></u><s></s></div>
+      <div class="idev idev--ph"><b></b><i></i><u></u><s></s></div>
+      <div class="itoasts">
+        <div class="itoast"><svg><use href="#i-tg"/></svg><span><b>Нова заявка</b><small>Telegram · щойно</small></span></div>
+        <div class="itoast"><svg><use href="#i-mail"/></svg><span><b>Нова заявка</b><small>Пошта · 5 хв тому</small></span></div>
+        <div class="itoast"><svg><use href="#i-crm"/></svg><span><b>Новий клієнт</b><small>CRM · 12 хв тому</small></span></div>
       </div>
-      <h3>Запуск</h3>
-      <p>Вмикаємо сайт і віддаємо всі доступи.</p>
-    </article>
+      <div class="ilive"><span class="iswitch"></span><b>Сайт онлайн</b><small>Усі доступи ваші</small></div>
+    </div>
+
+    <div class="inc-list reveal d1">
+      <button class="inc-tab" type="button" data-state="texts" aria-pressed="true"><i>01</i><b>Тексти</b><span>Напишемо за вас. Ви лише погоджуєте.</span></button>
+      <button class="inc-tab" type="button" data-state="design" aria-pressed="false"><i>02</i><b>Дизайн</b><span>Зручний на комп’ютері, планшеті й телефоні.</span></button>
+      <button class="inc-tab" type="button" data-state="leads" aria-pressed="false"><i>03</i><b>Заявки</b><span>Приходять туди, де вам зручно.</span></button>
+      <button class="inc-tab" type="button" data-state="launch" aria-pressed="false"><i>04</i><b>Запуск</b><span>Вмикаємо сайт і віддаємо всі доступи.</span></button>
+    </div>
   </div>
 
   <div class="inc-more reveal">
@@ -1314,6 +1381,30 @@
       if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(e => io.observe(e));
+  })();
+
+  /* ---------- Included: list drives the stage, auto-advances ---------- */
+  (() => {
+    const root = document.querySelector('[data-inc]');
+    if (!root) return;
+    const stage = root.querySelector('.inc-stage');
+    const tabs = [...root.querySelectorAll('.inc-tab')];
+    let cur = 0;
+    const show = i => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === cur)));
+      stage.dataset.state = tabs[cur].dataset.state;
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => show(k));
+      t.addEventListener('animationend', e => { if (e.animationName === 'inc-progress') show(cur + 1); });
+    });
+    root.addEventListener('pointerenter', () => root.classList.add('is-paused'));
+    root.addEventListener('pointerleave', () => root.classList.remove('is-paused'));
+    root.addEventListener('focusin', () => root.classList.add('is-paused'));
+    root.addEventListener('focusout', () => root.classList.remove('is-paused'));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => root.classList.toggle('is-off', !e.isIntersecting)), { threshold: .35 }).observe(root);
+    else root.classList.remove('is-off');
   })();
 
   /* ---------- Why cards: light follows the cursor ---------- */
