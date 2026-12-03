@@ -420,42 +420,25 @@
   /* ---------- Included ---------- */
   .inc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
   .inc-head .lead { margin: 0; }
-  .inc { display: grid; gap: var(--s3); }
-  @media (min-width: 1024px) { .inc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); } }
-
-  /* list of what's included: buttons that drive the stage */
-  .inc-list { display: grid; align-content: center; }
-  .inc-tab {
-    position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: baseline; width: 100%; padding: 22px 0;
-    border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .inc-tab:last-child { border-bottom: 1px solid var(--line); }
-  .inc-tab i { font-style: normal; font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--accent-2); }
-  .inc-tab b, .inc-tab span { opacity: .4; transition: opacity .45s var(--ease-out), transform .6s var(--spring); }
-  .inc-tab b { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: var(--heading); }
-  .inc-tab span { grid-column: 2; margin-top: 8px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: #d0d2d7; }
-  .inc-tab[aria-pressed="true"] b, .inc-tab[aria-pressed="true"] span { opacity: 1; }
-  @media (hover: hover) { .inc-tab:hover b { opacity: .8; transform: translateX(6px); } .inc-tab[aria-pressed="true"]:hover b { opacity: 1; } }
-  .inc-tab:active b { transform: translateX(3px) scale(.99); }
-  .inc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-  /* progress line on the active item; when it ends, the next item opens */
-  .inc-tab::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-  .inc-tab[aria-pressed="true"]::after { animation: inc-progress 5.5s linear forwards; }
-  .inc.is-paused .inc-tab::after, .inc.is-off .inc-tab::after { animation-play-state: paused; }
-  @keyframes inc-progress { to { transform: scaleX(1); } }
+  /* four items, all visible at once: scene on top, text below */
+  .inc-grid { display: grid; gap: var(--s5) var(--s3); }
+  @media (min-width: 768px) { .inc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .inc-item { min-width: 0; }
+  .inc-item h3 { display: flex; align-items: baseline; gap: 14px; margin: var(--s3) 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; color: var(--heading); }
+  .inc-item h3 i { font-style: normal; font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--accent-2); }
+  .inc-item > p { margin: 8px 0 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: #d0d2d7; }
+  @media (min-width: 768px) { .inc-item > p { padding-left: 34px; } }
 
   /* stage: one scene, four states */
   .inc-stage {
-    position: relative; isolation: isolate; container-type: inline-size; width: 100%; aspect-ratio: 16 / 12; border-radius: 24px; overflow: hidden;
+    position: relative; isolation: isolate; container-type: inline-size; width: 100%; aspect-ratio: 16 / 11; border-radius: 24px; overflow: hidden;
     border: 1px solid var(--line);
     background: radial-gradient(60% 55% at 88% 0%, rgba(245,234,2,.16), rgba(245,234,2,0) 70%), radial-gradient(50% 50% at 0% 100%, rgba(255,255,255,.06), rgba(255,255,255,0) 70%), #141416;
     box-shadow: 0 40px 80px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset;
   }
   .inc-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%); }
-  @media (max-width: 599px) { .inc-stage { aspect-ratio: 1 / .92; } }
-  @media (min-width: 1024px) { .inc-stage { align-self: center; } }
-  @media (min-width: 1280px) { .inc-stage { align-self: stretch; aspect-ratio: auto; min-height: 560px; } }
+  @media (max-width: 599px) { .inc-stage { aspect-ratio: 16 / 12; } }
+  @media (hover: hover) { .inc-item:hover .inc-stage { cursor: default; } }
 
   .ib, .idev, .itoasts, .ilive { position: absolute; transition: transform .9s var(--spring), opacity .6s var(--ease-out); }
   /* browser */
@@ -539,9 +522,7 @@
   .inc-stage[data-state="launch"] .iswitch::before { opacity: 1; }
   .inc-stage[data-state="launch"] .iswitch::after { transform: translate(119%, -50%); }
 
-  @media (min-width: 1024px) { .inc-list { order: -1; } }
   @media (prefers-reduced-motion: reduce) {
-    .inc-tab::after { animation: none !important; }
     .inc-stage *, .inc-stage *::before, .inc-stage *::after { animation: none !important; transition: none !important; }
   }
 
@@ -1044,37 +1025,91 @@
     <p class="lead soft reveal d1">Ось що ви отримаєте разом із сайтом.</p>
   </div>
 
-  <div class="inc is-off" data-inc>
-    <div class="inc-stage reveal" data-state="texts" aria-hidden="true">
-      <div class="ib">
-        <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
-        <div class="ib-body">
-          <div class="ib-copy">
-            <span class="ib-kick"></span>
-            <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
-            <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
-            <span class="ib-btn">Залишити заявку</span>
+  <div class="inc-grid">
+    <article class="inc-item reveal">
+      <div class="inc-stage" data-scene="texts" aria-hidden="true">
+        <div class="ib">
+          <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
+          <div class="ib-body">
+            <div class="ib-copy">
+              <span class="ib-kick"></span>
+              <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
+              <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
+              <span class="ib-btn">Залишити заявку</span>
+            </div>
+            <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
+            <div class="ib-row"><span></span><span></span><span></span></div>
           </div>
-          <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
-          <div class="ib-row"><span></span><span></span><span></span></div>
         </div>
       </div>
-      <div class="idev idev--tab"><b></b><i></i><u></u><s></s></div>
-      <div class="idev idev--ph"><b></b><i></i><u></u><s></s></div>
-      <div class="itoasts">
-        <div class="itoast"><svg><use href="#i-tg"/></svg><span><b>Нова заявка</b><small>Telegram · щойно</small></span></div>
-        <div class="itoast"><svg><use href="#i-mail"/></svg><span><b>Нова заявка</b><small>Пошта · 5 хв тому</small></span></div>
-        <div class="itoast"><svg><use href="#i-crm"/></svg><span><b>Новий клієнт</b><small>CRM · 12 хв тому</small></span></div>
+      <h3><i>01</i>Тексти</h3>
+      <p>Напишемо за вас. Ви лише погоджуєте.</p>
+    </article>
+    <article class="inc-item reveal d1">
+      <div class="inc-stage" data-scene="design" aria-hidden="true">
+        <div class="ib">
+          <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
+          <div class="ib-body">
+            <div class="ib-copy">
+              <span class="ib-kick"></span>
+              <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
+              <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
+              <span class="ib-btn">Залишити заявку</span>
+            </div>
+            <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
+            <div class="ib-row"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="idev idev--tab"><b></b><i></i><u></u><s></s></div>
+        <div class="idev idev--ph"><b></b><i></i><u></u><s></s></div>
       </div>
-      <div class="ilive"><span class="iswitch"></span><b>Сайт онлайн</b><small>Усі доступи ваші</small></div>
-    </div>
-
-    <div class="inc-list reveal d1">
-      <button class="inc-tab" type="button" data-state="texts" aria-pressed="true"><i>01</i><b>Тексти</b><span>Напишемо за вас. Ви лише погоджуєте.</span></button>
-      <button class="inc-tab" type="button" data-state="design" aria-pressed="false"><i>02</i><b>Дизайн</b><span>Зручний на комп’ютері, планшеті й телефоні.</span></button>
-      <button class="inc-tab" type="button" data-state="leads" aria-pressed="false"><i>03</i><b>Заявки</b><span>Приходять туди, де вам зручно.</span></button>
-      <button class="inc-tab" type="button" data-state="launch" aria-pressed="false"><i>04</i><b>Запуск</b><span>Вмикаємо сайт і віддаємо всі доступи.</span></button>
-    </div>
+      <h3><i>02</i>Дизайн</h3>
+      <p>Зручний на комп’ютері, планшеті й телефоні.</p>
+    </article>
+    <article class="inc-item reveal">
+      <div class="inc-stage" data-scene="leads" aria-hidden="true">
+        <div class="ib">
+          <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
+          <div class="ib-body">
+            <div class="ib-copy">
+              <span class="ib-kick"></span>
+              <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
+              <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
+              <span class="ib-btn">Залишити заявку</span>
+            </div>
+            <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
+            <div class="ib-row"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="itoasts">
+          <div class="itoast"><svg><use href="#i-tg"/></svg><span><b>Нова заявка</b><small>Telegram · щойно</small></span></div>
+          <div class="itoast"><svg><use href="#i-mail"/></svg><span><b>Нова заявка</b><small>Пошта · 5 хв тому</small></span></div>
+          <div class="itoast"><svg><use href="#i-crm"/></svg><span><b>Новий клієнт</b><small>CRM · 12 хв тому</small></span></div>
+        </div>
+      </div>
+      <h3><i>03</i>Заявки</h3>
+      <p>Приходять туди, де вам зручно.</p>
+    </article>
+    <article class="inc-item reveal d1">
+      <div class="inc-stage" data-scene="launch" aria-hidden="true">
+        <div class="ib">
+          <div class="ib-bar"><i></i><i></i><i></i><span class="ib-url"><em></em>ваш-сайт.com</span></div>
+          <div class="ib-body">
+            <div class="ib-copy">
+              <span class="ib-kick"></span>
+              <p class="ib-h"><span>Сайт,</span> <span>що</span><br><span class="hl">приводить</span> <span class="hl">клієнтів</span><i class="ib-caret"></i></p>
+              <span class="ib-ln"></span><span class="ib-ln ib-ln--s"></span>
+              <span class="ib-btn">Залишити заявку</span>
+            </div>
+            <div class="ib-img"><img src="assets/hero-city.webp" alt="" width="2560" height="1272" loading="lazy"></div>
+            <div class="ib-row"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="ilive"><span class="iswitch"></span><b>Сайт онлайн</b><small>Усі доступи ваші</small></div>
+      </div>
+      <h3><i>04</i>Запуск</h3>
+      <p>Вмикаємо сайт і віддаємо всі доступи.</p>
+    </article>
   </div>
 
   <div class="inc-more reveal">
@@ -1383,28 +1418,22 @@
     els.forEach(e => io.observe(e));
   })();
 
-  /* ---------- Included: list drives the stage, auto-advances ---------- */
+  /* ---------- Included: each scene plays when it scrolls into view, replays on hover ---------- */
   (() => {
-    const root = document.querySelector('[data-inc]');
-    if (!root) return;
-    const stage = root.querySelector('.inc-stage');
-    const tabs = [...root.querySelectorAll('.inc-tab')];
-    let cur = 0;
-    const show = i => {
-      cur = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === cur)));
-      stage.dataset.state = tabs[cur].dataset.state;
-    };
-    tabs.forEach((t, k) => {
-      t.addEventListener('click', () => show(k));
-      t.addEventListener('animationend', e => { if (e.animationName === 'inc-progress') show(cur + 1); });
+    const stages = document.querySelectorAll('.inc-stage[data-scene]');
+    const play = st => { st.dataset.state = st.dataset.scene; };
+    if (!('IntersectionObserver' in window)) { stages.forEach(play); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { setTimeout(() => play(e.target), 250); io.unobserve(e.target); }
+    }), { threshold: .45 });
+    stages.forEach(st => {
+      io.observe(st);
+      st.closest('.inc-item').addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse' || !st.dataset.state || st._t) return;
+        delete st.dataset.state;
+        st._t = setTimeout(() => { play(st); st._t = 0; }, 380);
+      });
     });
-    root.addEventListener('pointerenter', () => root.classList.add('is-paused'));
-    root.addEventListener('pointerleave', () => root.classList.remove('is-paused'));
-    root.addEventListener('focusin', () => root.classList.add('is-paused'));
-    root.addEventListener('focusout', () => root.classList.remove('is-paused'));
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => root.classList.toggle('is-off', !e.isIntersecting)), { threshold: .35 }).observe(root);
-    else root.classList.remove('is-off');
   })();
 
   /* ---------- Why cards: light follows the cursor ---------- */
