@@ -145,7 +145,6 @@
   .header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); opacity: 0; transition: opacity .3s var(--ease-out); }
   .header.is-solid::before, .header.is-scrolled::before, .header:has(+ .mobile-menu.is-open)::before { opacity: 1; }
   .header.is-scrolled::after { opacity: 1; }
-  .header.is-hidden { transform: translateY(-100%); }
   .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--white); text-decoration: none; transition: transform .5s var(--spring); }
   .brand:hover { transform: translateY(-1px); }
   .brand:active { transform: scale(.97); }
@@ -155,17 +154,23 @@
   .nav { display: none; align-items: center; gap: 40px; }
   .nav a { font-size: 17px; color: var(--white); padding-block: 9px; }
   .nav-badged sup { position: absolute; left: 100%; top: -12px; margin-left: -5px; padding: 3px 6px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 1; }
-  .btn--avatar { padding-left: 5px; gap: 10px; }
-  .btn--avatar img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
   .header-actions { display: flex; align-items: center; gap: 10px; }
-  .header-actions .icon-btn:not(.burger), .header-actions .btn-cta-long { display: none; }
+  .header-actions .icon-btn:not(.burger) { display: none; }
+  /* phone in the header: number always visible, icon from 480px */
+  .hphone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 4px; border-radius: var(--pill); color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; transition: transform .5s var(--spring); }
+  .hphone svg { display: none; flex: none; width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px -8px rgba(245,234,2,.45); transition: transform .6s var(--spring); }
+  .hphone span { transition: transform .5s var(--spring); }
+  .hphone:hover svg { transform: rotate(-14deg) scale(1.06); }
+  .hphone:hover span { transform: translateX(2px); }
+  .hphone:active { transform: scale(.97); }
+  .hphone:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+  @media (min-width: 480px) { .hphone { font-size: 17px; } .hphone svg { display: block; } }
+  @media (min-width: 1280px) { .hphone { font-size: 18px; margin-left: 6px; } }
   .burger { display: inline-grid; }
   @media (min-width: 640px) { .header-actions .icon-btn:not(.burger) { display: inline-grid; } }
   @media (min-width: 1280px) {
     .nav { display: flex; }
     .burger { display: none; }
-    .header-actions .btn-cta-long { display: inline-flex; }
-    .header-actions .btn-cta-short { display: none; }
   }
 
   @media (max-width: 374px) {
@@ -174,7 +179,7 @@
     .brand img { width: 30px; height: 30px; }
     .brand span { font-size: 18px; }
     .header-actions { gap: 8px; }
-    .header-actions .btn--sm { padding: 0 16px; }
+    .hphone { font-size: 14px; }
   }
   .mobile-menu {
     position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49; background: var(--bg); padding: var(--s4) var(--gutter) var(--s5);
@@ -763,6 +768,7 @@
 
 <!-- SVG sprite -->
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></symbol>
@@ -795,8 +801,7 @@
     <!-- TODO: замінити на реальні контакти -->
     <a class="icon-btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg><use href="#i-tg"/></svg></a>
     <a class="icon-btn" href="https://wa.me/380000000000" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><svg><use href="#i-wa"/></svg></a>
-    <a class="btn btn--white btn--sm btn--avatar btn-cta-long" href="#contact"><img src="assets/avatar-96.webp" alt="" width="36" height="36">Перший екран безкоштовно <svg class="arrow" width="14" height="14"><use href="#i-ne"/></svg></a>
-    <a class="btn btn--primary btn--sm btn-cta-short" href="#contact">Заявка</a>
+    <a class="hphone" href="tel:+380000000000" aria-label="Подзвонити: +380 00 000 00 00"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+380 00 000 00 00</span></a>
     <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
@@ -1328,8 +1333,6 @@
     addEventListener('scroll', () => {
       const y = scrollY;
       header.classList.toggle('is-scrolled', y > 10);
-      const goingDown = y > lastY && y > 400;
-      header.classList.toggle('is-hidden', goingDown && !menu.classList.contains('is-open'));
       lastY = y;
     }, { passive: true });
     const setMenu = open => { menu.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
