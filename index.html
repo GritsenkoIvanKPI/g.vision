@@ -1109,14 +1109,14 @@
           <input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
           <button class="btn wf-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </form>
-        <p class="wf-note">Тримаємо для вас ще <span class="timer" data-timer>72:00:00</span></p>
+        <p class="wf-note">Тримаємо для вас ще <span class="timer" data-timer>30:00</span></p>
       </div>
 
       <div class="wf-state" data-wheel-done role="status" aria-live="polite">
         <p class="wf-label">Бонус закріплено за вами</p>
         <strong class="display wf-title" data-prize>—</strong>
         <a class="btn wf-btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Обговорити в Telegram</a>
-        <p class="wf-note">Ми скоро напишемо. Бонус діє ще <span class="timer" data-timer>72:00:00</span></p>
+        <p class="wf-note">Бонус закріплено за вашим номером. Зателефонуємо протягом 10 хвилин.</p>
       </div>
     </div>
 
@@ -1353,7 +1353,7 @@
   const CONFIG = {
     // TODO: вставити endpoint для заявок (Make/Zapier webhook, Formspree, Telegram-бот). Порожньо = лише console.
     leadEndpoint: '',
-    bonusHours: 72,
+    bonusMinutes: 30, // time to claim the bonus after the spin
   };
 
   async function sendLead(data) {
@@ -1617,7 +1617,7 @@
       { top: '+1', sub: 'сторінка', weight: 7 },
     ];
     const KEY = 'gv_wheel_v3';
-    const HOURS = CONFIG.bonusHours;
+    const DUR = CONFIG.bonusMinutes * 60e3;
     const card = document.querySelector('[data-wf]');
     if (!card) return;
     const wheel = card.querySelector('[data-wheel]');
@@ -1646,10 +1646,10 @@
     function runTimer(ts) {
       const els = card.querySelectorAll('[data-timer]');
       const tick = () => {
-        const left = Math.max(0, ts + HOURS * 3600e3 - Date.now());
-        const t = [left / 3600e3, left % 3600e3 / 60e3, left % 60e3 / 1e3].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+        const left = Math.max(0, ts + DUR - Date.now());
+        const t = [left / 60e3, left % 60e3 / 1e3].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
         els.forEach(e => { e.textContent = t; });
-        if (!left) clearInterval(timerId);
+        if (!left) { clearInterval(timerId); expire(); }
       };
       clearInterval(timerId); timerId = setInterval(tick, 1000); tick();
     }
@@ -1661,12 +1661,27 @@
       spinBtns.forEach(b => { b.disabled = true; });
       const on = st.claimed ? 'done' : 'claim';
       Object.entries(states).forEach(([k, el]) => el.classList.toggle('is-on', k === on));
-      runTimer(st.ts);
+      if (st.claimed) clearInterval(timerId); else runTimer(st.ts);
+    }
+
+    // 30 minutes passed without a phone: the bonus burns, the wheel is back to the start
+    function expire() {
+      if (!state || state.claimed) return;
+      state = null;
+      localStorage.removeItem(KEY);
+      wheel.classList.remove('is-settled');
+      wheel.querySelectorAll('.is-win').forEach(el => el.classList.remove('is-win'));
+      wheel.style.transition = 'none';
+      wheel.style.transform = 'rotate(0deg)';
+      void wheel.offsetWidth;
+      wheel.style.transition = '';
+      spinBtns.forEach(b => { b.disabled = false; });
+      Object.entries(states).forEach(([k, el]) => el.classList.toggle('is-on', k === 'start'));
     }
     const save = st => localStorage.setItem(KEY, JSON.stringify(st));
 
     let state = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (state && Date.now() - state.ts < HOURS * 3600e3) {
+    if (state && (state.claimed || Date.now() - state.ts < DUR)) {
       wheel.style.transition = 'none';
       wheel.style.transform = `rotate(${state.rot}deg)`;
       render(state);
