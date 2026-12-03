@@ -346,13 +346,10 @@
   .offer-list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--bg); }
   .pill-form { margin-top: var(--s4); display: grid; gap: 8px; padding: 8px; border: 1px solid #a6a8ae; border-radius: 12px; background: rgba(255,255,255,.18); }
   .pill-form input { height: 48px; border: 0; background: transparent; padding: 0 12px; font: inherit; font-size: 16px; color: var(--bg); outline: none; border-radius: 8px; min-width: 0; }
-  .pill-form .sep { display: none; }
   .pill-form input::placeholder { color: #6a6d72; }
   .pill-form input:focus-visible { box-shadow: inset 0 0 0 2px var(--on-accent); }
-  @media (min-width: 640px) {
-    .pill-form { grid-template-columns: 1fr 1px 1.2fr auto; align-items: center; }
-    .pill-form .sep { display: block; height: 28px; background: #a6a8ae; }
-  }
+  .pill-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #c2002f; }
+  @media (min-width: 640px) { .pill-form { grid-template-columns: 1fr auto; align-items: center; } }
   .cta-card .form-note { margin-top: 14px; }
   .form-note { margin-top: 14px; font-size: 14px; color: #5c5f64; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .form-note a { color: var(--bg); font-weight: 500; }
@@ -706,7 +703,11 @@
 
   /* ---------- Final CTA ---------- */
   .contact-grid { margin-top: var(--head); display: grid; gap: var(--block); }
-  @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--s6); } }
+  .contact-copy { order: 1; } .contact-form { order: 2; } .contact-grid > .direct { order: 3; margin-top: 0; }
+  @media (min-width: 1024px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: var(--s6); row-gap: var(--s3); }
+    .contact-copy { grid-area: 1 / 1; } .contact-grid > .direct { grid-area: 2 / 1; align-self: start; } .contact-form { grid-area: 1 / 2 / 3 / 3; }
+  }
   .contact-grid .lead { margin: 0; max-width: 560px; }
   .direct { margin-top: var(--s3); display: grid; gap: 10px; max-width: 440px; }
   .direct a {
@@ -721,17 +722,49 @@
   .direct a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
   .direct a svg { width: 22px; height: 22px; flex: none; }
   .direct a small { margin-left: auto; color: var(--mute-2); font-size: 14px; text-align: right; }
-  .main-form .field, .contact-grid > * { min-width: 0; }
+  .contact-grid > * { min-width: 0; }
   .direct a { min-width: 0; }
-  @media (max-width: 359px) { .direct a { padding-inline: 14px; } .direct a { flex-wrap: wrap; row-gap: 2px; } .main-form .btn, .case-more .btn { padding-inline: 16px; } }
-  .main-form { display: grid; gap: 14px; padding: var(--s4); border-radius: 12px; background: var(--surface); border: 1px solid var(--line);  }
-  .main-form .row { display: grid; gap: 14px; }
-  @media (min-width: 640px) { .main-form .row { grid-template-columns: 1fr 1fr; } .main-form { padding: var(--s4); } }
-  .main-form .field input, .main-form .field select { background: var(--black); }
-  .main-form .privacy { font-size: 14px; color: var(--mute-2); margin: 4px 0 0; }
-  .contact-success { display: none; }
-  .is-sent .contact-success { display: block; animation: fade-up .6s var(--ease-out) both; padding: var(--s5); border-radius: 12px; background: var(--surface); border: 1px solid rgba(245,234,2,.5); }
-  .is-sent .main-form { display: none; }
+  @media (max-width: 359px) { .direct a { padding-inline: 14px; } .direct a { flex-wrap: wrap; row-gap: 2px; } .quiz .btn, .case-more .btn { padding-inline: 16px; } }
+  /* ---------- Quiz: phone first, then optional questions ---------- */
+  .quiz { position: relative; padding: var(--s4); border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.04); }
+  @media (min-width: 640px) { .quiz { padding: var(--s5); } }
+  .quiz-step { display: none; }
+  .quiz-step.is-active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; animation: fade-up .5s var(--ease-out) both; }
+  .quiz .btn--block { height: auto; min-height: 58px; padding-block: 14px; white-space: normal; text-align: center; line-height: 1.25; }
+  @media (max-width: 479px) { .quiz { padding: var(--s3); } .quiz-badge { font-size: 14px; } }
+  .quiz .field input { height: 60px; font-size: 18px; background: var(--black); }
+  .quiz .privacy { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mute-2); }
+  .quiz-badge { display: inline-flex; align-items: center; gap: 10px; justify-self: start; margin: 0 0 4px; padding: 8px 14px 8px 10px; border-radius: var(--pill); background: rgba(245,234,2,.1); border: 1px solid rgba(245,234,2,.35); font-size: 15px; line-height: 1.2; color: var(--white); }
+  .quiz-badge svg { width: 18px; height: 18px; color: var(--accent); }
+  .quiz-head { display: grid; gap: 10px; margin-bottom: var(--s3); }
+  .quiz-head[hidden] { display: none; }
+  .quiz-thanks { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 17px; line-height: 1.4; color: var(--white); }
+  .quiz-thanks svg { flex: none; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .quiz-hint { margin: 0; font-size: 15px; line-height: 1.5; color: var(--mute-2); }
+  .quiz-bar { height: 4px; margin-top: 8px; border-radius: 4px; background: #3a3940; overflow: hidden; }
+  .quiz-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .6s var(--ease-out); }
+  .quiz-count { margin: 0; font-size: 13px; letter-spacing: .02em; color: var(--mute-2); }
+  .quiz-q { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.02em; color: var(--heading); outline: none; }
+  .quiz-opts { display: grid; gap: 10px; }
+  @media (min-width: 560px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+  .quiz-opt {
+    position: relative; display: flex; align-items: center; min-height: 58px; padding: 12px 48px 12px 18px; border-radius: 12px; border: 1px solid #45444b; background: var(--black);
+    color: var(--white); font: inherit; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; transition: transform .45s var(--spring);
+  }
+  .quiz-opt::after { content: ""; position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; border: 1.5px solid #5a5961; }
+  .quiz-opt::before { content: ""; position: absolute; right: 21px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(.4); transition: transform .4s var(--spring), opacity .25s; }
+  .quiz-opt:hover { transform: translateY(-2px); border-color: #6a6970; }
+  .quiz-opt:active { transform: scale(.98); }
+  .quiz-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .quiz-opt.is-picked { border-color: var(--accent); }
+  .quiz-opt.is-picked::before { opacity: 1; transform: none; }
+  .quiz-skip { justify-self: start; padding: 6px 2px; border: 0; background: none; color: var(--mute-2); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: transform .4s var(--spring); }
+  .quiz-skip:hover { color: var(--white); }
+  .quiz-skip:active { transform: scale(.97); }
+  .quiz-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .quiz-done { justify-items: start; }
+  .quiz-done-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 12px 30px -10px rgba(245,234,2,.5); }
+  .quiz-done-icon svg { width: 24px; height: 24px; }
 
   /* ---------- Footer ---------- */
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
@@ -769,6 +802,7 @@
 <!-- SVG sprite -->
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5 9.5 17.5 19.5 7"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></symbol>
@@ -922,22 +956,19 @@
     <h2 id="cta-title" class="display display--lg display--dark">Побачте <em class="hl">свій сайт</em> до оплати</h2>
     <div class="cta-grid">
       <div>
-        <h3>Розкажіть про бізнес, а ми:</h3>
+        <h3>Залиште номер, а ми:</h3>
         <ul class="offer-list">
+          <li>зателефонуємо протягом 10 хвилин</li>
           <li>розберемось у вашій ніші та клієнтах</li>
           <li>за добу зробимо перший екран вашого сайту</li>
-          <li>назвемо вартість і термін запуску</li>
         </ul>
         <p>Сподобається, працюємо далі. Ні, ви нічого не винні.</p>
         <form class="pill-form" data-lead="cta" novalidate>
-          <label class="sr-only" for="cta-name">Ім'я</label>
-          <input id="cta-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required>
-          <span class="sep" aria-hidden="true"></span>
-          <label class="sr-only" for="cta-contact">Телефон або месенджер</label>
-          <input id="cta-contact" name="contact" type="text" placeholder="Телефон чи нік" autocomplete="tel" required>
+          <label class="sr-only" for="cta-phone">Ваш номер телефону</label>
+          <input id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
           <button class="btn btn--white btn--sm" type="submit">Отримати перший екран</button>
         </form>
-        <div class="form-success" role="status">Дякуємо! Напишемо вам, поставимо кілька питань про бізнес і за добу покажемо перший екран вашого сайту.</div>
+        <div class="form-success" role="status">Дякуємо! Зателефонуємо протягом 10 хвилин, поставимо кілька питань про бізнес і покажемо перший екран вашого сайту.</div>
         <p class="form-note">Зручніше написати? <a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></p>
       </div>
     </div>
@@ -1073,10 +1104,8 @@
         <p class="wf-label">Ваш бонус</p>
         <strong class="display wf-title" data-prize>—</strong>
         <form class="wf-form" data-claim-form novalidate>
-          <label class="sr-only" for="w-name">Ім'я</label>
-          <input id="w-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required>
-          <label class="sr-only" for="w-contact">Телефон або месенджер</label>
-          <input id="w-contact" name="contact" type="text" placeholder="Телефон чи нік" autocomplete="tel" required>
+          <label class="sr-only" for="w-phone">Ваш номер телефону</label>
+          <input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
           <button class="btn wf-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </form>
         <p class="wf-note">Тримаємо для вас ще <span class="timer" data-timer>72:00:00</span></p>
@@ -1244,41 +1273,63 @@
 
 <!-- ============ FINAL CTA ============ -->
 <section id="contact" class="section band-bg wrap">
-  <h2 class="display display--xl reveal">Отримайте <em class="hl">перший екран</em></h2>
+  <h2 class="display display--xl reveal">Отримайте перший екран<br><em class="hl">вже сьогодні</em></h2>
 
   <div class="contact-grid">
-    <div>
-      <p class="lead reveal">Розкажіть про бізнес у двох словах. Розберемось у вашій задачі й за добу безкоштовно зробимо перший екран сайту. Без передоплати і зобов'язань.</p>
-      <div class="direct reveal d1">
+    <div class="contact-copy">
+      <p class="lead reveal">Заповніть форму — зателефонуємо протягом 10 хвилин. Розберемось у вашому бізнесі й безкоштовно зробимо перший екран сайту. Без передоплати і зобов'язань.</p>
+    </div>
+    <div class="direct reveal d1">
         <!-- TODO: замінити на реальні контакти -->
         <a href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram<small>@gvision_agency</small></a>
         <a href="https://wa.me/380000000000" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp<small>+380 00 000 00 00</small></a>
         <a href="mailto:hello@gvision.agency"><svg><use href="#i-mail"/></svg>Email<small>hello@gvision.agency</small></a>
-      </div>
     </div>
 
-    <div class="reveal d1" data-lead-wrap>
-      <form class="main-form" data-lead="contact" novalidate>
-        <div class="row">
-          <div class="field"><label for="c-name">Ім'я</label><input id="c-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required></div>
-          <div class="field"><label for="c-contact">Телефон або месенджер</label><input id="c-contact" name="contact" type="text" placeholder="+380 / @telegram" autocomplete="tel" required></div>
+    <div class="contact-form reveal d1">
+      <form class="quiz" data-quiz novalidate>
+        <div class="quiz-step is-active" data-step="phone">
+          <p class="quiz-badge"><svg aria-hidden="true"><use href="#i-clock"/></svg>Зателефонуємо протягом 10 хвилин</p>
+          <div class="field"><label for="c-phone">Ваш номер телефону</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone></div>
+          <button class="btn btn--primary btn--block" type="submit">Отримати перший екран безкоштовно <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
+          <p class="privacy">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних. Без спаму — лише дзвінок щодо вашої заявки.</p>
         </div>
-        <div class="field"><label for="c-type">Тип сайту</label>
-            <select id="c-type" name="type">
-              <option value="landing">Landing Page</option>
-              <option value="corporate">Багатосторінковий сайт</option>
-              <option value="shop">Інтернет-магазин</option>
-              <option value="redesign">Редизайн сайту</option>
-              <option value="unknown" selected>Ще не знаю</option>
-            </select>
+
+        <div class="quiz-head" hidden>
+          <p class="quiz-thanks"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Номер отримали.</b> Зателефонуємо протягом 10 хвилин.</span></p>
+          <p class="quiz-hint">Поки чекаєте — 3 питання, щоб перший екран був точнішим. Можна пропустити.</p>
+          <div class="quiz-bar" aria-hidden="true"><i></i></div>
+          <p class="quiz-count" aria-live="polite"></p>
+        </div>
+        <div class="quiz-step" data-step="type">
+          <p class="quiz-q" tabindex="-1">Який сайт вам потрібен?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" type="button" data-val="landing">Лендинг</button><button class="quiz-opt" type="button" data-val="corporate">Багатосторінковий сайт</button><button class="quiz-opt" type="button" data-val="shop">Інтернет-магазин</button><button class="quiz-opt" type="button" data-val="redesign">Редизайн</button><button class="quiz-opt" type="button" data-val="unknown">Ще не знаю</button>
           </div>
-        <button class="btn btn--primary btn--block" type="submit">Отримати перший екран безкоштовно <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
-        <p class="privacy">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних. Без спаму — лише відповідь на вашу заявку.</p>
+          <button class="quiz-skip" type="button" data-skip>Пропустити питання</button>
+        </div>
+        <div class="quiz-step" data-step="business">
+          <p class="quiz-q" tabindex="-1">Чим займається ваш бізнес?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" type="button" data-val="services">Послуги</button><button class="quiz-opt" type="button" data-val="goods">Продаж товарів</button><button class="quiz-opt" type="button" data-val="b2b">B2B, виробництво</button><button class="quiz-opt" type="button" data-val="edu">Навчання, заходи</button><button class="quiz-opt" type="button" data-val="other">Інше</button>
+          </div>
+          <button class="quiz-skip" type="button" data-skip>Пропустити питання</button>
+        </div>
+        <div class="quiz-step" data-step="when">
+          <p class="quiz-q" tabindex="-1">Коли потрібен сайт?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" type="button" data-val="asap">Якомога швидше</button><button class="quiz-opt" type="button" data-val="month">Протягом місяця</button><button class="quiz-opt" type="button" data-val="later">Поки прицінююсь</button>
+          </div>
+          <button class="quiz-skip" type="button" data-skip>Пропустити питання</button>
+        </div>
+
+        <div class="quiz-step quiz-done" data-step="done" role="status">
+          <span class="quiz-done-icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <p class="quiz-q" tabindex="-1">Дякуємо, заявку отримано</p>
+          <p class="quiz-hint">Зателефонуємо протягом 10 хвилин. Якщо зручніше писати — ми в Telegram.</p>
+          <a class="btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Написати в Telegram</a>
+        </div>
       </form>
-      <div class="contact-success" role="status">
-        <p class="eyebrow muted">Заявку отримано</p>
-        <p class="lead">Дякуємо! Напишемо вам, поставимо кілька питань про бізнес і за добу покажемо перший екран вашого сайту.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1308,15 +1359,25 @@
     const payload = { ...data, page: location.href, ts: new Date().toISOString() };
     if (!CONFIG.leadEndpoint) { console.info('[G.Vision lead]', payload); return true; }
     try {
-      const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       return r.ok;
     } catch (e) { return false; }
   }
 
+  /* phone: 9-15 digits, any common separators */
+  const phoneOk = v => { const d = v.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15 && /^[+\d\s()\-]+$/.test(v.trim()); };
+  document.addEventListener('input', e => {
+    const el = e.target.closest && e.target.closest('[data-phone]');
+    if (!el) return;
+    const clean = el.value.replace(/[^\d+\s()\-]/g, '');
+    if (clean !== el.value) el.value = clean;
+    if (el.getAttribute('aria-invalid') === 'true' && phoneOk(el.value)) el.setAttribute('aria-invalid', 'false');
+  });
+
   function validate(form) {
     let ok = true;
     form.querySelectorAll('[required]').forEach(el => {
-      const bad = !el.value.trim();
+      const bad = el.matches('[data-phone]') ? !phoneOk(el.value) : !el.value.trim();
       el.setAttribute('aria-invalid', bad ? 'true' : 'false');
       if (bad && ok) { el.focus(); ok = false; }
     });
@@ -1378,11 +1439,78 @@
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true }));
 
-  /* ---------- Service CTA -> preselect type ---------- */
-  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
-    const sel = document.getElementById('c-type');
-    sel.value = a.dataset.type;
-  }));
+  /* ---------- Quiz: phone is sent at once; answers are optional and follow as a second message ---------- */
+  (() => {
+    const form = document.querySelector('[data-quiz]');
+    if (!form) return;
+    const steps = Object.fromEntries([...form.querySelectorAll('.quiz-step')].map(el => [el.dataset.step, el]));
+    const questions = ['type', 'business', 'when'];
+    const head = form.querySelector('.quiz-head'), bar = form.querySelector('.quiz-bar i'), count = form.querySelector('.quiz-count');
+    const lead = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), phone: '', answers: {}, sent: false, done: false };
+    let preset = null, queue = [];
+
+    const show = key => {
+      Object.values(steps).forEach(el => el.classList.toggle('is-active', el.dataset.step === key));
+      const qi = questions.indexOf(key);
+      head.hidden = key === 'phone' || key === 'done';
+      if (qi > -1) {
+        const done = questions.length - queue.length - 1; // questions already passed (answered, skipped or pre-set)
+        bar.style.setProperty('--p', (done / questions.length).toFixed(3));
+        count.textContent = 'Питання ' + (done + 1) + ' з ' + questions.length + ' · необов’язково';
+      }
+      const focusEl = steps[key].querySelector('.quiz-q');
+      if (focusEl && key !== 'phone') focusEl.focus({ preventScroll: true });
+    };
+
+    const sendAnswers = () => {
+      if (lead.done || !lead.sent || !Object.keys(lead.answers).length) return;
+      lead.done = true;
+      sendLead({ source: 'contact', stage: 'quiz', lead_id: lead.id, phone: lead.phone, answers: lead.answers });
+    };
+
+    const next = () => {
+      const key = queue.shift();
+      if (key) show(key);
+      else { bar.style.setProperty('--p', 1); sendAnswers(); show('done'); }
+    };
+
+    // service cards ("Отримати перший екран" on a price card) pre-answer the first question
+    document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
+      const btn = steps.type.querySelector('[data-val="' + a.dataset.type + '"]');
+      if (btn) preset = { val: a.dataset.type, label: btn.textContent };
+    }));
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!steps.phone.classList.contains('is-active') || !validate(steps.phone)) return;
+      const btn = steps.phone.querySelector('[type=submit]');
+      btn.disabled = true;
+      lead.phone = form.elements.phone.value.trim();
+      const data = { source: 'contact', stage: 'phone', lead_id: lead.id, phone: lead.phone };
+      if (preset) { data.type = preset.label; lead.answers.type = preset.label; }
+      const ok = await sendLead(data);
+      btn.disabled = false;
+      if (!ok) { alert('Не вдалося надіслати. Напишіть нам у Telegram, будь ласка.'); return; }
+      lead.sent = true;
+      queue = questions.filter(q => !(q === 'type' && preset));
+      if (preset) delete lead.answers.type; // already sent with the phone
+      next();
+    });
+
+    form.addEventListener('click', e => {
+      const opt = e.target.closest('.quiz-opt'), skip = e.target.closest('[data-skip]');
+      if (opt) {
+        const step = opt.closest('.quiz-step');
+        step.querySelectorAll('.quiz-opt').forEach(o => o.classList.toggle('is-picked', o === opt));
+        lead.answers[step.dataset.step] = opt.textContent;
+        setTimeout(next, 260);
+      } else if (skip) next();
+    });
+
+    // left halfway: send whatever was answered
+    addEventListener('pagehide', sendAnswers);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendAnswers(); });
+  })();
 
   /* ---------- Lead forms ---------- */
   document.querySelectorAll('form[data-lead]').forEach(form => {
@@ -1557,7 +1685,7 @@
       setTimeout(() => {
         save(state);
         render(state);
-        if (innerWidth >= 700) document.getElementById('w-name').focus({ preventScroll: true });
+        if (innerWidth >= 700) document.getElementById('w-phone').focus({ preventScroll: true });
       }, reduce ? 50 : 6200);
     }
     spinBtns.forEach(b => b.addEventListener('click', spin));
