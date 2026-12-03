@@ -661,6 +661,16 @@
     .pill-form input { height: 52px; padding-inline: 14px; }
     .pill-form .btn { width: 100%; min-width: 0; height: 52px; padding-inline: 16px; white-space: normal; text-align: center; line-height: 1.2; }
   }
+  /* typography: balanced headings, no orphans in text */
+  h1, h2, h3, h4, .display, figcaption { text-wrap: balance; }
+  p, li, dd, blockquote, .answer, .lead, small, label, summary { text-wrap: pretty; }
+  .nowrap { white-space: nowrap; }
+  @media (max-width: 374px) { .case-cap { font-size: 16px; } }
+  @media (min-width: 640px) { .cta-card .display--lg { font-size: clamp(28px, 3.2vw, 46px); } }
+  @media (max-width: 767px) { .cta-card .display--lg { font-size: clamp(24px, 7vw, 34px); } }
+  @media (max-width: 767px) { .display--xl { font-size: clamp(27px, 8.2vw, 40px); } .display--lg { font-size: clamp(26px, 7.6vw, 38px); } }
+  @media (max-width: 374px) { .pill-form .btn { font-size: 15px; white-space: nowrap; } }
+  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
 </style>
 </head>
 <body class="page-solid">
@@ -898,7 +908,7 @@
       <div>
         <h3>Залиште номер, а ми:</h3>
         <ul class="offer-list">
-          <li>зателефонуємо протягом 10 хвилин</li>
+          <li>зателефонуємо вам за 10 хвилин</li>
           <li>розберемось у вашій ніші та клієнтах</li>
           <li>за добу зробимо перший екран вашого сайту</li>
         </ul>
@@ -909,7 +919,7 @@
           <button class="btn btn--white btn--sm" type="submit">Отримати перший екран</button>
         </form>
         <div class="form-success" role="status">Дякуємо! Зателефонуємо протягом 10 хвилин, поставимо кілька питань про бізнес і покажемо перший екран вашого сайту.</div>
-        <p class="form-note">Зручніше написати? <a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p class="form-note">Зручніше написати? <span class="nowrap"><a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></span></p>
       </div>
     </div>
   </div>
@@ -1203,6 +1213,127 @@
       state.claimed = true; save(state); render(state);
     });
   })();
+</script>
+<script>
+/* ---------- Typography: no hanging short words, no one-word lines ---------- */
+(() => {
+  const NB = ' ', WJ = '⁠';
+  // service words that stay on the line with the NEXT word
+  const SHORT = 'а|і|й|в|у|з|о|та|до|за|на|не|ні|по|чи|що|як|від|для|без|під|над|при|про|між|із|зі|об|це|ми|ви|але|або|щоб|аж|ще|бо|то';
+  const reShort = new RegExp('(^|[\\s\\u00a0(«"„“—–·])(' + SHORT + ')(,?)[ \\t\\n]+', 'giu');
+  const reNum = /(\d[\d.,:+%]*)[ \t\n]+(?=[^\s\d·—–])/g;   // 3 дні, 10 хвилин
+  const reRange = /(\d)[–—](\d)/g;                          // 10–20 never splits
+  const reDash = /[ \t\n]+([—–·])/g;                        // слово — далі
+  const reDot = /·[ \t\n]+/g;                               // Telegram · WhatsApp
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|svg|SVG|TEXT|NOSCRIPT)$/;
+  const fix = t => {
+    let s = t;
+    for (let i = 0; i < 3; i++) s = s.replace(reShort, (m, pre, w, c) => pre + w + c + NB);
+    return s.replace(/(\p{L})-(?=\p{L})/gu, '$1-' + WJ).replace(reRange, '$1' + WJ + '–' + WJ + '$2').replace(reNum, '$1' + NB).replace(reDash, NB + '$1').replace(reDot, '·' + NB);
+  };
+  const textNodes = root => {
+    const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => { for (let p = n.parentNode; p && p !== root.parentNode; p = p.parentNode) if (p.nodeType === 1 && SKIP.test(p.nodeName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }
+    });
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  };
+
+  /* ---- one-word lines: measure real lines, glue the lonely word to a neighbour ---- */
+  const BLOCKS = 'p, li, h1, h2, h3, h4, summary, .answer, figcaption, blockquote, dd, small, label, button, a.btn, .faq-tab';
+  const isWS = c => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+  const original = new Map();   // text node -> value before glueing
+  const units = el => {          // words separated by breakable whitespace, with geometry
+    const out = [];
+    for (const n of textNodes(el)) {
+      const v = n.nodeValue; let i = 0;
+      while (i < v.length) {
+        while (i < v.length && isWS(v[i])) i++;
+        if (i >= v.length) break;
+        let j = i; while (j < v.length && !isWS(v[j])) j++;
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, j);
+        const rs = [...r.getClientRects()].filter(x => x.width > 0);
+        if (rs.length) out.push({ n, i, j, t: v.slice(i, j), top: rs[0].top, bottom: rs[0].bottom, word: /[\p{L}\p{N}]/u.test(v.slice(i, j)) });
+        i = j;
+      }
+    }
+    return out;
+  };
+  const lines = us => {
+    const ls = []; let cur = null;
+    for (const u of us) {
+      const c = (u.top + u.bottom) / 2;
+      if (!cur || c > cur.bottom || c < cur.top) { cur = { top: u.top, bottom: u.bottom, us: [] }; ls.push(cur); }
+      else { cur.top = Math.min(cur.top, u.top); cur.bottom = Math.max(cur.bottom, u.bottom); }
+      cur.us.push(u);
+    }
+    return ls;
+  };
+  const wordsIn = l => l.us.reduce((s, u) => s + u.t.split(/\u00a0/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, 0);
+  const lonely = ls => ls.length < 2 ? 0 : ls.filter(l => wordsIn(l) === 1).length;
+  // the breakable gap between unit a and the following unit b: [node, index] of a whitespace char
+  const gapBetween = (a, b) => {
+    if (a.n === b.n) { for (let k = a.j; k < b.i; k++) if (isWS(a.n.nodeValue[k])) return [a.n, k]; return null; }
+    if (a.j < a.n.nodeValue.length && isWS(a.n.nodeValue[a.j])) return [a.n, a.j];
+    if (b.i > 0 && isWS(b.n.nodeValue[b.i - 1])) return [b.n, b.i - 1];
+    return null;
+  };
+  const glue = ([n, k]) => { if (!original.has(n)) original.set(n, n.nodeValue); const v = n.nodeValue; n.nodeValue = v.slice(0, k) + NB + v.slice(k + 1); return () => { n.nodeValue = v; }; };
+  const boxOf = el => { let b = el; while (b && b !== document.body && getComputedStyle(b).display === 'inline') b = b.parentElement; return b; };
+  const docW = () => document.documentElement.scrollWidth;
+  const overflows = (el, w0, d0) => { const b = boxOf(el); return !!b && (b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().width > w0 + 0.5 || docW() > d0); };
+  const settle = el => {
+    const start = lonely(lines(units(el)));
+    if (!start) return;
+    const undos = [];
+    for (let guard = 0; guard < 8; guard++) {
+      const ls = lines(units(el)), before = lonely(ls);
+      if (!before) break;
+      const li = ls.findIndex(l => wordsIn(l) === 1);
+      const L = ls[li], first = L.us[0], last = L.us[L.us.length - 1];
+      const tries = [];
+      if (li > 0) { const p = ls[li - 1].us; const g = gapBetween(p[p.length - 1], first); if (g) tries.push(g); }   // pull previous word down
+      if (li < ls.length - 1) { const g = gapBetween(last, ls[li + 1].us[0]); if (g) tries.push(g); }               // pull next word up
+      let step = false;
+      const box = boxOf(el), w0 = box ? box.getBoundingClientRect().width : 0, d0 = docW();
+      for (const g of tries) {
+        const undo = glue(g);
+        const after = lines(units(el)), n = lonely(after), nli = after.findIndex(l => wordsIn(l) === 1);
+        // accept when better, or equal but the problem moved up a line (cascade)
+        if (!overflows(el, w0, d0) && (n < before || (n === before && nli >= 0 && nli < li))) { undos.push(undo); step = true; break; }
+        undo();
+      }
+      if (!step) break;
+    }
+    if (lonely(lines(units(el))) >= start) undos.reverse().forEach(u => u());   // no real gain: restore
+  };
+  const CAND = BLOCKS + ', b, span, em, strong, i';
+  const isBox = el => el.matches(BLOCKS) || getComputedStyle(el).display !== 'inline';
+  const leafBlocks = root => [...(root.matches && root.matches(CAND) ? [root] : []), ...root.querySelectorAll(CAND)]
+    .filter(el => el.getClientRects().length && isBox(el) && ![...el.querySelectorAll(CAND)].some(d => d.textContent.trim() && isBox(d)) && !el.closest('.sr-only, [aria-hidden="true"], svg'));
+  const settleAll = root => leafBlocks(root).forEach(settle);
+
+  const run = root => {
+    textNodes(root).forEach(n => { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+    settleAll(root);
+  };
+  run(document.body);
+  const reflow = () => { original.forEach((v, n) => { n.nodeValue = v; }); original.clear(); settleAll(document.body); };
+  document.fonts && document.fonts.ready.then(reflow);
+  let lastW = innerWidth, rt;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(reflow, 150); });
+  // content that appears later (opened accordion, switched tab, new quiz step)
+  let queued = new Set(), timer;
+  const flush = () => { queued.forEach(n => n.isConnected && run(n)); queued = new Set(); };
+  new MutationObserver(list => {
+    list.forEach(m => {
+      m.addedNodes.forEach(n => { if (n.nodeType === 1 && !SKIP.test(n.nodeName)) queued.add(n); });
+      if (m.type === 'attributes' && m.target.nodeType === 1) queued.add(m.target);
+    });
+    if (!queued.size) return;
+    clearTimeout(timer); timer = setTimeout(flush, 40);
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
+})();
 </script>
 </body>
 </html>

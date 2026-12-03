@@ -654,7 +654,7 @@
   .principles { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
   .principles-label { margin: 0 0 var(--s4); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute-2); }
   .principles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
-  @media (min-width: 1280px) { .principles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1800px) { .principles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 900px) and (max-width: 1279px) { .founder { grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); } .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
   .principles li { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: start; }
   .principles .pi { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(245,234,2,.1); border: 1px solid rgba(245,234,2,.35); color: var(--accent); transition: transform .7s var(--spring); }
@@ -906,9 +906,36 @@
     .direct a small { flex-basis: 100%; margin-left: 34px; text-align: left; }
   }
   /* tablet: wheel title in proportion to its half-width column */
-  @media (min-width: 640px) and (max-width: 1023px) { .wf-title { font-size: clamp(30px, 4.8vw, 42px); } }
+  @media (min-width: 640px) and (max-width: 1023px) { .wf-title { font-size: clamp(26px, 3.8vw, 34px); } }
+  @media (min-width: 1024px) { .wf-title { font-size: clamp(36px, 3.6vw, 54px); } }
   /* tablet: founder photo as a wide card, not a full-screen square */
   @media (min-width: 600px) and (max-width: 899px) { .founder-photo { aspect-ratio: 3 / 2; } .founder-photo img { object-position: 42% 30%; } }
+  /* typography: balanced headings, no orphans in text */
+  h1, h2, h3, h4, .display, figcaption { text-wrap: balance; }
+  p, li, dd, blockquote, .answer, .lead, small, label, summary { text-wrap: pretty; }
+  /* typography helpers */
+  .nowrap { white-space: nowrap; }
+  @media (max-width: 374px) { .case-cap { font-size: 16px; } }
+  @media (min-width: 1024px) { .faq-side .display { font-size: clamp(32px, 2.7vw, 40px); } }
+  @media (max-width: 767px) { .cta-card .display--lg { font-size: clamp(24px, 7vw, 34px); } }
+  @media (max-width: 1023px) { .faq-tab .tl-x { display: none; } }
+  @media (max-width: 767px) {
+    .display--xl { font-size: clamp(27px, 8.2vw, 40px); }
+    .display--lg { font-size: clamp(26px, 7.6vw, 38px); }
+    .wf-title { font-size: clamp(22px, 6.8vw, 34px); }
+  }
+  @media (min-width: 640px) { .cta-card .display--lg { font-size: clamp(28px, 3.2vw, 46px); } }
+  @media (max-width: 374px) { .pill-form .btn { font-size: 15px; white-space: nowrap; } }
+  /* narrow phones: give text the room it needs to wrap cleanly */
+  @media (max-width: 374px) {
+    .cta-card { padding-inline: 18px; }
+    .faq-item summary { gap: 12px; padding: 18px 14px 18px 16px; font-size: 15px; }
+    .faq-item .tg { width: 34px; height: 34px; border-radius: 10px; }
+    .faq-item .answer { padding: 0 16px 18px; }
+    .quiz-badge { font-size: 13px; padding-inline: 8px 12px; gap: 8px; }
+  }
+  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  @media (min-width: 1280px) and (max-width: 1799px) { .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
 </style>
 </head>
 <body>
@@ -1023,7 +1050,7 @@
 <!-- ============ CASES ============ -->
 <section id="cases" class="section band-black wrap">
   <div class="section-head">
-    <h2 class="display display--xl reveal">Подивіться,<br><em class="hl">за що нам платять</em></h2>
+    <h2 class="display display--xl reveal">Роботи, за які<br><em class="hl">нам платять</em></h2>
     <p class="lead soft reveal d1">Кожен проєкт почався з короткої розмови про бізнес. Ваш почнеться так само.</p>
   </div>
   <div class="cases">
@@ -1078,7 +1105,7 @@
       <div>
         <h3>Залиште номер, а ми:</h3>
         <ul class="offer-list">
-          <li>зателефонуємо протягом 10 хвилин</li>
+          <li>зателефонуємо вам за 10 хвилин</li>
           <li>розберемось у вашій ніші та клієнтах</li>
           <li>за добу зробимо перший екран вашого сайту</li>
         </ul>
@@ -1089,7 +1116,7 @@
           <button class="btn btn--white btn--sm" type="submit">Отримати перший екран</button>
         </form>
         <div class="form-success" role="status">Дякуємо! Зателефонуємо протягом 10 хвилин, поставимо кілька питань про бізнес і покажемо перший екран вашого сайту.</div>
-        <p class="form-note">Зручніше написати? <a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p class="form-note">Зручніше написати? <span class="nowrap"><a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></span></p>
       </div>
     </div>
   </div>
@@ -1117,8 +1144,8 @@
     <article class="price-card reveal d1">
       
       <div class="pc-art pc-art--multi" aria-hidden="true"><div class="pa-page pa-page--back2"></div><div class="pa-page pa-page--back1"></div><div class="pa-page pa-page--front"><b></b><i></i><i></i><span></span></div></div>
-      <h3><i>02</i>Багатосторінковий сайт</h3>
-      <p class="desc">Послуги, кейси, блог, кілька мов. Клієнт сам знаходить відповіді й приходить на розмову підготовленим.</p>
+      <h3><i>02</i>Сайт компанії</h3>
+      <p class="desc">Послуги, кейси, блог, кілька мов. Клієнт сам знаходить відповіді й приходить на розмову готовим.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
         <strong class="pc-term-value">10–20 днів</strong>
@@ -1129,7 +1156,7 @@
       
       <div class="pc-art pc-art--shop" aria-hidden="true"><div class="pa-shop"><i></i><i></i><i></i><i></i></div><span class="pa-cart"><svg><use href="#i-cart"/></svg></span></div>
       <h3><i>03</i>Інтернет-магазин</h3>
-      <p class="desc">Каталог, фільтри, кошик, онлайн-оплата. Покупець оформлює замовлення без дзвінка менеджеру.</p>
+      <p class="desc">Каталог, фільтри, кошик і онлайн-оплата. Покупці оформлюють замовлення самі, без дзвінка менеджеру.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
         <strong class="pc-term-value">від 1 місяця</strong>
@@ -1206,7 +1233,7 @@
       <li>аналіз конкурентів</li><li>швидке завантаження</li><li>базове SEO</li><li>аналітика для реклами</li><li>редагуєте самі</li>
     </ul>
   </div>
-  <p class="fine reveal">Домен і хостинг оплачуються окремо, з налаштуванням допоможемо.</p>
+  <p class="fine reveal">Домен і хостинг оплачуються окремо. Допоможемо з налаштуванням.</p>
 </section>
 
 <!-- ============ WHEEL OF FORTUNE ============ -->
@@ -1250,13 +1277,13 @@
 <!-- ============ WHY US ============ -->
 <section id="why" class="section band-black wrap">
   <div class="why-head">
-    <h2 class="display display--lg reveal">Чому з нами<br><em class="hl">простіше</em></h2>
+    <h2 class="display display--lg reveal">Чому з нами<br><em class="hl">все простіше</em></h2>
   </div>
 
   <div class="why-grid">
     <article class="why-card why-card--wide reveal" data-glow>
       <div class="why-top"><div class="why-merge" aria-hidden="true"><span>Тексти</span><span>Дизайн</span><span>Розробка</span><span>Запуск</span><img src="assets/logo-g.png" alt="" width="44" height="44"></div><span class="why-num">01</span></div>
-      <h3>Одна команда замість п’яти підрядників</h3>
+      <h3>Одна команда на весь проєкт</h3>
       <p>Тексти, дизайн, розробка й запуск в одних руках. Нікого не треба зводити між собою й підганяти.</p>
     </article>
     <article class="why-card reveal d1" data-glow>
@@ -1271,12 +1298,12 @@
     </article>
     <article class="why-card reveal" data-glow>
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H9.5L4 20.5v-16Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="why-num">04</span></div>
-      <h3>Без технічного жаргону</h3>
+      <h3>Без жаргону</h3>
       <p>Webflow, WordPress чи власний код: підберемо самі й пояснимо, чому. Керувати сайтом зможете без програміста.</p>
     </article>
     <article class="why-card reveal d1" data-glow>
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><span class="why-num">05</span></div>
-      <h3>Готові до нового ринку</h3>
+      <h3>Нові ринки</h3>
       <p>Робимо багатомовні сайти для України, Європи та США. Зокрема для тих, хто починає бізнес у новій країні.</p>
     </article>
     <article class="why-card why-card--wide reveal d2" data-glow>
@@ -1361,13 +1388,13 @@
 <section id="faq" class="section band-black wrap" aria-labelledby="faq-title">
   <div class="faq-grid">
     <div class="faq-side">
-      <h2 id="faq-title" class="display display--xl reveal">Відповідаємо<br><em class="hl">чесно</em></h2>
+      <h2 id="faq-title" class="display display--xl reveal">Чесні відповіді<br><em class="hl">на ваші питання</em></h2>
       <p class="faq-lead reveal d1">Зібрали питання, які нам ставлять перед стартом найчастіше. Оберіть тему, яка вас хвилює.</p>
       <div class="faq-tabs reveal d1" role="tablist" aria-label="Теми питань">
-        <button class="faq-tab" type="button" role="tab" id="faq-tab-pay" aria-controls="faq-p-pay" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true"><svg><use href="#i-q-pay"/></svg></span>Оплата і ризики<span class="tc" aria-hidden="true">5</span></button>
-        <button class="faq-tab" type="button" role="tab" id="faq-tab-time" aria-controls="faq-p-time" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-time"/></svg></span>Терміни і процес<span class="tc" aria-hidden="true">4</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-pay" aria-controls="faq-p-pay" aria-selected="true" tabindex="0"><span class="ti" aria-hidden="true"><svg><use href="#i-q-pay"/></svg></span><span>Оплата<span class="tl-x"> і ризики</span></span><span class="tc" aria-hidden="true">5</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-time" aria-controls="faq-p-time" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-time"/></svg></span><span>Терміни<span class="tl-x"> і процес</span></span><span class="tc" aria-hidden="true">4</span></button>
         <button class="faq-tab" type="button" role="tab" id="faq-tab-result" aria-controls="faq-p-result" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-result"/></svg></span>Результат<span class="tc" aria-hidden="true">4</span></button>
-        <button class="faq-tab" type="button" role="tab" id="faq-tab-own" aria-controls="faq-p-own" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-own"/></svg></span>Доступи і підтримка<span class="tc" aria-hidden="true">5</span></button>
+        <button class="faq-tab" type="button" role="tab" id="faq-tab-own" aria-controls="faq-p-own" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true"><svg><use href="#i-q-own"/></svg></span><span>Доступи<span class="tl-x"> і підтримка</span></span><span class="tc" aria-hidden="true">5</span></button>
       </div>
       <div class="faq-ask reveal d2">
         <b>Не знайшли свого питання?</b>
@@ -1401,7 +1428,7 @@
       <div class="faq-panel" role="tabpanel" id="faq-p-time" aria-labelledby="faq-tab-time" hidden>
         <details class="faq-item" open>
           <summary>Скільки часу займає розробка?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
-          <div class="answer">Лендинг: <b>від 3 днів</b>. Багатосторінковий сайт: <b>10–20 днів</b>. Інтернет-магазин: <b>від 1 місяця</b>. Перший екран показуємо вже за добу. Точні терміни прописуємо в договорі.</div>
+          <div class="answer">Лендинг: <b>від 3 днів</b>. Сайт компанії: <b>10–20 днів</b>. Інтернет-магазин: <b>від 1 місяця</b>. Перший екран показуємо вже за добу. Точні терміни прописуємо в договорі.</div>
         </details>
         <details class="faq-item">
           <summary>Скільки мого часу це забере?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
@@ -1445,7 +1472,7 @@
         </details>
         <details class="faq-item">
           <summary>На чому ви робите сайти?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
-          <div class="answer">На Webflow, WordPress/WooCommerce або власному коді. Обираємо під вашу задачу і бюджет та пояснюємо вибір простими словами, без технічного жаргону.</div>
+          <div class="answer">На Webflow, WordPress або власному коді, магазини — на WooCommerce. Обираємо під вашу задачу і бюджет та пояснюємо вибір простими словами, без технічного жаргону.</div>
         </details>
         <details class="faq-item">
           <summary>Що з доменом і хостингом?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
@@ -1465,7 +1492,7 @@
 
 <!-- ============ FINAL CTA ============ -->
 <section id="contact" class="section band-bg wrap">
-  <h2 class="display display--xl reveal">Отримайте перший екран<br><em class="hl">вже сьогодні</em></h2>
+  <h2 class="display display--xl reveal">Перший екран<br><em class="hl">вже сьогодні</em></h2>
 
   <div class="contact-grid">
     <div class="contact-copy">
@@ -1496,7 +1523,7 @@
         <div class="quiz-step" data-step="type">
           <p class="quiz-q" tabindex="-1">Який сайт вам потрібен?</p>
           <div class="quiz-opts">
-            <button class="quiz-opt" type="button" data-val="landing">Лендинг</button><button class="quiz-opt" type="button" data-val="corporate">Багатосторінковий сайт</button><button class="quiz-opt" type="button" data-val="shop">Інтернет-магазин</button><button class="quiz-opt" type="button" data-val="redesign">Редизайн</button><button class="quiz-opt" type="button" data-val="unknown">Ще не знаю</button>
+            <button class="quiz-opt" type="button" data-val="landing">Лендинг</button><button class="quiz-opt" type="button" data-val="corporate">Сайт компанії</button><button class="quiz-opt" type="button" data-val="shop">Інтернет-магазин</button><button class="quiz-opt" type="button" data-val="redesign">Редизайн</button><button class="quiz-opt" type="button" data-val="unknown">Ще не знаю</button>
           </div>
           <button class="quiz-skip" type="button" data-skip>Пропустити питання</button>
         </div>
@@ -1938,6 +1965,127 @@
       panel.querySelectorAll('.faq-item[open]').forEach(d => { if (d !== e.target) d.open = false; });
     }, true);
   });
+})();
+</script>
+<script>
+/* ---------- Typography: no hanging short words, no one-word lines ---------- */
+(() => {
+  const NB = ' ', WJ = '⁠';
+  // service words that stay on the line with the NEXT word
+  const SHORT = 'а|і|й|в|у|з|о|та|до|за|на|не|ні|по|чи|що|як|від|для|без|під|над|при|про|між|із|зі|об|це|ми|ви|але|або|щоб|аж|ще|бо|то';
+  const reShort = new RegExp('(^|[\\s\\u00a0(«"„“—–·])(' + SHORT + ')(,?)[ \\t\\n]+', 'giu');
+  const reNum = /(\d[\d.,:+%]*)[ \t\n]+(?=[^\s\d·—–])/g;   // 3 дні, 10 хвилин
+  const reRange = /(\d)[–—](\d)/g;                          // 10–20 never splits
+  const reDash = /[ \t\n]+([—–·])/g;                        // слово — далі
+  const reDot = /·[ \t\n]+/g;                               // Telegram · WhatsApp
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|svg|SVG|TEXT|NOSCRIPT)$/;
+  const fix = t => {
+    let s = t;
+    for (let i = 0; i < 3; i++) s = s.replace(reShort, (m, pre, w, c) => pre + w + c + NB);
+    return s.replace(/(\p{L})-(?=\p{L})/gu, '$1-' + WJ).replace(reRange, '$1' + WJ + '–' + WJ + '$2').replace(reNum, '$1' + NB).replace(reDash, NB + '$1').replace(reDot, '·' + NB);
+  };
+  const textNodes = root => {
+    const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => { for (let p = n.parentNode; p && p !== root.parentNode; p = p.parentNode) if (p.nodeType === 1 && SKIP.test(p.nodeName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }
+    });
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  };
+
+  /* ---- one-word lines: measure real lines, glue the lonely word to a neighbour ---- */
+  const BLOCKS = 'p, li, h1, h2, h3, h4, summary, .answer, figcaption, blockquote, dd, small, label, button, a.btn, .faq-tab';
+  const isWS = c => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+  const original = new Map();   // text node -> value before glueing
+  const units = el => {          // words separated by breakable whitespace, with geometry
+    const out = [];
+    for (const n of textNodes(el)) {
+      const v = n.nodeValue; let i = 0;
+      while (i < v.length) {
+        while (i < v.length && isWS(v[i])) i++;
+        if (i >= v.length) break;
+        let j = i; while (j < v.length && !isWS(v[j])) j++;
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, j);
+        const rs = [...r.getClientRects()].filter(x => x.width > 0);
+        if (rs.length) out.push({ n, i, j, t: v.slice(i, j), top: rs[0].top, bottom: rs[0].bottom, word: /[\p{L}\p{N}]/u.test(v.slice(i, j)) });
+        i = j;
+      }
+    }
+    return out;
+  };
+  const lines = us => {
+    const ls = []; let cur = null;
+    for (const u of us) {
+      const c = (u.top + u.bottom) / 2;
+      if (!cur || c > cur.bottom || c < cur.top) { cur = { top: u.top, bottom: u.bottom, us: [] }; ls.push(cur); }
+      else { cur.top = Math.min(cur.top, u.top); cur.bottom = Math.max(cur.bottom, u.bottom); }
+      cur.us.push(u);
+    }
+    return ls;
+  };
+  const wordsIn = l => l.us.reduce((s, u) => s + u.t.split(/\u00a0/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, 0);
+  const lonely = ls => ls.length < 2 ? 0 : ls.filter(l => wordsIn(l) === 1).length;
+  // the breakable gap between unit a and the following unit b: [node, index] of a whitespace char
+  const gapBetween = (a, b) => {
+    if (a.n === b.n) { for (let k = a.j; k < b.i; k++) if (isWS(a.n.nodeValue[k])) return [a.n, k]; return null; }
+    if (a.j < a.n.nodeValue.length && isWS(a.n.nodeValue[a.j])) return [a.n, a.j];
+    if (b.i > 0 && isWS(b.n.nodeValue[b.i - 1])) return [b.n, b.i - 1];
+    return null;
+  };
+  const glue = ([n, k]) => { if (!original.has(n)) original.set(n, n.nodeValue); const v = n.nodeValue; n.nodeValue = v.slice(0, k) + NB + v.slice(k + 1); return () => { n.nodeValue = v; }; };
+  const boxOf = el => { let b = el; while (b && b !== document.body && getComputedStyle(b).display === 'inline') b = b.parentElement; return b; };
+  const docW = () => document.documentElement.scrollWidth;
+  const overflows = (el, w0, d0) => { const b = boxOf(el); return !!b && (b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().width > w0 + 0.5 || docW() > d0); };
+  const settle = el => {
+    const start = lonely(lines(units(el)));
+    if (!start) return;
+    const undos = [];
+    for (let guard = 0; guard < 8; guard++) {
+      const ls = lines(units(el)), before = lonely(ls);
+      if (!before) break;
+      const li = ls.findIndex(l => wordsIn(l) === 1);
+      const L = ls[li], first = L.us[0], last = L.us[L.us.length - 1];
+      const tries = [];
+      if (li > 0) { const p = ls[li - 1].us; const g = gapBetween(p[p.length - 1], first); if (g) tries.push(g); }   // pull previous word down
+      if (li < ls.length - 1) { const g = gapBetween(last, ls[li + 1].us[0]); if (g) tries.push(g); }               // pull next word up
+      let step = false;
+      const box = boxOf(el), w0 = box ? box.getBoundingClientRect().width : 0, d0 = docW();
+      for (const g of tries) {
+        const undo = glue(g);
+        const after = lines(units(el)), n = lonely(after), nli = after.findIndex(l => wordsIn(l) === 1);
+        // accept when better, or equal but the problem moved up a line (cascade)
+        if (!overflows(el, w0, d0) && (n < before || (n === before && nli >= 0 && nli < li))) { undos.push(undo); step = true; break; }
+        undo();
+      }
+      if (!step) break;
+    }
+    if (lonely(lines(units(el))) >= start) undos.reverse().forEach(u => u());   // no real gain: restore
+  };
+  const CAND = BLOCKS + ', b, span, em, strong, i';
+  const isBox = el => el.matches(BLOCKS) || getComputedStyle(el).display !== 'inline';
+  const leafBlocks = root => [...(root.matches && root.matches(CAND) ? [root] : []), ...root.querySelectorAll(CAND)]
+    .filter(el => el.getClientRects().length && isBox(el) && ![...el.querySelectorAll(CAND)].some(d => d.textContent.trim() && isBox(d)) && !el.closest('.sr-only, [aria-hidden="true"], svg'));
+  const settleAll = root => leafBlocks(root).forEach(settle);
+
+  const run = root => {
+    textNodes(root).forEach(n => { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+    settleAll(root);
+  };
+  run(document.body);
+  const reflow = () => { original.forEach((v, n) => { n.nodeValue = v; }); original.clear(); settleAll(document.body); };
+  document.fonts && document.fonts.ready.then(reflow);
+  let lastW = innerWidth, rt;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(reflow, 150); });
+  // content that appears later (opened accordion, switched tab, new quiz step)
+  let queued = new Set(), timer;
+  const flush = () => { queued.forEach(n => n.isConnected && run(n)); queued = new Set(); };
+  new MutationObserver(list => {
+    list.forEach(m => {
+      m.addedNodes.forEach(n => { if (n.nodeType === 1 && !SKIP.test(n.nodeName)) queued.add(n); });
+      if (m.type === 'attributes' && m.target.nodeType === 1) queued.add(m.target);
+    });
+    if (!queued.size) return;
+    clearTimeout(timer); timer = setTimeout(flush, 40);
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
 })();
 </script>
 </body>
