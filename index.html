@@ -38,7 +38,7 @@
     --s6: 64px; --s7: 96px; --s8: 128px; --s9: 160px;
 
     /* vertical rhythm: section padding, heading-to-content, block-to-block */
-    --sec: 56px; --head: 28px; --block: 40px;
+    --sec: 80px; --head: 28px; --block: 40px;
     --gutter: 24px;
     --header-h: 72px;
     --frame: 0px; --frame-r: 0px;
@@ -52,8 +52,9 @@
     --f-display: "Actay", "Helvetica Neue", Arial, sans-serif;
     --f-body: "Actay", "Helvetica Neue", Arial, sans-serif;
   }
-  @media (min-width: 768px) { :root { --gutter: 48px; --header-h: 104px; --sec: 72px; --head: 36px; --block: 48px; } }
-  @media (min-width: 1024px) { :root { --sec: 80px; --head: 44px; --block: 56px; } }
+  @media (min-width: 768px) { :root { --gutter: 48px; --header-h: 104px; --sec: 112px; --head: 36px; --block: 48px; } }
+  @media (min-width: 1024px) { :root { --sec: 136px; --head: 44px; --block: 56px; } }
+  @media (min-width: 1440px) { :root { --sec: 160px; } }
   @media (min-width: 480px) and (max-width: 767px) { :root { --gutter: 32px; } }
   @media (min-width: 1024px) { :root { --gutter: clamp(64px, 6.25vw, 96px); } }
   /* very wide screens: content stops at 1680px */
@@ -619,7 +620,7 @@
     .why-card:hover .why-bars i { transform: scaleY(1.12); }
   }
 
-  .founder { margin-top: var(--block); display: grid; gap: var(--s4); align-items: center; }
+  .founder { margin-top: var(--sec); display: grid; gap: var(--s4); align-items: center; }
   @media (min-width: 900px) { .founder { grid-template-columns: minmax(280px, 460px) 1fr; gap: var(--s6); } }
   .founder .media { aspect-ratio: 1; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
   .founder .media::before { background: #1a1a1c; opacity: .15; }
