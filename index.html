@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G.Vision — сайти під ключ для бізнесу. Лендинг від €400</title>
-<meta name="description" content="Вебагенція G.Vision: структура, тексти, дизайн, розробка й запуск сайтів під ключ. Лендинг від €400, багатосторінковий сайт від €800. Webflow, WordPress, custom code.">
-<meta property="og:title" content="G.Vision — сайти, що працюють на ваш бізнес">
-<meta property="og:description" content="Сайти під ключ: від структури й текстів до дизайну, розробки та запуску. Лендинг від €400.">
+<title>G.Vision — лендинг під ключ за 3 дні</title>
+<meta name="description" content="Лендинг під ключ за 3 дні, багатосторінковий сайт за 10–20 днів, інтернет-магазини й редизайн. Тексти, дизайн, розробка, форми й аналітика в одній команді. Безкоштовно розрахуємо ваш проєкт.">
+<meta property="og:title" content="Ваш лендинг готовий за 3 дні — G.Vision">
+<meta property="og:description" content="Тексти, дизайн, розробка, форми й аналітика в одній команді. Безкоштовно розрахуємо ваш проєкт.">
 <meta property="og:image" content="assets/logo-g.png">
 <meta name="theme-color" content="#1d1c1f">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -37,7 +37,9 @@
     --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
     --s6: 64px; --s7: 96px; --s8: 128px; --s9: 160px;
 
-    --gutter: 20px;
+    /* vertical rhythm: section padding, heading-to-content, block-to-block */
+    --sec: 56px; --head: 28px; --block: 40px;
+    --gutter: 24px;
     --header-h: 72px;
     --frame: 0px; --frame-r: 0px;
     --pill: 999px;
@@ -50,10 +52,14 @@
     --f-display: "Actay", "Helvetica Neue", Arial, sans-serif;
     --f-body: "Actay", "Helvetica Neue", Arial, sans-serif;
   }
-  @media (min-width: 768px) { :root { --gutter: 32px; --header-h: 104px; } }
-  @media (min-width: 1024px) { .header.wrap, .hero-card { --gutter: 48px; } }
+  @media (min-width: 768px) { :root { --gutter: 48px; --header-h: 104px; --sec: 72px; --head: 36px; --block: 48px; } }
+  @media (min-width: 1024px) { :root { --sec: 80px; --head: 44px; --block: 56px; } }
+  @media (min-width: 480px) and (max-width: 767px) { :root { --gutter: 32px; } }
+  @media (min-width: 1024px) { :root { --gutter: clamp(64px, 6.25vw, 96px); } }
+  /* very wide screens: content stops at 1680px */
+  @media (min-width: 1872px) { :root { --gutter: calc((100vw - 1680px) / 2); } }
 
-  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 96px; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 32px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--bg); color: var(--white); font-family: var(--f-body); font-size: 17px; line-height: 1.7; overflow-x: hidden; }
   img { display: block; max-width: 100%; }
@@ -137,31 +143,39 @@
   }
   .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.1); opacity: 0; transition: opacity .3s; }
   .header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); opacity: 0; transition: opacity .3s var(--ease-out); }
-  .header.is-scrolled::before, .header:has(+ .mobile-menu.is-open)::before { opacity: 1; }
+  .header.is-solid::before, .header.is-scrolled::before, .header:has(+ .mobile-menu.is-open)::before { opacity: 1; }
   .header.is-scrolled::after { opacity: 1; }
   .header.is-hidden { transform: translateY(-100%); }
-  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; transition: transform .5s var(--spring); }
+  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--white); text-decoration: none; transition: transform .5s var(--spring); }
   .brand:hover { transform: translateY(-1px); }
   .brand:active { transform: scale(.97); }
   .brand:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; border-radius: 4px; }
   .brand img { width: 34px; height: 34px; object-fit: contain; }
   .brand span { font-weight: 600; font-size: 21px; letter-spacing: -0.02em; }
   .nav { display: none; align-items: center; gap: 40px; }
-  .nav a { font-size: 17px; color: var(--white); }
-  .nav-badged sup { position: absolute; left: 100%; top: -12px; margin-left: -5px; padding: 3px 6px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 12px; line-height: 1; }
+  .nav a { font-size: 17px; color: var(--white); padding-block: 9px; }
+  .nav-badged sup { position: absolute; left: 100%; top: -12px; margin-left: -5px; padding: 3px 6px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 1; }
   .btn--avatar { padding-left: 5px; gap: 10px; }
   .btn--avatar img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
   .header-actions { display: flex; align-items: center; gap: 10px; }
   .header-actions .icon-btn:not(.burger), .header-actions .btn-cta-long { display: none; }
   .burger { display: inline-grid; }
   @media (min-width: 640px) { .header-actions .icon-btn:not(.burger) { display: inline-grid; } }
-  @media (min-width: 1100px) {
+  @media (min-width: 1280px) {
     .nav { display: flex; }
     .burger { display: none; }
     .header-actions .btn-cta-long { display: inline-flex; }
     .header-actions .btn-cta-short { display: none; }
   }
 
+  @media (max-width: 374px) {
+    .header { gap: 8px; }
+    .brand { gap: 8px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { font-size: 18px; }
+    .header-actions { gap: 8px; }
+    .header-actions .btn--sm { padding: 0 16px; }
+  }
   .mobile-menu {
     position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49; background: var(--bg); padding: var(--s4) var(--gutter) var(--s5);
     display: grid; gap: var(--s2); border-bottom: 1px solid var(--line);
@@ -182,7 +196,7 @@
   .hero-media { position: absolute; inset: 0; z-index: -2; }
   .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 0; }
   /* legibility scrim: top-left for the headline, bottom for prices and buttons */
-  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.84) 30%, rgba(12,12,13,0) 52%), linear-gradient(to bottom, rgba(14,14,15,.74) 0, rgba(14,14,15,.6) 26%, rgba(14,14,15,0) 46%); }
+  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.84) 30%, rgba(12,12,13,0) 52%), linear-gradient(to bottom, rgba(14,14,15,.74) 0, rgba(14,14,15,.7) 40%, rgba(14,14,15,0) 56%); }
   .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; line-height: 1.3; color: var(--white); }
   .hero-eyebrow svg { width: 18px; height: 18px; padding: 3px; border-radius: 4px; background: var(--accent); color: var(--on-accent); }
   .hero-title { margin-top: 14px; font-weight: 400; font-size: clamp(36px, 10.4vw, 58px); line-height: 1.1; letter-spacing: -0.03em; color: var(--white); }
@@ -191,15 +205,16 @@
     background: var(--accent); animation: dot-pulse 3.2s var(--ease-out) infinite;
   }
   @keyframes dot-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.82); } }
+  .hero-sub { margin: 16px 0 0; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.4; letter-spacing: -0.01em; color: var(--white); }
   .hero-foot { display: flex; flex-direction: column; gap: 18px; }
   .hero-steps { list-style: none; margin: 0; padding: 0; display: none; }
   .hero-steps li { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.3; color: var(--white); white-space: nowrap; }
   .hero-steps svg { width: 14px; height: 14px; flex: none; }
-  .hero-offer p { margin: 0; font-size: clamp(19px, 5.2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; color: var(--white); }
-  .hero-ctas { display: grid; gap: 10px; margin-top: 18px; }
+  .hero-ctas { display: grid; gap: 10px; }
   .hero-ctas .btn { height: 52px; font-size: 17px; }
-  @media (max-width: 767px) and (max-height: 740px) { .hero-card { min-height: 700px; } }
-  @media (min-width: 480px) { .hero-ctas { display: flex; } }
+  @media (max-width: 767px) { .hero-media { top: 96px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px); mask-image: linear-gradient(to bottom, transparent, #000 160px); } }
+  @media (max-width: 767px) and (max-height: 740px) { .hero-card { min-height: 640px; } }
+  @media (min-width: 560px) { .hero-ctas { display: flex; flex-wrap: wrap; } }
   @media (min-width: 768px) {
     .hero-card { padding-bottom: 36px; }
     .hero-media img { object-position: 60% 20%; }
@@ -207,17 +222,28 @@
     .hero-copy { padding-top: clamp(8px, 3.4svh, 44px); }
     .hero-eyebrow { font-size: 17px; }
     .hero-title { margin-top: clamp(14px, 2.4svh, 28px); font-size: clamp(52px, min(6.3vw, 12.4svh), 108px); }
+    .hero-sub { margin-top: clamp(16px, 3svh, 32px); font-size: clamp(21px, min(1.9vw, 3.6svh), 30px); }
     .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s5); }
-    .hero-offer p { font-size: clamp(20px, 1.8vw, 28px); }
-    .hero-ctas { margin-top: 24px; }
   }
   @media (min-width: 1100px) {
     .hero-media img { object-position: 52% 20%; }
+  }
+  @media (min-width: 1280px) {
     .hero-steps { display: flex; flex: 1; max-width: 760px; justify-content: space-between; padding-bottom: 15px; }
+  }
+  /* phone held sideways: keep headline, subheading and buttons on one screen */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero-card { min-height: 100svh; padding-bottom: 16px; }
+    .hero-copy { padding-top: 0; }
+    .hero-eyebrow { display: none; }
+    .hero-title { margin-top: 0; font-size: clamp(28px, 10svh, 44px); }
+    .hero-sub { margin-top: 10px; font-size: 17px; }
+    .hero-foot { gap: 12px; }
   }
   /* portrait screens use the vertical photo */
   @media (min-width: 768px) and (orientation: portrait) {
     .hero-media img { object-position: 50% 0; }
+    .hero-shade { background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.8) 22%, rgba(12,12,13,0) 44%), linear-gradient(to bottom, rgba(14,14,15,.7) 0, rgba(14,14,15,.6) 38%, rgba(14,14,15,0) 52%); }
   }
 
   /* ---------- Trust bar ---------- */
@@ -242,40 +268,70 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* ---------- Sections ---------- */
-  .section { padding-block: var(--s7); }
-  @media (min-width: 1024px) { .section { padding-block: var(--s8); } }
-  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s6); }
-  @media (min-width: 1024px) { .section-head { margin-bottom: var(--s8); } }
+  .section { padding-block: var(--sec); }
+  .section--flush { padding-top: 0; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
+  .section-head p { margin: 0; }
+
+  /* ---------- Cases page ---------- */
+  .page-hero { padding: calc(var(--header-h) + var(--s5)) var(--gutter) var(--head); }
+  .page-hero .lead { margin: var(--s2) 0 0; max-width: 640px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s4) 0 0; }
+  .filter { height: 44px; padding: 0 18px; border-radius: var(--pill); border: 1px solid #56555d; background: transparent; color: var(--white); font: inherit; font-size: 16px; cursor: pointer; transition: transform .4s var(--spring); }
+  .filter:hover { transform: translateY(-1px); border-color: var(--white); }
+  .filter:active { transform: scale(.96); }
+  .filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .filter small { margin-left: 6px; font-size: 14px; opacity: .65; }
+  .case[hidden] { display: none; }
 
   /* ---------- Cases ---------- */
-  .cases { display: grid; gap: var(--s6) var(--s4); }
-  @media (min-width: 768px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--s7) var(--s4); } }
+  .cases { display: grid; gap: var(--block) var(--s3); }
+  @media (min-width: 768px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--block) var(--s3); } }
   .case { color: var(--white); text-decoration: none; display: block; }
   .case:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 6px; border-radius: var(--radius); }
-  .media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--bg); aspect-ratio: 3 / 2; }
+  .media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--bg); aspect-ratio: 16 / 10; }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1a1a1c; mix-blend-mode: multiply; opacity: .3; pointer-events: none; }
-  .media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.6), transparent 45%); pointer-events: none; }
+  .media::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1a1a1c; mix-blend-mode: multiply; opacity: .12; pointer-events: none; }
+  .media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.6), transparent 32%); pointer-events: none; }
   .case:hover .media img { transform: scale(1.035); }
   .case:active .media img { transform: scale(1.015); }
-  .media-tag { position: absolute; left: var(--s3); bottom: var(--s3); z-index: 3; display: inline-flex; gap: 8px; flex-wrap: wrap; }
-  .chip { font-size: 13px; line-height: 1; padding: 8px 12px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.22); color: #fff; backdrop-filter: blur(6px); }
-  .case-cap { margin-top: 20px; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -0.01em; }
+  .case { position: relative; display: grid; align-content: start; }
+  .case > .media { grid-area: 1 / 1; }
+  .media-tag { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .media-tag .chip { background: transparent; border-color: #4a4950; color: #d0d2d7; }
+  @media (min-width: 1024px) {
+    .media-tag { grid-area: 1 / 1; align-self: end; z-index: 3; margin: 0 0 var(--s3) var(--s3); pointer-events: none; }
+    .media-tag .chip { background: rgba(0,0,0,.55); border-color: rgba(255,255,255,.22); color: #fff; }
+  }
+  .chip { font-size: 14px; line-height: 1; padding: 8px 12px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.22); color: #fff; backdrop-filter: blur(6px); }
+  .media--cover { display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(120% 90% at 30% 20%, #2e2d33, #141416); }
+  .media--cover::before, .media--cover::after { display: none; }
+  .cover-name { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 3.4vw, 48px); letter-spacing: -0.02em; color: var(--white); }
+  .cover-url { font-size: 15px; color: var(--mute-2); }
+  .case-open { position: absolute; right: 16px; top: 16px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; transform: scale(.8); transition: opacity .3s var(--ease-out), transform .5s var(--spring); }
+  .case:hover .case-open, .case:focus-visible .case-open { opacity: 1; transform: none; }
+  .case-desc { position: relative; margin: 6px 0 0; max-width: 560px; font-size: 16px; line-height: 1.5; color: #c4c6cc; }
+  .btn-count { margin-left: -4px; font-size: 12px; opacity: .7; }
+  .case-cap { margin: 16px 0 0; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -0.01em; }
   .case-cap span { color: var(--mute-2); }
-  .case-more { display: flex; justify-content: center; margin-top: var(--s7); }
+  .case-more { display: flex; justify-content: center; margin-top: var(--head); }
 
   /* ---------- CTA card (light) ---------- */
   .cta-card {
     position: relative; overflow: hidden; background: var(--light); color: var(--bg); border-radius: var(--radius-lg);
-    padding: var(--s5) var(--s3);
+    padding: var(--s4) var(--s3);
     box-shadow: 0 1px 2px rgba(0,0,0,.2);
   }
-  @media (min-width: 768px) { .cta-card { padding: var(--s7) 80px var(--s7); } }
+  @media (min-width: 768px) { .cta-card { padding: var(--s5); } }
   .cta-card .eyebrow { color: var(--bg); margin-bottom: 10px; }
-  .cta-grid { display: grid; gap: var(--s5); margin-top: var(--s5); }
-  @media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr 1.05fr; margin-top: var(--s6); } .cta-grid > :last-child { grid-column: 2; } }
+  .cta-grid { margin-top: var(--s3); }
+  @media (min-width: 1024px) { .cta-card { display: grid; grid-template: auto 1fr / 1fr 1.15fr; column-gap: var(--s6); padding: var(--s6); } .cta-grid { grid-area: 1 / 2 / 3 / 3; margin-top: 0; } }
   .cta-card h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; letter-spacing: -0.01em; }
   .cta-card p { margin: 0; color: #4c4f54; font-size: 16px; line-height: 1.65; }
+  .offer-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 17px; line-height: 1.45; }
+  .offer-list li { position: relative; padding-left: 22px; }
+  .offer-list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--bg); }
   .pill-form { margin-top: var(--s4); display: grid; gap: 8px; padding: 8px; border: 1px solid #a6a8ae; border-radius: 12px; background: rgba(255,255,255,.18); }
   .pill-form input { height: 48px; border: 0; background: transparent; padding: 0 12px; font: inherit; font-size: 16px; color: var(--bg); outline: none; border-radius: 8px; min-width: 0; }
   .pill-form .sep { display: none; }
@@ -285,6 +341,7 @@
     .pill-form { grid-template-columns: 1fr 1px 1.2fr auto; align-items: center; }
     .pill-form .sep { display: block; height: 28px; background: #a6a8ae; }
   }
+  .cta-card .form-note { margin-top: 14px; }
   .form-note { margin-top: 14px; font-size: 14px; color: #5c5f64; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .form-note a { color: var(--bg); font-weight: 500; }
 
@@ -294,43 +351,124 @@
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---------- Services ---------- */
-  .services-intro { display: grid; gap: var(--s4); margin: var(--s6) 0 var(--s7); }
-  @media (min-width: 1024px) { .services-intro { grid-template-columns: 1fr 1fr; margin: var(--s7) 0 var(--s8); } }
-  .services-intro p { margin: 0; max-width: 680px; }
   .price-grid { display: grid; gap: var(--s2); }
   @media (min-width: 700px) { .price-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1200px) { .price-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .price-grid { grid-template-columns: repeat(4, 1fr); } .price-card h3 { font-size: clamp(17px, 1.3vw, 23px); } }
   .price-card {
-    position: relative; display: flex; flex-direction: column; min-height: 440px; padding: var(--s4) var(--s3) var(--s3);
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--white);
+    position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 14px 22px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; color: var(--white);
     box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 40px -24px rgba(0,0,0,.6);
     transition: transform .6s var(--spring);
   }
   .price-card:hover { transform: translateY(-6px); }
-  .price-card h3 { margin: 0; font-family: var(--f-display); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-align: center; }
-  .price-card .desc { margin: var(--s2) 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.82); text-align: center; }
-  .price-card .price { margin-top: auto; padding-top: var(--s4); }
-  .price-card .from { font-size: 14px; color: rgba(255,255,255,.78); }
-  .price-card .amount { display: block; font-family: var(--f-display); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 4px; }
-  .price-card .amount--text { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
-  .price-card .term { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; color: rgba(255,255,255,.9); }
-  .price-card .term svg { width: 16px; height: 16px; opacity: .8; }
-  .price-card .btn { margin-top: var(--s3); border-color: rgba(255,255,255,.6); }
+  .price-card > :not(.pc-art):not(.badge) { margin-inline: 10px; }
+  .price-card h3 { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; margin-bottom: 0; font-family: var(--f-display); font-size: clamp(18px, 1.3vw, 23px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  .price-card h3 i { font-style: normal; font-size: 14px; color: var(--accent); }
+  .price-card .desc { margin-top: 10px; margin-bottom: 0; font-size: 16px; line-height: 1.55; color: #c9cbd1; }
+  .pc-term { margin-top: auto; padding-top: 22px; }
+  .pc-term-label { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute-2); }
+  .pc-term-label svg { width: 15px; height: 15px; }
+  .pc-term-value { display: block; margin-top: 6px; font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+  .pc-term-value--text { white-space: normal; font-size: clamp(21px, 1.7vw, 28px); }
+  .price-card .btn { width: auto; align-self: stretch; margin-top: 20px; border-color: rgba(255,255,255,.6); }
   .price-card--accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: none; }
-  .price-card--accent .desc, .price-card--accent .from, .price-card--accent .term { color: rgba(17,17,19,.78); }
+  .price-card--accent h3 i { color: var(--on-accent); }
+  .price-card--accent .desc { color: #2b2a14; }
+  .price-card--accent .pc-term-label { color: #2b2a14; border-color: rgba(17,17,19,.2); }
   .price-card--accent .btn { background: var(--on-accent); color: var(--white); border-color: var(--on-accent); }
   .price-card--accent .btn::before { background: #2a2a2e; }
-  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 12px; border-radius: 999px; background: var(--on-accent); color: var(--accent); white-space: nowrap;  }
+  .badge { position: absolute; top: 24px; right: 24px; z-index: 2; font-size: 14px; font-weight: 500; line-height: 1; padding: 8px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
 
-  .turnkey { margin-top: var(--s7); display: grid; gap: var(--s4); }
-  @media (min-width: 1024px) { .turnkey { grid-template-columns: 1fr 3fr; } }
-  .turnkey h3 { margin: 0; font-family: var(--f-display); font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--heading); }
-  .turnkey ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--s4); }
-  @media (min-width: 640px) { .turnkey ul { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1200px) { .turnkey ul { grid-template-columns: repeat(4, 1fr); } }
-  .turnkey li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; display: flex; gap: 10px; }
-  .turnkey li i { font-style: normal; color: var(--accent-2); font-family: var(--f-display); font-weight: 600; font-size: 12px; padding-top: 4px; }
-  .fine { margin-top: var(--s4); font-size: 15px; color: var(--mute-2); }
+  /* card drawings */
+  .pc-art { position: relative; height: 150px; border-radius: 12px; background: #141416; overflow: hidden; }
+  .price-card--accent .pc-art { background: var(--on-accent); }
+  .pa-page { position: absolute; display: grid; align-content: start; gap: 9px; padding: 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid #45444b; transition: transform .7s var(--spring); }
+  .pa-page b { height: 10px; width: 70%; border-radius: 3px; background: var(--white); }
+  .pa-page i { height: 6px; width: 90%; border-radius: 3px; background: #65646c; }
+  .pa-page i + i { width: 60%; }
+  .pa-page span { height: 14px; width: 42%; border-radius: 7px; background: var(--accent); margin-top: 4px; }
+  .pa-page--one { left: 50%; top: 22px; bottom: -14px; width: 46%; transform: translateX(-50%); }
+  .price-card:hover .pa-page--one { transform: translateX(-50%) translateY(-8px); }
+  .pa-page--back2, .pa-page--back1, .pa-page--front { top: 22px; bottom: -14px; width: 40%; left: 30%; }
+  .pa-page--back2 { transform: translateX(-30%) rotate(-8deg); opacity: .5; }
+  .pa-page--back1 { transform: translateX(-15%) rotate(-4deg); opacity: .75; }
+  .pa-page--front { transform: translateX(15%); }
+  .price-card:hover .pa-page--back2 { transform: translateX(-45%) rotate(-12deg); }
+  .price-card:hover .pa-page--back1 { transform: translateX(-22%) rotate(-6deg); }
+  .pa-shop { position: absolute; left: 50%; top: 20px; display: grid; grid-template-columns: repeat(2, 54px); gap: 10px; transform: translateX(-50%); }
+  .pa-shop i { height: 52px; border-radius: 8px; background: var(--surface-2); border: 1px solid #45444b; position: relative; }
+  .pa-shop i::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; border-radius: 3px; background: #65646c; }
+  .pa-shop i:nth-child(2)::after { background: var(--accent); }
+  .pa-cart { position: absolute; left: calc(50% + 50px); top: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: transform .6s var(--spring); }
+  .pa-cart svg { width: 20px; height: 20px; }
+  .price-card:hover .pa-cart { transform: scale(1.12) rotate(-8deg); }
+  .pa-page--old, .pa-page--new { top: 26px; bottom: -14px; width: 34%; }
+  .pa-page--old { left: 9%; background: #1c1c1f; border-style: dashed; opacity: .7; }
+  .pa-page--old b, .pa-page--old i { background: #4a4950; }
+  .pa-page--new { right: 9%; }
+  .pa-arrow { position: absolute; left: 50%; top: 66px; width: 26px; height: 26px; transform: translateX(-50%); color: var(--accent); transition: transform .6s var(--spring); }
+  .price-card:hover .pa-arrow { transform: translateX(-30%); }
+  .price-card:hover .pa-page--new { transform: translateY(-8px); }
+
+  /* ---------- Included ---------- */
+  .inc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
+  .inc-head .lead { margin: 0; }
+  .inc-grid { display: grid; gap: var(--s2); }
+  @media (min-width: 768px) { .inc-grid { grid-template-columns: repeat(3, 1fr); } .inc-card--wide { grid-column: span 2; } }
+  .inc-card { display: flex; flex-direction: column; min-width: 0; padding: var(--s3); border-radius: 20px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  @media (min-width: 1024px) { .inc-card { padding: 28px; } }
+  .inc-card h3 { margin: 22px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
+  .inc-card p { margin: 8px 0 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; color: #d0d2d7; }
+  .inc-card--accent { background: var(--accent); border-color: var(--accent); }
+  .inc-card--accent h3 { color: var(--on-accent); }
+  .inc-card--accent p { color: #2b2a14; }
+  .inc-art { position: relative; height: 216px; border-radius: 12px; background: #141416; overflow: hidden; }
+  @media (min-width: 1024px) { .inc-art { height: 230px; } }
+  .inc-card--accent .inc-art { background: var(--on-accent); }
+
+  .art-doc { position: absolute; left: 14%; right: 14%; top: 34px; bottom: -20px; padding: 24px 22px; border-radius: 10px; background: var(--surface-2); display: grid; align-content: start; gap: 13px; }
+  .art-doc b { height: 16px; width: 78%; border-radius: 4px; background: var(--accent); }
+  .art-doc i { height: 8px; border-radius: 4px; background: #65646c; }
+  .art-doc .short { width: 55%; }
+  .art-doc b, .art-doc i { transform-origin: left; transition: transform .9s var(--ease-out); }
+  .inc-card.reveal:not(.visible) .art-doc > * { transform: scaleX(.05); }
+  .art-doc > :nth-child(2) { transition-delay: .25s; } .art-doc > :nth-child(3) { transition-delay: .4s; } .art-doc > :nth-child(4) { transition-delay: .55s; } .art-doc > :nth-child(5) { transition-delay: .7s; }
+
+  .art-dev { position: absolute; bottom: -16px; display: grid; align-content: start; gap: 9%; border: 1px solid #56555d; border-radius: 10px; background: var(--surface-2); transition: transform .9s var(--ease-out); }
+  .art-dev u { display: block; height: 6px; width: 30%; border-radius: 3px; background: #65646c; }
+  .art-dev b { display: block; height: 14px; width: 62%; border-radius: 4px; background: var(--white); }
+  .art-dev i { display: block; height: 8px; width: 46%; border-radius: 4px; background: #65646c; }
+  .art-dev span { display: block; height: 18px; width: 26%; border-radius: 9px; background: var(--accent); }
+  .art-dev--desk { left: 8%; width: 54%; height: 82%; padding: 20px; }
+  .art-dev--tab { left: 56%; width: 22%; height: 68%; padding: 16px 14px; }
+  .art-dev--ph { left: 81%; width: 11%; min-width: 46px; height: 54%; padding: 14px 10px; gap: 8%; }
+  .art-dev--tab, .art-dev--ph { box-shadow: -8px 0 24px rgba(0,0,0,.35); }
+  .art-dev--tab span, .art-dev--ph span { width: 60%; height: 14px; }
+  .art-dev--ph b, .art-dev--tab b { width: 90%; height: 10px; }
+  .inc-card.reveal:not(.visible) .art-dev { transform: translateY(40px); }
+  .art-dev--tab { transition-delay: .15s; } .art-dev--ph { transition-delay: .3s; }
+
+  .art-feed { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 14px; }
+  .art-msg { display: flex; align-items: center; gap: 14px; width: min(100%, 340px); padding: 8px 14px; border-radius: 12px; background: var(--surface-2); line-height: 1.3; border: 1px solid var(--line); transition: transform .8s var(--ease-out), opacity .6s var(--ease-out); }
+  .art-msg:first-child { background: var(--white); border-color: var(--white); color: var(--on-accent); }
+  .art-msg svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .art-msg b { display: block; font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .art-msg small { display: block; font-size: 14px; line-height: 1.3; color: #b9bbc1; }
+  .art-msg:first-child small { color: #55565b; }
+  .inc-card.reveal:not(.visible) .art-msg { opacity: 0; transform: translateY(18px); }
+  .art-msg:nth-child(2) { transition-delay: .2s; } .art-msg:nth-child(1) { transition-delay: .4s; }
+
+  .art-live { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; color: var(--white); }
+  .art-live b { font-weight: 700; font-size: 18px; }
+  .art-switch { position: relative; width: 108px; height: 58px; border-radius: 29px; background: var(--accent); }
+  .art-switch::after { content: ""; position: absolute; left: 6px; top: 6px; width: 46px; height: 46px; border-radius: 50%; background: var(--on-accent); transform: translateX(50px); transition: transform .8s .5s var(--spring); }
+  .inc-card.reveal:not(.visible) .art-switch::after { transform: none; }
+
+  .inc-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: var(--s4); }
+  .inc-more-label { font-size: 17px; color: var(--white); }
+  .inc-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .inc-more li { padding: 9px 16px; border-radius: var(--pill); border: 1px solid #56555d; font-size: 16px; line-height: 1.3; color: var(--white); }
+  .fine { margin: var(--s3) 0 0; font-size: 16px; color: var(--mute-2); }
 
   /* ---------- Fields ---------- */
   .field { display: grid; gap: 8px; }
@@ -347,57 +485,45 @@
   .field input[aria-invalid="true"] { border-color: #ff6b8a; }
 
   /* ---------- Wheel ---------- */
-  #bonus { overflow-x: clip; }
-  .wheel-grid { display: grid; gap: var(--s6); align-items: center; }
-  @media (min-width: 1024px) { .wheel-grid { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
-  .wheel-eyebrow { color: var(--accent-2); margin-bottom: var(--s3); }
-  .wheel-copy p.lead { margin: var(--s4) 0 0; max-width: 560px; }
+  .wf { position: relative; overflow: hidden; border-radius: 24px; background: var(--accent); color: var(--on-accent); }
+  .wf-body { position: relative; padding: 32px 24px 8px; }
+  .wf-state { display: none; }
+  .wf-state.is-on { display: block; animation: fade-up .7s var(--ease-out) both; }
+  .wf-title { display: block; font-size: clamp(25px, 7.2vw, 54px); line-height: 1.1; color: var(--on-accent); }
+  .wf-label { margin: 0 0 8px; font-size: 17px; line-height: 1.4; }
+  .wf-btn { margin-top: 24px; height: 60px; padding: 0 34px; background: var(--on-accent); border-color: var(--on-accent); color: var(--white); }
+  .wf-btn::before { background: #34343a; }
+  .wf .btn:focus-visible, .wf input:focus-visible, .wheel-hub:focus-visible { outline: 3px solid var(--on-accent); outline-offset: 3px; }
+  .wf-note { margin: 14px 0 0; font-size: 16px; line-height: 1.45; color: #2b2a14; }
+  .timer { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wf-form { display: grid; gap: 10px; margin-top: 20px; max-width: 480px; }
+  .wf-form input { min-width: 0; height: 56px; padding: 0 22px; border: 2px solid var(--white); border-radius: var(--pill); background: var(--white); color: var(--on-accent); font: inherit; font-size: 17px; }
+  .wf-form input::placeholder { color: #66676c; }
+  .wf-form input[aria-invalid="true"] { border-color: #c2002f; }
+  .wf-form .wf-btn { margin-top: 0; }
+  @media (min-width: 480px) and (max-width: 699px), (min-width: 1000px) { .wf-form { grid-template-columns: 1fr 1fr; } .wf-form .wf-btn { grid-column: 1 / -1; } }
 
-  .wheel-steps { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; gap: 10px; max-width: 560px; }
-  @media (min-width: 640px) { .wheel-steps { grid-template-columns: repeat(3, 1fr); } }
-  .wheel-steps li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.35; color: var(--mute-2); }
-  .wheel-steps b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-family: var(--f-display); font-weight: 600; font-size: 12px; color: var(--white); background: var(--surface-2); border: 1px solid var(--line); }
-  .wheel-steps li.is-active { color: var(--white); border-color: var(--accent); }
-  .wheel-steps li.is-active b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .wheel-steps li.is-done b { background: transparent; border-color: var(--accent-2); color: var(--accent-2); }
-
-  .wheel-cta { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
-  .wheel-cta .btn { height: 60px; padding: 0 32px; }
-  .wheel-note { font-size: 14px; color: var(--mute-2); }
-  .wheel-cta.is-hidden { display: none; }
-
-  .wheel-card { display: none; margin-top: var(--s5); padding: var(--s4); border-radius: 14px; background: var(--surface); border: 1px solid rgba(245,234,2,.5); max-width: 560px;  }
-  .wheel-card.is-on { display: block; animation: fade-up .7s var(--ease-out) both; }
-  .wheel-card .eyebrow { color: var(--accent-2); }
-  .wheel-prize { display: block; font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -0.01em; margin: 10px 0 12px; color: var(--heading); }
-  .wheel-card-text { margin: 0; color: rgba(255,255,255,.82); font-size: 16px; line-height: 1.6; }
-  .timer { font-family: var(--f-display); font-weight: 600; color: var(--accent-2); font-variant-numeric: tabular-nums; }
-  .wheel-form { margin-top: var(--s3); display: grid; gap: 12px; }
-  .wheel-form .row { display: grid; gap: 12px; }
-  @media (min-width: 640px) { .wheel-form .row { grid-template-columns: 1fr 1fr; } }
-  .wheel-card--done .btn { margin-top: var(--s3); }
-
-  .wheel-wrap { position: relative; width: min(100%, 560px); margin-inline: auto; aspect-ratio: 1; }
-  .wheel { position: absolute; inset: 0; transition: transform 6s cubic-bezier(.12, .7, .08, 1); will-change: transform; }
-  .wheel svg { width: 100%; height: 100%; overflow: visible; }
-  .wheel-hub {
-    position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #232227, #0b0b0d 70%); border: 1px solid #45444b;
-    display: grid; place-items: center; align-content: center; gap: 2px; cursor: pointer; color: var(--white);
-    transition: transform .5s var(--spring);
-  }
-  .wheel-hub img { width: 44%; }
-  .wheel-hub span { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); }
-  .wheel-hub:hover { transform: translate(-50%, -50%) scale(1.06); }
-  .wheel-hub:active { transform: translate(-50%, -50%) scale(.96); }
-  .wheel-hub:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
-  .wheel-hub:disabled { cursor: default; }
-  .wheel-hub:disabled span { display: none; }
-  .wheel-hub:disabled:hover { transform: translate(-50%, -50%); }
-  .wheel-pointer { position: absolute; left: 50%; top: -10px; width: 40px; height: 50px; transform: translateX(-50%); z-index: 2; }
-  .wheel .seg { transition: opacity .4s; }
+  .wf-wheel { position: relative; left: 50%; width: 122%; max-width: 640px; aspect-ratio: 1; margin: 34px 0 -40%; transform: translateX(-50%); }
+  .wheel { position: absolute; inset: 0; transform: rotate(22.5deg); transition: transform 6s cubic-bezier(.12, .7, .08, 1); }
+  .wheel svg { display: block; width: 100%; height: 100%; }
+  .wheel .seg { transition: opacity .4s var(--ease-out); }
   .wheel.is-settled .seg:not(.is-win) { opacity: .4; }
-  .wheel .seg.is-win path { stroke: #f5ea02; stroke-width: 2; }
+  .wheel .seg.is-win path { fill: var(--accent); }
+  .wheel .seg.is-win text { fill: var(--on-accent); }
+  .wf-pointer { position: absolute; left: 50%; top: -14px; z-index: 2; width: 9%; max-width: 52px; transform: translateX(-50%); overflow: visible; }
+  .wheel-hub {
+    position: absolute; left: 50%; top: 50%; z-index: 1; width: 23%; aspect-ratio: 1; padding: 0; transform: translate(-50%, -50%); border-radius: 50%;
+    background: var(--on-accent); border: 6px solid var(--accent); display: grid; place-items: center; cursor: pointer; transition: transform .5s var(--spring);
+  }
+  .wheel-hub img { width: 58%; }
+  .wheel-hub:hover { transform: translate(-50%, -50%) scale(1.05); }
+  .wheel-hub:active { transform: translate(-50%, -50%) scale(.96); }
+  .wheel-hub:disabled { cursor: default; transform: translate(-50%, -50%); }
+  @media (min-width: 700px) {
+    .wf { min-height: 440px; display: flex; align-items: center; }
+    .wf-body { width: 47%; padding: 40px 0 40px clamp(32px, 4vw, 64px); }
+    .wf-wheel { position: absolute; left: auto; right: 3%; top: 44px; width: 47%; max-width: 680px; margin: 0; transform: none; }
+  }
 
   /* ---------- Why ---------- */
   .why-head { display: grid; gap: var(--s5); align-items: center; }
@@ -406,16 +532,16 @@
   @media (max-width: 767px) { .heart { display: none; } }
   .heart { width: clamp(120px, 12vw, 180px); justify-self: end; animation: float 7s ease-in-out infinite; }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
-  .why-grid { margin-top: var(--s7); display: grid; gap: 0 var(--s5); }
+  .why-grid { margin-top: var(--head); display: grid; gap: 0 var(--s5); }
   @media (min-width: 768px) { .why-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1200px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
-  .why-item { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+  .why-item { padding: var(--s3) 0; border-top: 1px solid var(--line); }
   .why-item h3 { margin: 0; font-size: 21px; font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; display: flex; gap: 14px; }
-  .why-item h3 i { font-style: normal; font-family: var(--f-display); font-weight: 600; font-size: 12px; color: var(--accent-2); padding-top: 6px; }
+  .why-item h3 i { font-style: normal; font-family: var(--f-display); font-weight: 600; font-size: 14px; color: var(--accent-2); padding-top: 6px; }
   .why-item p { margin: 10px 0 0 34px; font-size: 16px; line-height: 1.65; color: var(--mute-2); }
 
-  .founder { margin-top: var(--s8); display: grid; gap: var(--s5); align-items: center; }
-  @media (min-width: 900px) { .founder { grid-template-columns: minmax(280px, 460px) 1fr; gap: var(--s7); } }
+  .founder { margin-top: var(--block); display: grid; gap: var(--s4); align-items: center; }
+  @media (min-width: 900px) { .founder { grid-template-columns: minmax(280px, 460px) 1fr; gap: var(--s6); } }
   .founder .media { aspect-ratio: 1; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
   .founder .media::before { background: #1a1a1c; opacity: .15; }
   .founder blockquote { margin: var(--s3) 0 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 400; }
@@ -423,7 +549,7 @@
   .sig { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
   .sig b { display: block; font-weight: 600; font-size: 18px; }
   .sig small { display: block; font-size: 15px; color: var(--mute-2); }
-  .meaning { margin-top: var(--s5); display: grid; gap: var(--s2); }
+  .meaning { margin-top: var(--s4); display: grid; gap: var(--s2); }
   @media (min-width: 640px) { .meaning { grid-template-columns: repeat(3, 1fr); } }
   .meaning div { padding: var(--s3); border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
   .meaning b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
@@ -467,7 +593,7 @@
   .is-started .vr-ring { opacity: 1; }
   .vr-ring circle { fill: none; stroke-width: 1; stroke: var(--line); }
   .vr-ring .bar { stroke: var(--accent); stroke-dasharray: 100; stroke-dashoffset: 100; }
-  .vr-nav { display: flex; justify-content: center; gap: 12px; margin-top: var(--s5); }
+  .vr-nav { display: flex; justify-content: center; gap: 12px; margin-top: var(--s4); }
   .vr-arrow { position: relative; display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: transparent; color: var(--white); cursor: pointer; transition: transform .5s var(--spring); }
   .vr-arrow--next { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .vr-arrow svg { width: 22px; height: 22px; }
@@ -479,12 +605,12 @@
   @media (min-width: 1024px) { .vr { --d: min(20.4vw, 400px); } }
 
   /* ---------- FAQ ---------- */
-  .faq-grid { display: grid; gap: var(--s5); }
+  .faq-grid { display: grid; gap: var(--s3); }
   @media (min-width: 1024px) { .faq-grid { grid-template-columns: 1fr 1fr; } .faq-grid .display { position: sticky; top: 140px; align-self: start; } }
   .faq-side p { margin: var(--s4) 0 var(--s3); max-width: 420px; }
   .faq details { border-bottom: 1px solid var(--line); }
   .faq summary {
-    list-style: none; cursor: pointer; display: flex; gap: 22px; align-items: flex-start; padding: 30px 0;
+    list-style: none; cursor: pointer; display: flex; gap: 22px; align-items: flex-start; padding: 22px 0;
     font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -0.01em; border-radius: 4px; transition: transform .4s var(--spring);
   }
   .faq summary::-webkit-details-marker { display: none; }
@@ -493,14 +619,14 @@
   .faq summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
   .faq summary .plus { flex: none; width: 24px; height: 24px; margin-top: 3px; color: var(--accent-2); transition: transform .5s var(--spring); }
   .faq details[open] summary .plus { transform: rotate(45deg); }
-  .faq .answer { padding: 0 0 30px 46px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.8); max-width: 600px; }
+  .faq .answer { padding: 0 0 22px 46px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.8); max-width: 600px; }
   .faq details[open] .answer { animation: fade-up .5s var(--ease-out) both; }
 
   /* ---------- Final CTA ---------- */
-  .contact-grid { margin-top: var(--s7); display: grid; gap: var(--s6); }
-  @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
+  .contact-grid { margin-top: var(--head); display: grid; gap: var(--block); }
+  @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--s6); } }
   .contact-grid .lead { margin: 0; max-width: 560px; }
-  .direct { margin-top: var(--s5); display: grid; gap: 10px; max-width: 440px; }
+  .direct { margin-top: var(--s3); display: grid; gap: 10px; max-width: 440px; }
   .direct a {
     position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
     color: var(--white); text-decoration: none; font-size: 17px; transition: transform .5s var(--spring);
@@ -512,27 +638,31 @@
   .direct a:active { transform: scale(.98); }
   .direct a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
   .direct a svg { width: 22px; height: 22px; flex: none; }
-  .direct a small { margin-left: auto; color: var(--mute-2); font-size: 14px; }
+  .direct a small { margin-left: auto; color: var(--mute-2); font-size: 14px; text-align: right; }
+  .main-form .field, .contact-grid > * { min-width: 0; }
+  .direct a { min-width: 0; }
+  @media (max-width: 359px) { .direct a { padding-inline: 14px; } .direct a { flex-wrap: wrap; row-gap: 2px; } .main-form .btn, .case-more .btn { padding-inline: 16px; } }
   .main-form { display: grid; gap: 14px; padding: var(--s4); border-radius: 12px; background: var(--surface); border: 1px solid var(--line);  }
   .main-form .row { display: grid; gap: 14px; }
-  @media (min-width: 640px) { .main-form .row { grid-template-columns: 1fr 1fr; } .main-form { padding: var(--s5); } }
+  @media (min-width: 640px) { .main-form .row { grid-template-columns: 1fr 1fr; } .main-form { padding: var(--s4); } }
   .main-form .field input, .main-form .field select { background: var(--black); }
-  .main-form .privacy { font-size: 13px; color: var(--mute-2); margin: 4px 0 0; }
+  .main-form .privacy { font-size: 14px; color: var(--mute-2); margin: 4px 0 0; }
   .contact-success { display: none; }
   .is-sent .contact-success { display: block; animation: fade-up .6s var(--ease-out) both; padding: var(--s5); border-radius: 12px; background: var(--surface); border: 1px solid rgba(245,234,2,.5); }
   .is-sent .main-form { display: none; }
 
   /* ---------- Footer ---------- */
-  .footer { padding: var(--s7) var(--gutter) var(--s5); display: grid; gap: var(--s5); border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; padding-top: var(--s6); } }
+  .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
   .footer h4 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; }
+  .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
+  .footer ul { gap: 0; }
+  .footer h4 { margin-bottom: 2px; }
   .footer ul a:hover, .footer .muted-link:hover { color: var(--white); }
   .footer .stack { display: grid; gap: 4px; margin-bottom: var(--s3); }
-  .copy { margin-top: var(--s4); font-size: 13px; color: var(--mute-2); }
-  .spacer { height: var(--s7); }
-  @media (min-width: 1024px) { .spacer { height: var(--s9); } }
+  .copy { margin-top: var(--s4); font-size: 14px; color: var(--mute-2); }
 
   /* ---------- Reveal ---------- */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); }
@@ -558,6 +688,8 @@
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 7v5l3 2"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 2v20M2 12h20"/></symbol>
@@ -592,13 +724,13 @@
 </header>
 <div class="mobile-menu" data-menu>
   <a class="link" href="#cases">Кейси</a>
-  <a class="link" href="#services">Послуги і ціни</a>
+  <a class="link" href="#services">Послуги</a>
   <a class="link" href="#bonus">Бонус</a>
   <a class="link" href="#reviews">Відгуки</a>
   <a class="link" href="#faq">FAQ</a>
   <a class="link" href="#contact">Контакти</a>
   <div class="row">
-    <a class="btn btn--primary" href="#contact">Обговорити проєкт</a>
+    <a class="btn btn--primary" href="#contact">Дізнатися вартість</a>
     <a class="btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Telegram</a>
   </div>
 </div>
@@ -616,18 +748,18 @@
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="hero-eyebrow hero-in"><svg aria-hidden="true"><use href="#i-plus-b"/></svg>Вебагенція: сайти під ключ</p>
-        <h1 class="display hero-title hero-in d1">Сайти, що<br>працюють на<br>ваш бізнес<span class="hero-dot" aria-hidden="true"></span></h1>
+        <h1 class="display hero-title hero-in d1">Ваш лендинг<br>готовий за<br>3 дні<span class="hero-dot" aria-hidden="true"></span></h1>
+        <p class="hero-sub hero-in d2">Зрозумілий клієнтам і зручний вам.<br>Створений, щоб <em class="hl">приводити заявки.</em></p>
       </div>
       <div class="hero-foot hero-in d2">
         <ul class="hero-steps">
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Структура й тексти</li>
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Дизайн</li>
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Розробка й запуск</li>
+          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Тексти пишемо ми</li>
+          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Оплата поетапна</li>
+          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Усі доступи ваші</li>
         </ul>
         <div class="hero-offer">
-          <p>Лендинг — від €400<br>Багатосторінковий — від €800<br>Запуск лендингу за 7–15 днів</p>
           <div class="hero-ctas">
-            <a class="btn btn--primary" href="#contact">Обговорити проєкт <svg class="arrow" width="16" height="16"><use href="#i-ne"/></svg></a>
+            <a class="btn btn--primary" href="#contact">Дізнатися вартість <svg class="arrow" width="16" height="16"><use href="#i-ne"/></svg></a>
             <a class="btn btn--white" href="#cases">Дивитися кейси <svg class="arrow" width="16" height="16"><use href="#i-ne"/></svg></a>
           </div>
         </div>
@@ -638,15 +770,15 @@
   <!-- ============ TRUST BAR ============ -->
   <div class="trust wrap hero-in d2" aria-label="G.Vision у цифрах">
     <div class="stats">
-      <div class="stat"><strong>76+</strong><span>запущених проєктів для бізнесу</span></div>
-      <div class="stat"><strong>16</strong><span>ніш — від будівництва до стоматології</span></div>
-      <div class="stat"><strong>UA · EU · US</strong><span>ринки, на яких працюють наші сайти</span></div>
-      <div class="stat"><strong>7–15</strong><span>днів на запуск лендингу під ключ</span></div>
+      <div class="stat"><strong>76+</strong><span>проєктів уже запущено</span></div>
+      <div class="stat"><strong>16</strong><span>ніш: від спецтехніки до медицини</span></div>
+      <div class="stat"><strong>UA · EU · US</strong><span>ринки, для яких робимо сайти</span></div>
+      <div class="stat"><strong>3</strong><span>дні від старту до готового лендингу</span></div>
     </div>
   </div>
   <div class="marquee" aria-label="Наші клієнти">
     <div class="marquee-track" data-marquee>
-      <span>Capital Building</span><span>Villa Vista Magnifika</span><span>Sky Energy Power</span><span>LDK Partner</span><span>Adwise</span><span>OBH Mobility</span><span>Altis Recruitment</span><span>AM Design</span><span>Gaizmo</span><span>Qten</span><span>Toropesli</span><span>OneGlassWork</span><span>Totem Dance Group</span><span>Dental Art Clinic</span>
+      <span>DS Motors</span><span>Emily Hoon</span><span>Energy Solar</span><span>ridetoalps</span><span>La Clé Escapes</span><span>Botanical Extracts Pro</span><span>INPUT SOFT</span><span>UGP</span><span>Vektrum</span><span>Doverka</span><span>Alfa Gold</span><span>Перевірка 360°</span><span>Iconic You</span><span>OBH</span><span>Skins</span><span>Hulk Laptops</span><span>LDK Partner</span><span>Totem Dance</span>
     </div>
   </div>
 </section>
@@ -654,191 +786,237 @@
 <!-- ============ CASES ============ -->
 <section id="cases" class="section band-black wrap">
   <div class="section-head">
-    <h2 class="display display--xl reveal">Наші <em class="hl">роботи</em></h2>
-    <p class="lead soft reveal d1">Реальні сайти для реального бізнесу — без стокових картинок.</p>
+    <h2 class="display display--xl reveal">Подивіться,<br><em class="hl">за що нам платять</em></h2>
+    <p class="lead soft reveal d1">Кожен проєкт почався з короткої розмови про бізнес. Ваш почнеться так само.</p>
   </div>
-
-  <!-- TODO: кейси-заглушки. Замінити зображення та підписи на реальні проєкти (перевірити дозвіл клієнтів). -->
   <div class="cases">
-    <a class="case reveal" href="#contact">
-      <div class="media">
-        <img src="https://placehold.co/1344x896/1d1c1f/575b5f?text=Case+01&font=montserrat" alt="Кейс: Capital Building — сайт будівельної компанії" loading="lazy" width="1344" height="896">
-        <div class="media-tag"><span class="chip">Корпоративний сайт</span><span class="chip">Webflow</span></div>
+    <a class="case reveal" href="https://dsmotors.cc/" target="_blank" rel="noopener" data-cat="corp">
+      <div class="media"><img src="assets/cases/dsmotors.webp" alt="Сайт DS Motors: перший екран" width="1200" height="750" loading="lazy">
+        <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">Capital Building <span>Сайт будівельної компанії</span></p>
+        <div class="media-tag"><span class="chip">Корпоративний сайт</span><span class="chip">Україна · Польща</span></div>
+      <p class="case-cap">DS Motors <span>Спецтехніка з Європи</span></p>
+      <p class="case-desc">Підбір і доставка вживаної спецтехніки під ключ: каталог, діагностика перед покупкою, реальні угоди.</p>
+      <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
-    <a class="case reveal d1" href="#contact">
-      <div class="media">
-        <img src="https://placehold.co/1344x896/1d1c1f/575b5f?text=Case+02&font=montserrat" alt="Кейс: Dental Art Clinic — сайт стоматології в Греції" loading="lazy" width="1344" height="896">
-        <div class="media-tag"><span class="chip">Медицина</span><span class="chip">Багатомовний</span></div>
+    <a class="case reveal d1" href="https://www.emilyhoon.com/" target="_blank" rel="noopener" data-cat="corp">
+      <div class="media"><img src="assets/cases/emilyhoon.webp" alt="Сайт Emily Hoon: перший екран" width="1200" height="750" loading="lazy">
+        <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">Dental Art Clinic <span>Стоматологія в Греції</span></p>
+        <div class="media-tag"><span class="chip">Особистий бренд</span><span class="chip">Webflow</span></div>
+      <p class="case-cap">Emily Hoon <span>Функціональна медицина</span></p>
+      <p class="case-desc">Особистий бренд практикині для жінок-керівниць: програми, процес роботи й запис на консультацію.</p>
+      <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
-    <a class="case reveal" href="#contact">
-      <div class="media">
-        <img src="https://placehold.co/1344x896/1d1c1f/575b5f?text=Case+03&font=montserrat" alt="Кейс: Villa Vista Magnifika — сайт об'єкта нерухомості" loading="lazy" width="1344" height="896">
-        <div class="media-tag"><span class="chip">Нерухомість</span><span class="chip">Landing Page</span></div>
+    <a class="case reveal" href="https://nrg-solar.com/" target="_blank" rel="noopener" data-cat="corp">
+      <div class="media"><img src="assets/cases/nrg-solar.webp" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
+        <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">Villa Vista Magnifika <span>Нерухомість преміум-класу</span></p>
+        <div class="media-tag"><span class="chip">Корпоративний сайт</span><span class="chip">Custom code</span></div>
+      <p class="case-cap">Energy Solar <span>Сонячна енергетика</span></p>
+      <p class="case-desc">Сонячні станції й накопичувачі для дому та бізнесу: послуги, портфоліо, процес і розрахунок вартості.</p>
+      <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
-    <a class="case reveal d1" href="#contact">
-      <div class="media">
-        <img src="https://placehold.co/1344x896/1d1c1f/575b5f?text=Case+04&font=montserrat" alt="Кейс: LDK Partner — B2B-сайт виробника дверей" loading="lazy" width="1344" height="896">
-        <div class="media-tag"><span class="chip">B2B</span><span class="chip">WordPress</span></div>
+    <a class="case reveal d1" href="https://ridetoalps.com/" target="_blank" rel="noopener" data-cat="corp">
+      <div class="media"><img src="assets/cases/ridetoalps.webp" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
+        <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">LDK Partner <span>Виробництво дверей, B2B</span></p>
+        <div class="media-tag"><span class="chip">Сервіс бронювання</span><span class="chip">Німеччина · Австрія</span></div>
+      <p class="case-cap">ridetoalps <span>Трансфери в Альпи</span></p>
+      <p class="case-desc">Приватні трансфери з аеропорту Мюнхена: маршрути, автопарк, фіксовані ціни й онлайн-бронювання.</p>
+      <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
   </div>
   <div class="case-more reveal">
-    <a class="btn" href="#contact">Усі кейси</a>
+    <a class="btn" href="cases.html">Усі кейси <sup class="btn-count">18</sup> <svg class="arrow" width="16" height="16"><use href="#i-ne"/></svg></a>
   </div>
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="band-black wrap" aria-labelledby="cta-title">
+<section class="section section--flush band-black wrap" aria-labelledby="cta-title">
   <div class="cta-card reveal" data-lead-wrap>
-    <p class="eyebrow">Заявка за 30 секунд</p>
-    <h2 id="cta-title" class="display display--lg display--dark">Хочете <em class="hl">такий</em> сайт?</h2>
+    <p class="eyebrow">Безкоштовний розрахунок</p>
+    <h2 id="cta-title" class="display display--lg display--dark">Скільки коштуватиме <em class="hl">ваш сайт?</em></h2>
     <div class="cta-grid">
       <div>
-        <h3>Розкажемо, скільки коштуватиме саме ваш проєкт.</h3>
-        <p>Залиште ім'я та телефон або нік у месенджері — зв'яжемося, поставимо кілька питань і запропонуємо рішення під ваш бюджет. Без зобов'язань.</p>
+        <h3>Опишіть задачу, а ми назвемо:</h3>
+        <ul class="offer-list">
+          <li>вартість саме вашого проєкту</li>
+          <li>реальний термін запуску</li>
+          <li>що потрібно на старті, а що може почекати</li>
+        </ul>
+        <p>Розрахунок безкоштовний і ні до чого вас не зобов’язує.</p>
         <form class="pill-form" data-lead="cta" novalidate>
           <label class="sr-only" for="cta-name">Ім'я</label>
           <input id="cta-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required>
           <span class="sep" aria-hidden="true"></span>
           <label class="sr-only" for="cta-contact">Телефон або месенджер</label>
-          <input id="cta-contact" name="contact" type="text" placeholder="Телефон / Telegram / WhatsApp" autocomplete="tel" required>
-          <button class="btn btn--white btn--sm" type="submit">Отримати оцінку</button>
+          <input id="cta-contact" name="contact" type="text" placeholder="Телефон чи нік" autocomplete="tel" required>
+          <button class="btn btn--white btn--sm" type="submit">Дізнатися вартість</button>
         </form>
-        <div class="form-success" role="status">Дякуємо! Заявку отримали — зв'яжемося з вами найближчим часом.</div>
-        <p class="form-note">Або напишіть одразу: <a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+        <div class="form-success" role="status">Дякуємо! Напишемо вам, поставимо кілька питань про бізнес і порахуємо вартість.</div>
+        <p class="form-note">Зручніше написати? <a class="link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram</a> · <a class="link" href="https://wa.me/380000000000" target="_blank" rel="noopener">WhatsApp</a></p>
       </div>
     </div>
   </div>
 </section>
-<div class="band-black spacer" aria-hidden="true"></div>
 
 <!-- ============ SERVICES ============ -->
 <section id="services" class="section band-bg wrap">
-  <h2 class="display display--xl reveal">Послуги <em class="hl">і ціни</em></h2>
-  <div class="services-intro">
-    <p class="lead reveal">Робимо сайти під ключ: від аналізу задачі й текстів до дизайну, розробки та запуску. Ціну фіксуємо в договорі, оплата поетапна, а після запуску всі доступи — ваші.</p>
+  <div class="section-head">
+    <h2 class="display display--xl reveal">Оберіть сайт<br><em class="hl">під свою задачу</em></h2>
+    <p class="lead soft reveal d1">Працюємо за договором, платите поетапно. Після запуску всі доступи ваші.</p>
   </div>
 
   <div class="price-grid">
-    <article class="price-card reveal">
-      <h3>Landing Page</h3>
-      <p class="desc">Односторінковий сайт для послуги, продукту чи рекламної кампанії: офер, структура, довіра, CTA.</p>
-      <div class="price">
-        <span class="from">від</span>
-        <span class="amount">€400</span>
-        <span class="term"><svg><use href="#i-clock"/></svg>7–15 днів</span>
+    <article class="price-card price-card--accent reveal">
+      <span class="badge">Найшвидший старт</span>
+      <div class="pc-art pc-art--landing" aria-hidden="true"><div class="pa-page pa-page--one"><b></b><i></i><i></i><span></span></div></div>
+      <h3><i>01</i>Лендинг</h3>
+      <p class="desc">Одна сторінка з одним завданням: зробити з відвідувача заявку. Для послуги, продукту чи реклами.</p>
+      <div class="pc-term">
+        <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
+        <strong class="pc-term-value">3 дні</strong>
       </div>
       <a class="btn btn--sm btn--block" href="#contact" data-type="landing">Дізнатися вартість</a>
     </article>
-    <article class="price-card price-card--accent reveal d1">
-      <span class="badge">Найчастіше обирають</span>
-      <h3>Корпоративний сайт</h3>
-      <p class="desc">Багатосторінковий сайт компанії: послуги, кейси, блог, зручна CMS і кілька мов.</p>
-      <div class="price">
-        <span class="from">від</span>
-        <span class="amount">€800</span>
-        <span class="term"><svg><use href="#i-clock"/></svg>1,5–2 місяці</span>
+    <article class="price-card reveal d1">
+      
+      <div class="pc-art pc-art--multi" aria-hidden="true"><div class="pa-page pa-page--back2"></div><div class="pa-page pa-page--back1"></div><div class="pa-page pa-page--front"><b></b><i></i><i></i><span></span></div></div>
+      <h3><i>02</i>Багатосторінковий сайт</h3>
+      <p class="desc">Послуги, кейси, блог, кілька мов. Клієнт сам знаходить відповіді й приходить на розмову підготовленим.</p>
+      <div class="pc-term">
+        <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
+        <strong class="pc-term-value">10–20 днів</strong>
       </div>
       <a class="btn btn--sm btn--block" href="#contact" data-type="corporate">Дізнатися вартість</a>
     </article>
     <article class="price-card reveal d2">
-      <h3>Інтернет-магазин</h3>
-      <p class="desc">Каталог, фільтри, картки товарів, оформлення замовлення, оплати та інтеграції.</p>
-      <div class="price">
-        <span class="from">ціна</span>
-        <span class="amount amount--text">Індивідуальна оцінка</span>
-        <span class="term"><svg><use href="#i-clock"/></svg>від 2 місяців</span>
+      
+      <div class="pc-art pc-art--shop" aria-hidden="true"><div class="pa-shop"><i></i><i></i><i></i><i></i></div><span class="pa-cart"><svg><use href="#i-cart"/></svg></span></div>
+      <h3><i>03</i>Інтернет-магазин</h3>
+      <p class="desc">Каталог, фільтри, кошик, онлайн-оплата. Покупець оформлює замовлення без дзвінка менеджеру.</p>
+      <div class="pc-term">
+        <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
+        <strong class="pc-term-value">від 1 місяця</strong>
       </div>
       <a class="btn btn--sm btn--block" href="#contact" data-type="shop">Дізнатися вартість</a>
     </article>
     <article class="price-card reveal d3">
-      <h3>Нестандартні рішення</h3>
-      <p class="desc">Калькулятори, конфігуратори, нетипові інтерфейси та функціональність під вашу задачу.</p>
-      <div class="price">
-        <span class="from">ціна</span>
-        <span class="amount amount--text">Індивідуальна оцінка</span>
-        <span class="term"><svg><use href="#i-clock"/></svg>від 2–2,5 місяців</span>
+      
+      <div class="pc-art pc-art--redesign" aria-hidden="true"><div class="pa-page pa-page--old"><b></b><i></i><i></i></div><svg class="pa-arrow"><use href="#i-arrow"/></svg><div class="pa-page pa-page--new"><b></b><i></i><span></span></div></div>
+      <h3><i>04</i>Редизайн</h3>
+      <p class="desc">Оновимо застарілий сайт: сучасний дизайн, зрозуміла структура й нові тексти. Можемо перенести на зручнішу платформу.</p>
+      <div class="pc-term">
+        <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
+        <strong class="pc-term-value pc-term-value--text">За домовленістю</strong>
       </div>
-      <a class="btn btn--sm btn--block" href="#contact" data-type="custom">Дізнатися вартість</a>
+      <a class="btn btn--sm btn--block" href="#contact" data-type="redesign">Дізнатися вартість</a>
     </article>
   </div>
 
-  <div class="turnkey">
-    <h3 class="reveal">Що входить у розробку під ключ</h3>
-    <ul class="reveal d1">
-      <li><i>01</i>Аналіз задачі: цілі, аудиторія, продукт, конкуренти</li>
-      <li><i>02</i>Структура сторінок і шлях користувача</li>
-      <li><i>03</i>Копірайтинг: офер, заголовки, CTA</li>
-      <li><i>04</i>UI/UX-дизайн у Figma, адаптив під усі пристрої</li>
-      <li><i>05</i>Розробка на Webflow, WordPress або custom code</li>
-      <li><i>06</i>Інтеграції: форми, CRM, Telegram, GA, Meta Pixel</li>
-      <li><i>07</i>Базове SEO та оптимізація швидкості</li>
-      <li><i>08</i>Запуск: домен, хостинг, тестування, доступи</li>
+</section>
+
+<!-- ============ INCLUDED ============ -->
+<section id="included" class="section band-black wrap" aria-labelledby="inc-title">
+  <div class="inc-head">
+    <h2 id="inc-title" class="display display--xl reveal">Від вас — ідея.<br><em class="hl">Решта — на нас</em></h2>
+    <p class="lead soft reveal d1">Ось що ви отримаєте разом із сайтом.</p>
+  </div>
+
+  <div class="inc-grid">
+    <article class="inc-card reveal">
+      <div class="inc-art" aria-hidden="true">
+        <div class="art-doc"><b></b><i></i><i></i><i></i><i class="short"></i></div>
+      </div>
+      <h3>Тексти</h3>
+      <p>Напишемо за вас. Ви лише погоджуєте.</p>
+    </article>
+
+    <article class="inc-card inc-card--wide reveal d1">
+      <div class="inc-art" aria-hidden="true">
+        <div class="art-dev art-dev--desk"><u></u><b></b><i></i><span></span></div>
+        <div class="art-dev art-dev--tab"><u></u><b></b><i></i><span></span></div>
+        <div class="art-dev art-dev--ph"><b></b><i></i><span></span></div>
+      </div>
+      <h3>Дизайн</h3>
+      <p>Зручний на комп’ютері, планшеті й телефоні.</p>
+    </article>
+
+    <article class="inc-card inc-card--wide reveal">
+      <div class="inc-art" aria-hidden="true">
+        <div class="art-feed">
+          <div class="art-msg"><svg><use href="#i-tg"/></svg><span><b>Нова заявка</b><small>Telegram · щойно</small></span></div>
+          <div class="art-msg"><svg><use href="#i-mail"/></svg><span><b>Нова заявка</b><small>Пошта · 5 хв тому</small></span></div>
+          <div class="art-msg"><svg><use href="#i-crm"/></svg><span><b>Новий клієнт</b><small>CRM · 12 хв тому</small></span></div>
+        </div>
+      </div>
+      <h3>Заявки</h3>
+      <p>Приходять туди, де вам зручно.</p>
+    </article>
+
+    <article class="inc-card inc-card--accent reveal d1">
+      <div class="inc-art" aria-hidden="true">
+        <div class="art-live"><span class="art-switch"></span><b>Сайт онлайн</b></div>
+      </div>
+      <h3>Запуск</h3>
+      <p>Вмикаємо сайт і віддаємо всі доступи.</p>
+    </article>
+  </div>
+
+  <div class="inc-more reveal">
+    <span class="inc-more-label">І ще:</span>
+    <ul>
+      <li>аналіз конкурентів</li><li>швидке завантаження</li><li>базове SEO</li><li>аналітика для реклами</li><li>редагуєте самі</li>
     </ul>
   </div>
-  <p class="fine reveal">Хостинг і домен оплачуються окремо — орієнтовно €15/рік за домен і €20/міс. за хостинг і підтримку. Також робимо редизайн, перенесення сайтів і підтримку після запуску.</p>
+  <p class="fine reveal">Домен і хостинг оплачуються окремо, з налаштуванням допоможемо.</p>
 </section>
 
 <!-- ============ WHEEL OF FORTUNE ============ -->
-<section id="bonus" class="section band-black wrap">
-  <div class="wheel-grid">
-    <div class="wheel-copy">
-      <p class="eyebrow wheel-eyebrow reveal">Без реєстрації · 1 спроба</p>
-      <h2 class="display display--lg reveal">Колесо<br><em class="hl">бонусів</em></h2>
-      <p class="lead soft reveal d1">Крутніть колесо й отримайте бонус до свого проєкту: знижку, тексти в подарунок, підтримку чи хостинг. Щоб забрати бонус — просто залиште контакт.</p>
-
-      <ol class="wheel-steps reveal d2" data-steps>
-        <li class="is-active"><b>1</b><span>Крутніть колесо</span></li>
-        <li><b>2</b><span>Залиште контакт</span></li>
-        <li><b>3</b><span>Бонус ваш на 72 години</span></li>
-      </ol>
-
+<section id="bonus" class="section band-bg wrap" aria-labelledby="bonus-title">
+  <div class="wf reveal" data-wf>
+    <div class="wf-body">
       <!-- TODO: перевірити список бонусів та умови (бриф, п.14) -->
-      <div class="wheel-cta reveal d2" data-wheel-start>
-        <button class="btn btn--primary" type="button" data-spin>Крутити колесо <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
-        <span class="wheel-note">Безкоштовно, без зобов'язань</span>
+      <div class="wf-state is-on" data-wheel-start>
+        <h2 id="bonus-title" class="display wf-title">Крутніть колесо<br>і заберіть бонус</h2>
+        <button class="btn wf-btn" type="button" data-spin>Крутити <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        <p class="wf-note">Одна спроба, без реєстрації</p>
       </div>
 
-      <div class="wheel-card" data-wheel-claim role="status" aria-live="polite">
-        <p class="eyebrow">Вам випало</p>
-        <strong class="wheel-prize" data-prize>—</strong>
-        <p class="wheel-card-text">Бонус зарезервовано ще на <span class="timer" data-timer>72:00:00</span>. Залиште контакт, щоб закріпити його за собою.</p>
-        <form class="wheel-form" data-claim-form novalidate>
-          <div class="row">
-            <div class="field"><label for="w-name">Ім'я</label><input id="w-name" name="name" type="text" placeholder="Як до вас звертатися" autocomplete="name" required></div>
-            <div class="field"><label for="w-contact">Телефон або месенджер</label><input id="w-contact" name="contact" type="text" placeholder="+380 / @telegram" autocomplete="tel" required></div>
-          </div>
-          <button class="btn btn--primary btn--block" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
+      <div class="wf-state" data-wheel-claim role="status" aria-live="polite">
+        <p class="wf-label">Ваш бонус</p>
+        <strong class="display wf-title" data-prize>—</strong>
+        <form class="wf-form" data-claim-form novalidate>
+          <label class="sr-only" for="w-name">Ім'я</label>
+          <input id="w-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required>
+          <label class="sr-only" for="w-contact">Телефон або месенджер</label>
+          <input id="w-contact" name="contact" type="text" placeholder="Телефон чи нік" autocomplete="tel" required>
+          <button class="btn wf-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </form>
+        <p class="wf-note">Тримаємо для вас ще <span class="timer" data-timer>72:00:00</span></p>
       </div>
 
-      <div class="wheel-card wheel-card--done" data-wheel-done role="status" aria-live="polite">
-        <p class="eyebrow">Бонус закріплено</p>
-        <strong class="wheel-prize" data-prize>—</strong>
-        <p class="wheel-card-text">Дякуємо! Ми зв'яжемося з вами найближчим часом. Бонус діє ще <span class="timer" data-timer>72:00:00</span>.</p>
-        <a class="btn btn--primary" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Обговорити проєкт у Telegram</a>
+      <div class="wf-state" data-wheel-done role="status" aria-live="polite">
+        <p class="wf-label">Бонус закріплено за вами</p>
+        <strong class="display wf-title" data-prize>—</strong>
+        <a class="btn wf-btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Обговорити в Telegram</a>
+        <p class="wf-note">Ми скоро напишемо. Бонус діє ще <span class="timer" data-timer>72:00:00</span></p>
       </div>
     </div>
 
-    <div class="wheel-wrap reveal d1">
-      <svg class="wheel-pointer" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 50 3 9a6 6 0 0 1 5.5-9h23a6 6 0 0 1 5.5 9z" fill="#f5ea02"/><circle cx="20" cy="13" r="5" fill="#111113"/></svg>
+    <div class="wf-wheel">
+      <svg class="wf-pointer" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 50 3 9a6 6 0 0 1 5.5-9h23a6 6 0 0 1 5.5 9z" fill="#f5ea02" stroke="#111113" stroke-width="4" stroke-linejoin="round"/></svg>
       <div class="wheel" data-wheel aria-hidden="true"></div>
-      <button class="wheel-hub" type="button" data-spin aria-label="Крутити колесо"><img src="assets/logo-g.png" alt=""><span>Крутити</span></button>
+      <button class="wheel-hub" type="button" data-spin aria-label="Крутити колесо"><img src="assets/logo-g.png" alt=""></button>
     </div>
   </div>
 </section>
 
 <!-- ============ WHY US ============ -->
-<section id="why" class="section band-bg wrap">
+<section id="why" class="section band-black wrap">
   <div class="why-head">
-    <h2 class="display display--lg reveal">Одна команда<br>від ідеї <em class="hl">до запуску</em></h2>
+    <h2 class="display display--lg reveal">Чому з нами<br><em class="hl">простіше</em></h2>
     <svg class="heart reveal d1" viewBox="0 0 120 110" aria-hidden="true">
       <path d="M52 98C24 78 8 60 8 40 8 24 20 12 35 12c10 0 18 6 22 14 4-8 12-14 22-14 15 0 27 12 27 28 0 20-16 38-44 58Z" fill="none" stroke="#f5ea02" stroke-width="1" transform="translate(-6 4)"/>
       <path d="M60 96C32 76 16 58 16 38 16 22 28 10 43 10c10 0 13 6 17 14 4-8 7-14 17-14 15 0 27 12 27 28 0 20-16 38-44 58Z" fill="none" stroke="#f5ea02" stroke-width="9" stroke-linejoin="round"/>
@@ -846,12 +1024,12 @@
   </div>
 
   <div class="why-grid">
-    <div class="why-item reveal"><h3><i>01</i>Все в одному місці</h3><p>Структура, тексти, дизайн, розробка, запуск та інтеграції — без пошуку п'яти різних підрядників.</p></div>
-    <div class="why-item reveal d1"><h3><i>02</i>Сильний результат за розумний бюджет</h3><p>Якісний сайт без зайвої складності та непотрібних витрат. Функціональність відповідає бюджету.</p></div>
-    <div class="why-item reveal d2"><h3><i>03</i>Дизайн із бізнес-логікою</h3><p>Кожен блок пояснює продукт, формує довіру або веде до заявки. Спочатку задача — потім дизайн.</p></div>
-    <div class="why-item reveal"><h3><i>04</i>Технологія під задачу</h3><p>Webflow, WordPress або custom code — радимо те, що підходить саме вам. Розбиратися в технологіях не потрібно.</p></div>
-    <div class="why-item reveal d1"><h3><i>05</i>Міжнародний досвід</h3><p>Сайти для різних ринків, мов і бізнес-моделей — для України, Європи та США.</p></div>
-    <div class="why-item reveal d2"><h3><i>06</i>Підтримка після запуску</h3><p>Оновлення, нові сторінки й розвиток сайту разом із вашим бізнесом. Сайт легко редагувати самостійно.</p></div>
+    <div class="why-item reveal"><h3><i>01</i>Одна команда замість п’яти підрядників</h3><p>Тексти, дизайн, розробка й запуск в одних руках. Нікого не треба зводити між собою й підганяти.</p></div>
+    <div class="why-item reveal d1"><h3><i>02</i>Нічого зайвого</h3><p>Складаємо сайт під ваш бюджет. Якщо функція на старті не потрібна, так і скажемо.</p></div>
+    <div class="why-item reveal d2"><h3><i>03</i>Кожен блок має завдання</h3><p>Пояснити продукт, зняти сумнів або привести до заявки. Блок без завдання на сайт не потрапляє.</p></div>
+    <div class="why-item reveal"><h3><i>04</i>Без технічного жаргону</h3><p>Webflow, WordPress чи власний код: підберемо самі й пояснимо, чому. Керувати сайтом зможете без програміста.</p></div>
+    <div class="why-item reveal d1"><h3><i>05</i>Готові до нового ринку</h3><p>Робимо багатомовні сайти для України, Європи та США. Зокрема для тих, хто починає бізнес у новій країні.</p></div>
+    <div class="why-item reveal d2"><h3><i>06</i>Не зникаємо після запуску</h3><p>Оновимо тексти, додамо сторінки, допоможемо з технічними питаннями. Сайт росте разом із бізнесом.</p></div>
   </div>
 
   <div class="founder">
@@ -860,7 +1038,7 @@
     </div>
     <div>
       <p class="eyebrow muted reveal">Слово засновника</p>
-      <blockquote class="reveal d1">«Хороший сайт не повинен вимагати завеликого бюджету чи складного процесу. <span>Ви ставите бізнес-задачу — ми беремо на себе все інше: від структури й текстів до запуску. Особисто відповідаю за результат кожного проєкту.»</span></blockquote>
+      <blockquote class="reveal d1">«Хороший сайт не повинен вимагати завеликого бюджету чи складного процесу. <span>Ми поєднуємо стратегію, тексти, дизайн і розробку під ваш бізнес, цілі й бюджет.»</span></blockquote>
       <div class="sig reveal d2">
         <div><b>Іван Гриценко</b><small>Засновник G.Vision</small></div>
         <a class="btn btn--primary" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Написати Івану</a>
@@ -875,9 +1053,9 @@
 </section>
 
 <!-- ============ REVIEWS ============ -->
-<section id="reviews" class="section band-black wrap">
+<section id="reviews" class="section band-bg wrap">
   <div class="section-head">
-    <h2 class="display display--xl reveal">Відгуки</h2>
+    <h2 class="display display--xl reveal">Слово <em class="hl">клієнтам</em></h2>
     <a class="btn reveal d1" href="#contact">Хочу так само</a>
   </div>
   <div class="vr reveal" data-vr role="group" aria-roledescription="карусель" aria-label="Відеовідгуки клієнтів">
@@ -929,31 +1107,31 @@
     <div class="faq reveal d1">
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки коштує сайт?</summary>
-        <div class="answer">Лендинг — від €400, багатосторінковий сайт — від €800. Інтернет-магазини та нестандартні рішення оцінюємо індивідуально. Точну вартість називаємо після короткого брифу й фіксуємо в договорі.</div>
+        <div class="answer">Вартість залежить від типу сайту, обсягу й функцій. Опишіть задачу, і ми безкоштовно порахуємо суму для вашого проєкту та підкажемо, що потрібно на старті, а що може почекати.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки часу займає розробка?</summary>
-        <div class="answer">Лендинг — 7–15 днів, багатосторінковий сайт — 1,5–2 місяці, інтернет-магазин — від 2 місяців. Фактичний термін залежить від обсягу та швидкості погоджень.</div>
+        <div class="answer">Лендинг — 3 дні, багатосторінковий сайт — 10–20 днів, інтернет-магазин — від 1 місяця, редизайн — за домовленістю. Термін залежить від обсягу й від того, як швидко ви погоджуєте етапи.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Скільки правок входить у вартість?</summary>
-        <div class="answer">Кількість раундів правок фіксуємо в договорі ще до старту — ви заздалегідь знаєте, що входить у вартість. Кожен етап (структура, тексти, дизайн) погоджуємо з вами перед тим, як рухатися далі.</div>
+        <div class="answer">Кількість раундів правок узгоджуємо до старту. Структуру, тексти й дизайн погоджуємо з вами по черзі, тож помилка не доїде до готового сайту.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Чи пишете ви тексти?</summary>
-        <div class="answer">Так. Копірайтинг входить у розробку під ключ: офер, заголовки, описи послуг і заклики до дії. Вам не потрібно нічого писати самостійно.</div>
+        <div class="answer">Так, тексти входять у роботу під ключ: заголовки, описи послуг, заклики до дії. Від вас потрібні факти про бізнес і погодження.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>На чому ви робите сайти?</summary>
-        <div class="answer">Webflow, WordPress/WooCommerce або custom code — залежно від задачі й бюджету. Розбиратися в технологіях не потрібно: ми порадимо оптимальний варіант, а сайтом буде зручно керувати.</div>
+        <div class="answer">На Webflow, WordPress/WooCommerce або власному коді. Обираємо під вашу задачу й бюджет і пояснюємо вибір простими словами. Змінювати тексти й фото зможете самі.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Що з хостингом і доменом?</summary>
-        <div class="answer">Допоможемо зареєструвати домен і налаштувати хостинг. Вони оплачуються окремо: орієнтовно €15/рік за домен і €20/міс. за хостинг і підтримку.</div>
+        <div class="answer">Допоможемо зареєструвати домен і налаштуємо хостинг. Оплачуються вони окремо, суму підкажемо під ваш проєкт.</div>
       </details>
       <details>
         <summary><svg class="plus"><use href="#i-plus"/></svg>Як проходить оплата?</summary>
-        <div class="answer">Працюємо за договором, оплата поетапна. Після запуску ви отримуєте всі доступи до сайту — він повністю ваш.</div>
+        <div class="answer">За договором і поетапно: ви бачите результат етапу й рухаєтеся далі. Після запуску отримуєте всі доступи, і сайт повністю ваш.</div>
       </details>
     </div>
   </div>
@@ -961,11 +1139,11 @@
 
 <!-- ============ FINAL CTA ============ -->
 <section id="contact" class="section band-bg wrap">
-  <h2 class="display display--xl reveal">Маєте <em class="hl">проєкт?</em></h2>
+  <h2 class="display display--xl reveal">Порахуємо <em class="hl">ваш сайт</em></h2>
 
   <div class="contact-grid">
     <div>
-      <p class="lead reveal">Розкажіть, що ви будуєте, — ми підберемо рішення під ваші цілі та бюджет.</p>
+      <p class="lead reveal">Розкажіть про бізнес у двох словах. Порадимо, який сайт вам потрібен, і безкоштовно порахуємо вартість і термін.</p>
       <div class="direct reveal d1">
         <!-- TODO: замінити на реальні контакти -->
         <a href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram<small>@gvision_agency</small></a>
@@ -980,33 +1158,21 @@
           <div class="field"><label for="c-name">Ім'я</label><input id="c-name" name="name" type="text" placeholder="Ваше ім'я" autocomplete="name" required></div>
           <div class="field"><label for="c-contact">Телефон або месенджер</label><input id="c-contact" name="contact" type="text" placeholder="+380 / @telegram" autocomplete="tel" required></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="c-type">Тип сайту</label>
+        <div class="field"><label for="c-type">Тип сайту</label>
             <select id="c-type" name="type">
               <option value="landing">Landing Page</option>
-              <option value="corporate">Корпоративний сайт</option>
+              <option value="corporate">Багатосторінковий сайт</option>
               <option value="shop">Інтернет-магазин</option>
-              <option value="custom">Нестандартне рішення</option>
               <option value="redesign">Редизайн сайту</option>
               <option value="unknown" selected>Ще не знаю</option>
             </select>
           </div>
-          <div class="field"><label for="c-budget">Бюджет</label>
-            <select id="c-budget" name="budget">
-              <option value="400-800">€400–800</option>
-              <option value="800-1500">€800–1500</option>
-              <option value="1500-3000">€1500–3000</option>
-              <option value="3000+">€3000+</option>
-              <option value="unknown" selected>Ще не визначився</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn btn--primary btn--block" type="submit">Обговорити проєкт <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--primary btn--block" type="submit">Дізнатися вартість <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
         <p class="privacy">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних. Без спаму — лише відповідь на вашу заявку.</p>
       </form>
       <div class="contact-success" role="status">
         <p class="eyebrow muted">Заявку отримано</p>
-        <p class="lead">Дякуємо! Ми вже вивчаємо ваш запит і зв'яжемося з вами найближчим часом.</p>
+        <p class="lead">Дякуємо! Напишемо вам, поставимо кілька питань про бізнес і порахуємо вартість.</p>
       </div>
     </div>
   </div>
@@ -1055,6 +1221,7 @@
   /* ---------- Header ---------- */
   (() => {
     const header = document.querySelector('[data-header]');
+    if (document.body.classList.contains('page-solid')) header.classList.add('is-solid');
     const menu = document.querySelector('[data-menu]');
     const burger = document.querySelector('[data-burger]');
     let lastY = scrollY;
@@ -1071,7 +1238,7 @@
   })();
 
   /* ---------- Marquee duplicate ---------- */
-  (() => { const t = document.querySelector('[data-marquee]'); t.innerHTML += t.innerHTML; })();
+  (() => { const t = document.querySelector('[data-marquee]'); if (t) t.innerHTML += t.innerHTML; })();
 
   /* ---------- Reveal ---------- */
   (() => {
@@ -1108,6 +1275,7 @@
   /* ---------- Video reviews ---------- */
   (() => {
     const root = document.querySelector('[data-vr]');
+    if (!root) return;
     const stage = root.querySelector('[data-vr-stage]');
     const items = [...root.querySelectorAll('[data-vr-item]')];
     const n = items.length;
@@ -1182,79 +1350,64 @@
   (() => {
     // TODO: перевірити бонуси й ваги (ймовірності)
     const PRIZES = [
-      { label: '−5% на сайт', weight: 24 },
-      { label: 'Тексти в подарунок', weight: 14 },
-      { label: '3 міс. підтримки', weight: 14 },
-      { label: '−10% на сайт', weight: 12 },
-      { label: 'Домен на рік', weight: 14 },
-      { label: 'Хостинг 3 міс.', weight: 12 },
-      { label: '−15% на сайт', weight: 3, hot: true },
-      { label: '+1 сторінка', weight: 7 },
+      { top: '−5%', sub: 'на сайт', weight: 24 },
+      { top: '−7%', sub: 'на сайт', weight: 14 },
+      { top: '3 міс.', sub: 'підтримки', weight: 14 },
+      { top: '−10%', sub: 'на сайт', weight: 12 },
+      { top: 'Домен', sub: 'на рік', weight: 14 },
+      { top: '3 міс.', sub: 'хостингу', weight: 12 },
+      { top: '−15%', sub: 'на сайт', weight: 3 },
+      { top: '+1', sub: 'сторінка', weight: 7 },
     ];
-    const KEY = 'gv_wheel_v2';
+    const KEY = 'gv_wheel_v3';
     const HOURS = CONFIG.bonusHours;
-    const wheel = document.querySelector('[data-wheel]');
-    const start = document.querySelector('[data-wheel-start]');
-    const claim = document.querySelector('[data-wheel-claim]');
-    const done = document.querySelector('[data-wheel-done]');
-    const form = document.querySelector('[data-claim-form]');
-    const steps = [...document.querySelectorAll('[data-steps] li')];
-    const spinBtns = document.querySelectorAll('[data-spin]');
-    const n = PRIZES.length, seg = 360 / n, size = 520, c = size / 2, r = c - 14;
+    const card = document.querySelector('[data-wf]');
+    if (!card) return;
+    const wheel = card.querySelector('[data-wheel]');
+    const states = { start: card.querySelector('[data-wheel-start]'), claim: card.querySelector('[data-wheel-claim]'), done: card.querySelector('[data-wheel-done]') };
+    const form = card.querySelector('[data-claim-form]');
+    const spinBtns = card.querySelectorAll('[data-spin]');
+    const n = PRIZES.length, seg = 360 / n, size = 720, c = size / 2, r = c - 16;
+    const name = p => p.top + ' ' + p.sub;
 
-    // Build wheel
     const pt = (a, rad) => [c + rad * Math.sin(a * Math.PI / 180), c - rad * Math.cos(a * Math.PI / 180)];
-    let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        
-        
-      </defs>
-      <circle cx="${c}" cy="${c}" r="${c - 2}" fill="#0b0b0d" stroke="#45444b" stroke-width="1.5"/>`;
+    let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="${c}" cy="${c}" r="${c}" fill="#111113"/>`;
     PRIZES.forEach((p, i) => {
-      const a0 = i * seg, a1 = a0 + seg, [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r);
-      const fill = p.hot ? '#f5ea02' : (i % 2 ? '#26252a' : '#18171b');
-      const mid = a0 + seg / 2;
+      const a0 = i * seg, [x0, y0] = pt(a0, r), [x1, y1] = pt(a0 + seg, r), dark = i % 2 === 0;
+      const ink = dark ? '#ffffff' : '#111113';
       svg += `<g class="seg" data-seg="${i}">
-        <path d="M${c} ${c} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${fill}" stroke="#3a3940" stroke-width="1"/>
-        <text transform="rotate(${mid - 90} ${c} ${c})" x="${c + r - 20}" y="${c + 5}" text-anchor="end" font-family="Actay, sans-serif" font-weight="700" font-size="12" letter-spacing="-.01em" fill="${p.hot ? '#111113' : '#ededf1'}">${p.label}</text>
+        <path d="M${c} ${c} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${dark ? '#2a2a2f' : '#ffffff'}" stroke="#111113" stroke-width="3"/>
+        <g transform="rotate(${a0 + seg / 2} ${c} ${c})" text-anchor="middle" font-family="Actay, sans-serif">
+          <text x="${c}" y="${c - 250}" font-weight="700" font-size="40" fill="${ink}">${p.top}</text>
+          <text x="${c}" y="${c - 216}" font-size="25" fill="${ink}">${p.sub}</text>
+        </g>
       </g>`;
     });
-    for (let i = 0; i < n * 2; i++) { const [x, y] = pt(i * seg / 2, c - 8); svg += `<circle cx="${x}" cy="${y}" r="${i % 2 ? 2 : 3.5}" fill="${i % 2 ? '#5b5a62' : '#f5ea02'}"/>`; }
-    svg += `<circle cx="${c}" cy="${c}" r="${r * 0.3}" fill="none" stroke="#3a3940" stroke-width="1"/></svg>`;
-    wheel.innerHTML = svg;
+    wheel.innerHTML = svg + '</svg>';
 
-    // Timer
     let timerId;
     function runTimer(ts) {
-      const els = document.querySelectorAll('[data-timer]');
+      const els = card.querySelectorAll('[data-timer]');
       const tick = () => {
-        const left = ts + HOURS * 3600e3 - Date.now();
-        if (left <= 0) { els.forEach(e => e.textContent = '00:00:00'); clearInterval(timerId); return; }
-        const h = Math.floor(left / 3600e3), m = Math.floor(left % 3600e3 / 60e3), sec = Math.floor(left % 60e3 / 1e3);
-        const t = [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
-        els.forEach(e => e.textContent = t);
+        const left = Math.max(0, ts + HOURS * 3600e3 - Date.now());
+        const t = [left / 3600e3, left % 3600e3 / 60e3, left % 60e3 / 1e3].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+        els.forEach(e => { e.textContent = t; });
+        if (!left) clearInterval(timerId);
       };
-      tick(); clearInterval(timerId); timerId = setInterval(tick, 1000);
+      clearInterval(timerId); timerId = setInterval(tick, 1000); tick();
     }
 
-    function setStep(k) { steps.forEach((li, i) => { li.classList.toggle('is-active', i === k); li.classList.toggle('is-done', i < k); }); }
-    function settle(state) {
+    function render(st) {
       wheel.classList.add('is-settled');
-      wheel.querySelector(`[data-seg="${state.idx}"]`).classList.add('is-win');
-      document.querySelectorAll('[data-prize]').forEach(e => e.textContent = state.prize);
-      spinBtns.forEach(b => b.disabled = true);
-      start.classList.add('is-hidden');
-      runTimer(state.ts);
-    }
-    function render(state) {
-      settle(state);
-      claim.classList.toggle('is-on', !state.claimed);
-      done.classList.toggle('is-on', !!state.claimed);
-      setStep(state.claimed ? 2 : 1);
+      wheel.querySelector(`[data-seg="${st.idx}"]`).classList.add('is-win');
+      card.querySelectorAll('[data-prize]').forEach(e => { e.textContent = st.prize; });
+      spinBtns.forEach(b => { b.disabled = true; });
+      const on = st.claimed ? 'done' : 'claim';
+      Object.entries(states).forEach(([k, el]) => el.classList.toggle('is-on', k === on));
+      runTimer(st.ts);
     }
     const save = st => localStorage.setItem(KEY, JSON.stringify(st));
 
-    // Restore
     let state = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (state && Date.now() - state.ts < HOURS * 3600e3) {
       wheel.style.transition = 'none';
@@ -1262,29 +1415,25 @@
       render(state);
     } else state = null;
 
-    // Spin (no registration)
     function spin() {
       if (state) return;
-      spinBtns.forEach(b => b.disabled = true);
-      const totalW = PRIZES.reduce((a, p) => a + p.weight, 0);
-      let pick = Math.random() * totalW, idx = 0;
+      spinBtns.forEach(b => { b.disabled = true; });
+      let pick = Math.random() * PRIZES.reduce((a, p) => a + p.weight, 0), idx = 0;
       while ((pick -= PRIZES[idx].weight) > 0) idx++;
-      const jitter = (Math.random() - 0.5) * seg * 0.6;
-      const rot = 360 * 7 + (360 - (idx * seg + seg / 2)) + jitter;
+      // stays near the segment centre so the winning label is upright under the pointer
+      const rot = 360 * 7 - (idx * seg + seg / 2) + (Math.random() - 0.5) * seg * 0.3;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       wheel.style.transform = `rotate(${rot}deg)`;
-      if (innerWidth < 1024) wheel.parentElement.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      state = { prize: PRIZES[idx].label, idx, ts: Date.now(), rot: rot % 360, claimed: false };
+      if (innerWidth < 700) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      state = { prize: name(PRIZES[idx]), idx, ts: Date.now(), rot: rot % 360, claimed: false };
       setTimeout(() => {
         save(state);
         render(state);
-        claim.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: innerWidth < 1024 ? 'center' : 'nearest' });
-        setTimeout(() => document.getElementById('w-name').focus({ preventScroll: true }), 400);
+        if (innerWidth >= 700) document.getElementById('w-name').focus({ preventScroll: true });
       }, reduce ? 50 : 6200);
     }
     spinBtns.forEach(b => b.addEventListener('click', spin));
 
-    // Claim
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validate(form)) return;
