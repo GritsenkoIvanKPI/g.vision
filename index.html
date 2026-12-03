@@ -650,15 +650,18 @@
   .founder blockquote span { color: var(--mute-2); }
   .founder-cta { margin-top: var(--s5); }
 
-  /* what the G stands for */
-  .gmean { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
-  .gmean-label { margin: 0 0 var(--s3); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute-2); }
-  .gmean ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-  @media (min-width: 640px) { .gmean ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); } }
-  @media (min-width: 900px) and (max-width: 1279px) { .founder { grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); } .gmean ul { grid-template-columns: 1fr; gap: var(--s3); } }
-  .gmean b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--white); }
-  .gmean b em { font-style: normal; color: var(--accent-2); }
-  .gmean span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--mute-2); }
+  /* principles we keep */
+  .principles { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .principles-label { margin: 0 0 var(--s4); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute-2); }
+  .principles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .principles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) and (max-width: 1279px) { .founder { grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); } .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
+  .principles li { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: start; }
+  .principles .pi { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(245,234,2,.1); border: 1px solid rgba(245,234,2,.35); color: var(--accent); transition: transform .7s var(--spring); }
+  .principles .pi svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .principles b { display: block; padding-top: 2px; font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; color: var(--white); }
+  .principles span:not(.pi) { display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--mute-2); }
+  @media (hover: hover) { .principles li:hover .pi { transform: rotate(-8deg) scale(1.06); } }
 
   /* ---------- Reviews ---------- */
   #reviews { overflow-x: clip; }
@@ -1204,12 +1207,12 @@
       <div class="founder-cta reveal d2">
         <a class="btn btn--primary" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Написати Івану</a>
       </div>
-      <div class="gmean reveal d3">
-        <p class="gmean-label">Що означає G у назві</p>
+      <div class="principles reveal d3">
+        <p class="principles-label">Принципи, яких ми тримаємось</p>
         <ul>
-          <li><b><em>G</em>oal Vision</b><span>Бачимо цілі й орієнтуємося на бізнес-результат.</span></li>
-          <li><b><em>G</em>reat Vision</b><span>Масштабне мислення, якісний дизайн, сильні рішення.</span></li>
-          <li><b><em>G</em>ritsenko Vision</b><span>Авторське бачення засновника в кожному проєкті.</span></li>
+          <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.3 1.6 2.8-.1 .9 2.7 2.3 1.6-.9 2.6.9 2.7-2.3 1.6-.9 2.7-2.8-.1L12 21.4l-2.3-1.6-2.8.1-.9-2.7-2.3-1.6.9-2.7-.9-2.6 2.3-1.6.9-2.7 2.8.1z"/><path d="M8.6 12.1l2.3 2.3 4.5-4.6"/></svg></span><b>Працюємо, доки ви не задоволені на 100%</b><span>Не здаємо сайт, поки результат вам не подобається.</span></li>
+          <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/><path d="M6 6l9-3 1 3"/></svg></span><b>Без передоплати на старті</b><span>Спершу безкоштовно показуємо перший екран. Далі — поетапна оплата за договором.</span></li>
+          <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5"/><path d="M16.5 6.5l2.5 2.5"/><path d="M14 9l2 2"/></svg></span><b>Сайт повністю ваш</b><span>Після запуску передаємо всі доступи: ні від кого не залежите.</span></li>
         </ul>
       </div>
     </div>
