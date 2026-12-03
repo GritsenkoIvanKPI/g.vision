@@ -644,6 +644,23 @@
     .wheel { transition-duration: .01s; }
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* ---------- Mobile polish (shared with index) ---------- */
+  @media (max-width: 419px) {
+    .header { gap: 8px; }
+    .brand { gap: 8px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { font-size: 18px; }
+    .header-actions { gap: 8px; }
+    .hphone { font-size: 14px; padding-inline: 2px; }
+  }
+  @media (max-width: 339px) { .header .brand span { display: none; } .hphone { font-size: 15px; } }
+  .mobile-menu a.link { padding-block: 8px; }
+  .form-note a { display: inline-block; padding-block: 9px; margin-block: -9px; }
+  @media (max-width: 639px) {
+    .pill-form { padding: 6px; }
+    .pill-form input { height: 52px; padding-inline: 14px; }
+    .pill-form .btn { width: 100%; min-width: 0; height: 52px; padding-inline: 16px; white-space: normal; text-align: center; line-height: 1.2; }
+  }
 </style>
 </head>
 <body class="page-solid">
