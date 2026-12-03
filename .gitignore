@@ -3,6 +3,11 @@
 !/.gitignore
 !/index.html
 !/cases.html
+!/404.html
+!/favicon.ico
+!/robots.txt
+!/sitemap.xml
+!/site.webmanifest
 !/serve.mjs
 !/assets/
 

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сторінку не знайдено | G.Vision</title>
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1c1f">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ActayWide-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Actay"; src: url("/assets/fonts/Actay-Regular.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+  @font-face { font-family: "Actay"; src: url("/assets/fonts/ActayWide-Bold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+  :root { --bg: #1d1c1f; --accent: #f5ea02; --on-accent: #111113; --mute: #a4a8ae; --line: #3a3940; --spring: cubic-bezier(.34, 1.56, .64, 1); }
+  *, ::before, ::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center; padding: 24px; color: #fff; font-family: "Actay", system-ui, sans-serif; line-height: 1.7;
+    background: radial-gradient(60% 50% at 20% 100%, rgba(245,234,2,.08), transparent 70%), radial-gradient(50% 50% at 90% 0%, rgba(255,255,255,.05), transparent 70%), var(--bg);
+  }
+  main { width: min(560px, 100%); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; transition: transform .5s var(--spring); }
+  .logo img { width: 34px; height: 34px; }
+  .code { margin: 48px 0 0; font-weight: 700; font-size: clamp(88px, 22vw, 140px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+  h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; letter-spacing: -0.03em; }
+  p { margin: 16px 0 0; color: var(--mute); font-size: 17px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; font-size: 17px; text-decoration: none;
+    color: #fff; border: 1px solid rgba(255,255,255,.6); transition: transform .5s var(--spring);
+  }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 14px 30px -18px rgba(245,234,2,.6); }
+  .btn:hover, .logo:hover { transform: translateY(-2px); }
+  .btn:active, .logo:active { transform: scale(.97); }
+  .btn:focus-visible, .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/"><img src="/assets/logo-g.png" alt="" width="34" height="34">G.Vision</a>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Такої сторінки немає</h1>
+  <p>Можливо, посилання застаріло або&nbsp;в&nbsp;адресі помилка. Зате&nbsp;головна сторінка на&nbsp;місці.</p>
+  <div class="row">
+    <a class="btn btn--primary" href="/">На головну</a>
+    <a class="btn" href="/cases.html">Дивитися кейси</a>
+  </div>
+</main>
+</body>
+</html>

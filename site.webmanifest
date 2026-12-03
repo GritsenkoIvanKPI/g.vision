@@ -1,0 +1,16 @@
+{
+  "name": "G.Vision — сайти для бізнесу",
+  "short_name": "G.Vision",
+  "description": "Покажемо ваш сайт ще до оплати: перший екран безкоштовно за добу.",
+  "lang": "uk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1d1c1f",
+  "theme_color": "#1d1c1f",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
