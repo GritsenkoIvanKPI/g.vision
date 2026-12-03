@@ -620,21 +620,45 @@
     .why-card:hover .why-bars i { transform: scaleY(1.12); }
   }
 
-  .founder { margin-top: var(--sec); display: grid; gap: var(--s4); align-items: center; }
-  @media (min-width: 900px) { .founder { grid-template-columns: minmax(280px, 460px) 1fr; gap: var(--s6); } }
-  .founder .media { aspect-ratio: 1; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
-  .founder .media::before { background: #1a1a1c; opacity: .15; }
-  .founder blockquote { margin: var(--s3) 0 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 400; }
+  /* ---------- Founder ---------- */
+  .founder { margin-top: var(--sec); display: grid; gap: var(--s5); align-items: center; }
+  @media (min-width: 900px) { .founder { grid-template-columns: minmax(300px, 500px) minmax(0, 1fr); gap: var(--s6); } }
+  @media (min-width: 1280px) { .founder { gap: var(--s7); } }
+
+  /* photo: brand black & white, colour comes back on hover; name sits on the photo */
+  .founder-photo { position: relative; isolation: isolate; margin: 0; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: #1a1a1c; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06); }
+  @media (min-width: 900px) { .founder-photo { aspect-ratio: 4 / 5; } }
+  .founder-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; transition: transform 1.4s var(--ease-out), opacity .9s var(--ease-out); }
+  .fp-mono { filter: grayscale(1) contrast(1.08) brightness(.9); }
+  .founder-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1a1a1c; mix-blend-mode: multiply; opacity: .18; pointer-events: none; }
+  .founder-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,.78) 0, rgba(0,0,0,.35) 26%, rgba(0,0,0,0) 48%); pointer-events: none; }
+  .founder-photo figcaption { position: absolute; left: var(--s3); right: var(--s3); bottom: var(--s3); z-index: 2; display: grid; gap: 2px; }
+  .founder-photo figcaption b { font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -0.02em; color: var(--white); }
+  .founder-photo figcaption span { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #d0d2d7; }
+  .founder-photo figcaption span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(245,234,2,.7); }
+  @media (min-width: 640px) { .founder-photo figcaption { left: var(--s4); bottom: var(--s4); } }
+  @media (hover: hover) {
+    .founder-photo:hover .fp-mono { opacity: 0; }
+    .founder-photo:hover img { transform: scale(1.035); }
+  }
+
+  /* quote */
+  .founder-body { min-width: 0; }
+  .founder-mark { display: block; width: 46px; height: 34px; margin: var(--s4) 0 var(--s3); color: var(--accent); }
+  .founder blockquote { margin: 0; max-width: 23em; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 400; color: var(--heading); }
+  .founder blockquote p { margin: 0; }
   .founder blockquote span { color: var(--mute-2); }
-  .sig { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
-  .sig b { display: block; font-weight: 600; font-size: 18px; }
-  .sig small { display: block; font-size: 15px; color: var(--mute-2); }
-  .meaning { margin-top: var(--s4); display: grid; gap: var(--s2); }
-  @media (min-width: 640px) { .meaning { grid-template-columns: repeat(3, 1fr); } }
-  .meaning div { padding: var(--s3); border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
-  .meaning b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
-  .meaning b em { font-style: normal; color: var(--accent-2); }
-  .meaning span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--mute-2); }
+  .founder-cta { margin-top: var(--s5); }
+
+  /* what the G stands for */
+  .gmean { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .gmean-label { margin: 0 0 var(--s3); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute-2); }
+  .gmean ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+  @media (min-width: 640px) { .gmean ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); } }
+  @media (min-width: 900px) and (max-width: 1279px) { .founder { grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); } .gmean ul { grid-template-columns: 1fr; gap: var(--s3); } }
+  .gmean b { display: block; font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--white); }
+  .gmean b em { font-style: normal; color: var(--accent-2); }
+  .gmean span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--mute-2); }
 
   /* ---------- Reviews ---------- */
   #reviews { overflow-x: clip; }
@@ -1168,20 +1192,25 @@
   </div>
 
   <div class="founder">
-    <div class="media reveal">
-      <img src="assets/founder.jpg" alt="Іван Гриценко, засновник G.Vision" width="800" height="800">
-    </div>
-    <div>
+    <figure class="founder-photo reveal">
+      <img src="assets/founder.jpg" alt="Іван Гриценко, засновник G.Vision" width="800" height="800" loading="lazy">
+      <img class="fp-mono" src="assets/founder.jpg" alt="" aria-hidden="true" width="800" height="800" loading="lazy">
+      <figcaption><b>Іван Гриценко</b><span>Засновник G.Vision</span></figcaption>
+    </figure>
+    <div class="founder-body">
       <p class="eyebrow muted reveal">Слово засновника</p>
-      <blockquote class="reveal d1">«Хороший сайт не повинен вимагати завеликого бюджету чи складного процесу. <span>Ми поєднуємо стратегію, тексти, дизайн і розробку під ваш бізнес, цілі й бюджет.»</span></blockquote>
-      <div class="sig reveal d2">
-        <div><b>Іван Гриценко</b><small>Засновник G.Vision</small></div>
+      <svg class="founder-mark reveal" viewBox="0 0 48 36" aria-hidden="true"><path fill="currentColor" d="M0 36V21C0 9 6.5 1.6 19 0v7.4c-6 1.5-9.3 5.3-9.8 11.1H19V36H0Zm29 0V21c0-12 6.5-19.4 19-21v7.4c-6 1.5-9.3 5.3-9.8 11.1H48V36H29Z"/></svg>
+      <blockquote class="reveal d1"><p>Хороший сайт не повинен вимагати завеликого бюджету чи складного процесу. <span>Ми поєднуємо стратегію, тексти, дизайн і розробку під ваш бізнес, цілі й бюджет.</span></p></blockquote>
+      <div class="founder-cta reveal d2">
         <a class="btn btn--primary" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Написати Івану</a>
       </div>
-      <div class="meaning reveal d3">
-        <div><b><em>G</em>oal Vision</b><span>Бачимо цілі й орієнтуємося на бізнес-результат.</span></div>
-        <div><b><em>G</em>reat Vision</b><span>Масштабне мислення, якісний дизайн, сильні рішення.</span></div>
-        <div><b><em>G</em>ritsenko Vision</b><span>Авторське бачення засновника в кожному проєкті.</span></div>
+      <div class="gmean reveal d3">
+        <p class="gmean-label">Що означає G у назві</p>
+        <ul>
+          <li><b><em>G</em>oal Vision</b><span>Бачимо цілі й орієнтуємося на бізнес-результат.</span></li>
+          <li><b><em>G</em>reat Vision</b><span>Масштабне мислення, якісний дизайн, сильні рішення.</span></li>
+          <li><b><em>G</em>ritsenko Vision</b><span>Авторське бачення засновника в кожному проєкті.</span></li>
+        </ul>
       </div>
     </div>
   </div>
