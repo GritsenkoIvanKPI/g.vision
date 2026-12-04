@@ -1238,6 +1238,12 @@
     .why-card p { align-self: start; }
   }
   @media (min-width: 1024px) { .why-top { min-height: 96px; } }
+  /* founder: photo matches the height of the text column */
+  @media (min-width: 900px) {
+    .founder { align-items: stretch; }
+    .founder-photo { aspect-ratio: auto; height: 100%; min-height: 520px; }
+    .founder-photo img { object-position: 46% 35%; }
+  }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */
