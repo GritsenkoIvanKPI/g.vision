@@ -831,6 +831,10 @@
   @media (max-width: 767px) { .display--xl { font-size: clamp(27px, 8.2vw, 40px); } .display--lg { font-size: clamp(26px, 7.6vw, 38px); } }
   @media (max-width: 374px) { .pill-form .btn { font-size: 15px; white-space: nowrap; } }
   @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  /* phones: every text button spans its container (page or card gutters stay) */
+  @media (max-width: 767px) {
+    .btn { width: 100%; justify-self: stretch; align-self: stretch; }
+  }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */

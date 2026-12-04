@@ -1308,6 +1308,10 @@
   /* "all cases": full-width button inside the page gutters */
   .case-more .btn { width: 100%; height: 64px; }
   @media (min-width: 1024px) { .case-more .btn { height: 72px; font-size: 21px; } }
+  /* phones: every text button spans its container (page or card gutters stay) */
+  @media (max-width: 767px) {
+    .btn { width: 100%; justify-self: stretch; align-self: stretch; }
+  }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */
