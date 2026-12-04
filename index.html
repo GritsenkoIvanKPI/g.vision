@@ -225,7 +225,7 @@
      "name": "Скільки правок входить у роботу?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Працюємо, доки результат вам не подобається на 100%. Структуру, тексти й дизайн погоджуємо по черзі, тому правки вносимо одразу на потрібному етапі, а не переробляємо готовий сайт."
+      "text": "Працюємо, доки результат вам не подобається на 100%, і правки безкоштовні. Структуру, тексти й дизайн погоджуємо по черзі, тому правки вносимо одразу на потрібному етапі, а не переробляємо готовий сайт."
      }
     },
     {
@@ -1244,6 +1244,67 @@
     .founder-photo { aspect-ratio: auto; height: 100%; min-height: 520px; }
     .founder-photo img { object-position: 46% 35%; }
   }
+  /* ---------- Guarantee: 100% satisfaction, free revisions ---------- */
+  .gt {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s5); padding: var(--s5) var(--s3);
+    border-radius: var(--radius-lg); border: 1px solid var(--line);
+    background: radial-gradient(70% 90% at 0% 0%, rgba(245,234,2,.09), transparent 60%), radial-gradient(60% 80% at 100% 100%, rgba(255,255,255,.05), transparent 60%), #141416;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 40px 80px -50px rgba(0,0,0,.9);
+  }
+  @media (min-width: 768px) { .gt { padding: var(--s6) var(--s5); } }
+  @media (min-width: 1024px) { .gt { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; column-gap: var(--s7); padding: var(--s7) var(--s6); } }
+  .gt .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-2); }
+  .gt .eyebrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .gt h2 { margin-top: var(--s3); }
+  @media (min-width: 1024px) { .gt h2 { font-size: clamp(30px, 3.3vw, 54px); } }
+  .gt-lead { margin: var(--s3) 0 0; max-width: 34em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.7; color: rgba(255,255,255,.78); }
+  .gt-points { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s4) 0 0; padding: 0; list-style: none; }
+  .gt-points li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: var(--pill); border: 1px solid #45444b; background: rgba(255,255,255,.03); font-size: 15px; line-height: 1.2; }
+  .gt-points svg { width: 18px; height: 18px; flex: none; padding: 3px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .gt-ctas { display: grid; gap: 10px; margin-top: var(--s5); }
+  @media (min-width: 560px) { .gt-ctas { display: flex; flex-wrap: wrap; } }
+  .gt-ctas .btn { height: 56px; }
+  @media (max-width: 559px) { .gt-ctas .btn { height: auto; min-height: 54px; padding: 12px 18px; font-size: 16px; white-space: normal; text-align: center; line-height: 1.2; } }
+  .gt-ctas .btn svg { flex: none; }
+
+  /* demo: one revision round */
+  .gt-demo { position: relative; display: grid; gap: 12px; padding: var(--s3); border-radius: 20px; background: rgba(10,10,11,.7); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04); }
+  @media (min-width: 640px) { .gt-demo { padding: var(--s4); } }
+  .gt-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-right: 64px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--mute-2); }
+  .gt-bar b { font-weight: 500; color: var(--white); }
+  .gt-free { font-size: 13px; color: var(--accent-2); }
+  .gt-price { padding: 5px 11px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-weight: 500; font-size: 13px; line-height: 1.2; }
+  .gt-msg { max-width: 86%; padding: 12px 16px; border-radius: 16px; font-size: 15px; line-height: 1.5; }
+  .gt-msg small { display: block; margin-bottom: 2px; font-size: 12px; color: var(--mute-2); }
+  .gt-msg--client { justify-self: start; border-bottom-left-radius: 4px; background: #2a292f; border: 1px solid #3c3b42; }
+  .gt-msg--us { justify-self: end; border-bottom-right-radius: 4px; background: rgba(245,234,2,.1); border: 1px solid rgba(245,234,2,.35); }
+  .gt-msg--us small { color: #d9d27a; }
+  .gt-done { display: inline-flex; align-items: center; gap: 8px; }
+  .gt-done svg { width: 20px; height: 20px; flex: none; padding: 4px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .gt-meter { margin-top: 6px; padding: 14px 16px; border-radius: 14px; background: #1b1b1e; border: 1px solid var(--line); }
+  .gt-meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--mute-2); }
+  .gt-meter-top b { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+  .gt-track { margin-top: 10px; height: 8px; border-radius: 99px; background: #2c2b31; overflow: hidden; }
+  .gt-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); box-shadow: 0 0 16px rgba(245,234,2,.55); transform-origin: left; transform: scaleX(.42); }
+  /* the round plays when the demo scrolls in */
+  .gt-demo .gt-msg, .gt-demo .gt-meter { opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .6s var(--ease-out), transform .8s var(--spring); }
+  .gt-demo.visible .gt-msg--client { opacity: 1; transform: none; transition-delay: .2s; }
+  .gt-demo.visible .gt-msg--us { opacity: 1; transform: none; transition-delay: .9s; }
+  .gt-demo.visible .gt-meter { opacity: 1; transform: none; transition-delay: 1.4s; }
+  .gt-demo.visible .gt-track i { transform: scaleX(1); transition: transform 1.4s var(--ease-out) 1.7s; }
+  /* rotating seal */
+  .gt-seal { position: absolute; top: -34px; right: -18px; width: 108px; height: 108px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 20px 40px -18px rgba(245,234,2,.55); }
+  .gt-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: gt-spin 18s linear infinite; }
+  .gt-seal text { font-family: var(--f-display); font-weight: 700; font-size: 9.5px; fill: var(--on-accent); }
+  .gt-seal b { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -0.03em; }
+  @keyframes gt-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 639px) { .gt-seal { top: -26px; right: -8px; width: 84px; height: 84px; } .gt-seal b { font-size: 17px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .gt-seal svg { animation: none; }
+    .gt-demo .gt-msg, .gt-demo .gt-meter, .gt-track i { opacity: 1; transform: none; transition: none; }
+  }
+  .gt-demo { margin-top: 26px; }
+  @media (min-width: 1024px) { .gt-demo { margin-top: 0; } }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */
@@ -1680,6 +1741,36 @@ img,video{max-width:100%;height:auto}
   </div>
 </section>
 
+<!-- ============ GUARANTEE ============ -->
+<section class="section section--flush band-black wrap" aria-labelledby="gt-title">
+  <div class="gt">
+    <div class="gt-copy">
+      <p class="eyebrow reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>Гарантія результату</p>
+      <h2 id="gt-title" class="display display--lg reveal d1">Працюємо, доки ви не задоволені <em class="hl">на 100%</em></h2>
+      <p class="gt-lead reveal d1">Щось не сподобалось? Скажіть, і ми виправимо. Правки безкоштовні, скільки б їх не знадобилось. Ми не здаємо сайт, поки ви не скажете: «Так, це воно».</p>
+      <ul class="gt-points reveal d2">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Правки безкоштовні</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Без ліміту раундів</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Погоджуємо кожен етап</li>
+      </ul>
+      <div class="gt-ctas reveal d2">
+        <a class="btn btn--primary" href="#contact">Отримати перший екран безкоштовно <svg class="arrow" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-tg"/></svg>Поставити питання</a>
+      </div>
+    </div>
+    <div class="gt-demo reveal" aria-hidden="true">
+      <span class="gt-seal"><svg viewBox="0 0 108 108"><defs><path id="gt-ring" d="M54 54 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs><text><textPath href="#gt-ring" textLength="252" lengthAdjust="spacing">ПРАВКИ БЕЗКОШТОВНО · ГАРАНТІЯ ·</textPath></text></svg><b>100%</b></span>
+      <div class="gt-bar"><span><b>Правки</b> · раунд 3</span><span class="gt-price">Безкоштовно</span></div>
+      <p class="gt-msg gt-msg--client"><small>Ви</small>Хочу іншу фотографію на першому екрані і кнопку помітнішою</p>
+      <p class="gt-msg gt-msg--us"><small>G.Vision · через 2 години</small><span class="gt-done"><svg><use href="#i-check"/></svg>Готово, подивіться оновлений варіант</span></p>
+      <div class="gt-meter">
+        <div class="gt-meter-top"><span>Ваше задоволення</span><b data-gt-count>42%</b></div>
+        <div class="gt-track"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ REVIEWS ============ -->
 <section id="reviews" class="section band-bg wrap">
   <div class="section-head">
@@ -1782,7 +1873,7 @@ img,video{max-width:100%;height:auto}
         </details>
         <details class="faq-item">
           <summary>Скільки правок входить у роботу?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
-          <div class="answer">Працюємо, доки результат вам не подобається на 100%. Структуру, тексти й дизайн погоджуємо по черзі, тому правки вносимо одразу на потрібному етапі, а не переробляємо готовий сайт.</div>
+          <div class="answer">Працюємо, доки результат вам не подобається на 100%, і правки безкоштовні. Структуру, тексти й дизайн погоджуємо по черзі, тому правки вносимо одразу на потрібному етапі, а не переробляємо готовий сайт.</div>
         </details>
       </div>
       <div class="faq-panel" role="tabpanel" id="faq-p-result" aria-labelledby="faq-tab-result" hidden>
@@ -1973,6 +2064,24 @@ img,video{max-width:100%;height:auto}
       if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(e => io.observe(e));
+  })();
+
+  /* ---------- Guarantee: satisfaction counter follows the bar ---------- */
+  (() => {
+    const demo = document.querySelector('.gt-demo'), out = demo && demo.querySelector('[data-gt-count]');
+    if (!demo || !out) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = () => {
+      if (reduce) { out.textContent = '100%'; return; }
+      setTimeout(() => {
+        const t0 = performance.now(), from = 42, dur = 1400;
+        const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); out.textContent = Math.round(from + (100 - from) * e) + '%'; if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }, 1700);
+    };
+    if (!('IntersectionObserver' in window)) return run();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); run(); } }), { rootMargin: '0px 0px -8% 0px' });
+    io.observe(demo);
   })();
 
   /* ---------- Included: each scene plays when it scrolls into view, replays on hover ---------- */
