@@ -1230,6 +1230,14 @@
   }
   @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
   @media (min-width: 1280px) and (max-width: 1799px) { .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
+  /* why cards: shared rows across a grid row, so titles and texts line up */
+  @media (min-width: 768px) {
+    .why-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-height: 0; }
+    .why-top { align-self: start; margin-bottom: var(--s5); }
+    .why-card h3 { margin: 0; align-self: end; }
+    .why-card p { align-self: start; }
+  }
+  @media (min-width: 1024px) { .why-top { min-height: 96px; } }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */
