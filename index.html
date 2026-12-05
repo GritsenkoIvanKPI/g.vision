@@ -689,36 +689,82 @@
   .price-card--accent .btn::before { background: #2a2a2e; }
   .badge { position: absolute; top: 24px; right: 24px; z-index: 2; font-size: 14px; font-weight: 500; line-height: 1; padding: 8px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
 
-  /* card drawings */
-  .pc-art { position: relative; height: 150px; border-radius: 12px; background: #141416; overflow: hidden; }
-  .price-card--accent .pc-art { background: var(--on-accent); }
-  .pa-page { position: absolute; display: grid; align-content: start; gap: 9px; padding: 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid #45444b; transition: transform .7s var(--spring); }
-  .pa-page b { height: 10px; width: 70%; border-radius: 3px; background: var(--white); }
-  .pa-page i { height: 6px; width: 90%; border-radius: 3px; background: #65646c; }
-  .pa-page i + i { width: 60%; }
-  .pa-page span { height: 14px; width: 42%; border-radius: 7px; background: var(--accent); margin-top: 4px; }
-  .pa-page--one { left: 50%; top: 22px; bottom: -14px; width: 46%; transform: translateX(-50%); }
-  .price-card:hover .pa-page--one { transform: translateX(-50%) translateY(-8px); }
-  .pa-page--back2, .pa-page--back1, .pa-page--front { top: 22px; bottom: -14px; width: 40%; left: 30%; }
-  .pa-page--back2 { transform: translateX(-30%) rotate(-8deg); opacity: .5; }
-  .pa-page--back1 { transform: translateX(-15%) rotate(-4deg); opacity: .75; }
-  .pa-page--front { transform: translateX(15%); }
-  .price-card:hover .pa-page--back2 { transform: translateX(-45%) rotate(-12deg); }
-  .price-card:hover .pa-page--back1 { transform: translateX(-22%) rotate(-6deg); }
-  .pa-shop { position: absolute; left: 50%; top: 20px; display: grid; grid-template-columns: repeat(2, 54px); gap: 10px; transform: translateX(-50%); }
-  .pa-shop i { height: 52px; border-radius: 8px; background: var(--surface-2); border: 1px solid #45444b; position: relative; }
-  .pa-shop i::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; border-radius: 3px; background: #65646c; }
-  .pa-shop i:nth-child(2)::after { background: var(--accent); }
-  .pa-cart { position: absolute; left: calc(50% + 50px); top: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: transform .6s var(--spring); }
+  /* card drawings: tiny browser windows that show what each site does */
+  .pc-art { position: relative; height: 168px; border-radius: 12px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.06), transparent 60%), #141416; }
+  .price-card--accent .pc-art { background: radial-gradient(120% 90% at 50% 0%, rgba(245,234,2,.1), transparent 60%), var(--on-accent); }
+  .pa-win { position: absolute; left: 14%; right: 14%; top: 22px; bottom: -12px; border-radius: 10px; overflow: hidden;
+    background: var(--surface-2); border: 1px solid #47464d;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 18px 30px -16px rgba(0,0,0,.7), 0 4px 10px -6px rgba(0,0,0,.5);
+    transition: transform .7s var(--spring); }
+  .pa-bar { display: flex; gap: 4px; padding: 7px 9px; border-bottom: 1px solid #3c3b42; background: #29282d; }
+  .pa-bar i { width: 6px; height: 6px; border-radius: 50%; background: #55545b; }
+  .pa-bar i:first-child { background: var(--accent); }
+  /* landing: one hero, one button, leads coming in */
+  .pc-art--landing .pa-win { left: 9%; right: 24%; }
+  .pa-hero { display: grid; gap: 7px; padding: 14px 14px 0; }
+  .pa-hero b { height: 9px; width: 82%; border-radius: 3px; background: var(--white); }
+  .pa-hero b + b { width: 56%; background: var(--accent); }
+  .pa-hero i { height: 5px; width: 70%; margin-top: 3px; border-radius: 3px; background: #65646c; }
+  .pa-hero span { width: 46%; height: 16px; margin-top: 6px; border-radius: 8px; background: var(--accent); box-shadow: 0 6px 14px -6px rgba(245,234,2,.7); }
+  .pa-toast { position: absolute; right: 7%; bottom: 20px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 7px; border-radius: 12px;
+    background: #f4f4f2; color: var(--on-accent); box-shadow: 0 14px 26px -12px rgba(0,0,0,.8), 0 2px 6px -2px rgba(0,0,0,.4);
+    transition: transform .7s var(--spring); }
+  .pa-toast--ghost { right: 4%; bottom: 34px; width: 112px; height: 40px; padding: 0; z-index: 1; opacity: .35; transform: scale(.92); }
+  .pa-tick { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 8px; background: var(--accent); }
+  .pa-tick svg { width: 14px; height: 14px; }
+  .pa-tt { display: grid; line-height: 1.15; white-space: nowrap; }
+  .pa-tt strong { font-size: 12px; font-weight: 500; }
+  .pa-tt small { font-size: 10px; color: #6b6b70; }
+  .price-card:hover .pc-art--landing .pa-win { transform: translateY(-6px); }
+  .price-card:hover .pa-toast { transform: translateY(-8px); }
+  .price-card:hover .pa-toast--ghost { transform: translateY(-14px) scale(.92); }
+  /* company site: several pages, menu, languages */
+  .pa-win--back2, .pa-win--back1 { box-shadow: none; }
+  .pa-win--back2 { transform: translate(-16%, 10px) rotate(-7deg); opacity: .35; }
+  .pa-win--back1 { transform: translate(-8%, 4px) rotate(-3.5deg); opacity: .6; }
+  .pa-win--front { transform: translateX(6%); }
+  .pa-nav { display: flex; align-items: center; gap: 6px; padding: 10px 12px 0; }
+  .pa-nav span { width: 12px; height: 12px; margin-right: auto; border-radius: 4px; background: var(--white); }
+  .pa-nav i { width: 16px; height: 4px; border-radius: 2px; background: #6d6c74; }
+  .pa-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px 12px 0; }
+  .pa-tiles i { height: 46px; border-radius: 6px; background: #38373e; border: 1px solid #45444b; position: relative; }
+  .pa-tiles i::after { content: ""; position: absolute; left: 6px; right: 40%; bottom: 7px; height: 4px; border-radius: 2px; background: #6d6c74; }
+  .pa-tiles i:first-child::after { background: var(--accent); }
+  .pa-lang { position: absolute; right: 7%; top: 14px; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #f4f4f2; box-shadow: 0 10px 20px -10px rgba(0,0,0,.8); font-size: 10px; font-weight: 500; line-height: 1; color: #6b6b70; transition: transform .7s var(--spring); }
+  .pa-lang span { padding: 5px 7px; border-radius: 999px; }
+  .pa-lang .on { background: var(--on-accent); color: var(--accent); }
+  .price-card:hover .pa-win--back2 { transform: translate(-24%, 8px) rotate(-10deg); }
+  .price-card:hover .pa-win--back1 { transform: translate(-12%, 2px) rotate(-5deg); }
+  .price-card:hover .pa-win--front { transform: translate(6%, -6px); }
+  .price-card:hover .pa-lang { transform: translateY(-4px) rotate(-3deg); }
+  /* shop: product grid and a filling cart */
+  .pa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 10px 0; }
+  .pa-grid i { height: 50px; border-radius: 6px; position: relative; background: linear-gradient(180deg, #3d3c43 0 58%, transparent 58%), #312f36; border: 1px solid #45444b; }
+  .pa-grid i::after { content: ""; position: absolute; left: 5px; bottom: 6px; width: 50%; height: 4px; border-radius: 2px; background: #6d6c74; }
+  .pa-grid i.hot { box-shadow: inset 0 0 0 1px var(--accent); }
+  .pa-grid i.hot::after { background: var(--accent); }
+  .pa-cart { position: absolute; right: 7%; bottom: 18px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent); box-shadow: 0 12px 24px -10px rgba(245,234,2,.55), 0 2px 6px -2px rgba(0,0,0,.5); transition: transform .6s var(--spring); }
   .pa-cart svg { width: 20px; height: 20px; }
-  .price-card:hover .pa-cart { transform: scale(1.12) rotate(-8deg); }
-  .pa-page--old, .pa-page--new { top: 26px; bottom: -14px; width: 34%; }
-  .pa-page--old { left: 9%; background: #1c1c1f; border-style: dashed; opacity: .7; }
-  .pa-page--old b, .pa-page--old i { background: #4a4950; }
-  .pa-page--new { right: 9%; }
-  .pa-arrow { position: absolute; left: 50%; top: 66px; width: 26px; height: 26px; transform: translateX(-50%); color: var(--accent); transition: transform .6s var(--spring); }
-  .price-card:hover .pa-arrow { transform: translateX(-30%); }
-  .price-card:hover .pa-page--new { transform: translateY(-8px); }
+  .pa-cart b { position: absolute; top: -3px; right: -3px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; border: 2px solid #141416; background: var(--white); font-size: 10px; font-weight: 500; line-height: 1; }
+  .price-card:hover .pc-art--shop .pa-win { transform: translateY(-6px); }
+  .price-card:hover .pa-cart { transform: scale(1.1) rotate(-8deg); }
+  /* redesign: old and new halves of one page */
+  .pa-split { position: absolute; inset: 21px 0 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .pa-old, .pa-new { display: grid; align-content: start; gap: 6px; padding: 12px 12px 0; }
+  .pa-new { padding-left: 18px; }
+  .pa-old { background: repeating-linear-gradient(135deg, #2a292e 0 6px, #27262b 6px 12px); }
+  .pa-old b { height: 14px; width: 70%; border-radius: 0; background: #4a4950; }
+  .pa-old i { height: 4px; width: 92%; background: #45444b; }
+  .pa-old i:nth-child(odd) { width: 74%; }
+  .pa-new b { height: 8px; width: 86%; border-radius: 3px; background: var(--white); }
+  .pa-new b + b { width: 60%; background: var(--accent); }
+  .pa-new span { width: 58%; height: 14px; margin-top: 6px; border-radius: 7px; background: var(--accent); }
+  .pa-handle { position: absolute; left: 50%; top: 22px; bottom: -12px; z-index: 2; width: 2px; margin-left: -1px; background: var(--accent); transition: transform .7s var(--spring); }
+  .pa-handle svg { position: absolute; left: 50%; top: auto; bottom: 26px; width: 30px; height: 30px; padding: 7px; margin-left: -15px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 20px -8px rgba(245,234,2,.6); }
+  .price-card:hover .pa-handle { transform: translateX(-14px); }
+  @media (prefers-reduced-motion: reduce) { .pa-win, .pa-toast, .pa-lang, .pa-cart, .pa-handle { transition: none; } }
 
   /* ---------- Included ---------- */
   .inc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
@@ -1367,6 +1413,7 @@ img,video{max-width:100%;height:auto}
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></symbol>
   <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 7 4 12l5 5M15 7l5 5-5 5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 7v5l3 2"/></symbol>
   <symbol id="i-q-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></symbol>
@@ -1543,7 +1590,11 @@ img,video{max-width:100%;height:auto}
   <div class="price-grid">
     <article class="price-card price-card--accent reveal">
       <span class="badge">Найшвидший старт</span>
-      <div class="pc-art pc-art--landing" aria-hidden="true"><div class="pa-page pa-page--one"><b></b><i></i><i></i><span></span></div></div>
+      <div class="pc-art pc-art--landing" aria-hidden="true">
+        <div class="pa-win"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-hero"><b></b><b></b><i></i><span></span></div></div>
+        <div class="pa-toast pa-toast--ghost"></div>
+        <div class="pa-toast"><span class="pa-tick"><svg><use href="#i-check"/></svg></span><span class="pa-tt"><strong>Нова заявка</strong><small>з сайту</small></span></div>
+      </div>
       <h3><i>01</i>Лендинг</h3>
       <p class="desc">Одна сторінка, що перетворює відвідувачів на заявки.</p>
       <div class="pc-term">
@@ -1554,7 +1605,11 @@ img,video{max-width:100%;height:auto}
     </article>
     <article class="price-card reveal d1">
       
-      <div class="pc-art pc-art--multi" aria-hidden="true"><div class="pa-page pa-page--back2"></div><div class="pa-page pa-page--back1"></div><div class="pa-page pa-page--front"><b></b><i></i><i></i><span></span></div></div>
+      <div class="pc-art pc-art--multi" aria-hidden="true">
+        <div class="pa-win pa-win--back2"></div><div class="pa-win pa-win--back1"></div>
+        <div class="pa-win pa-win--front"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-nav"><span></span><i></i><i></i><i></i></div><div class="pa-tiles"><i></i><i></i><i></i></div></div>
+        <div class="pa-lang"><span>UA</span><span class="on">EN</span></div>
+      </div>
       <h3><i>02</i>Сайт компанії</h3>
       <p class="desc">Послуги, кейси, блог і кілька мов.</p>
       <div class="pc-term">
@@ -1565,7 +1620,10 @@ img,video{max-width:100%;height:auto}
     </article>
     <article class="price-card reveal d2">
       
-      <div class="pc-art pc-art--shop" aria-hidden="true"><div class="pa-shop"><i></i><i></i><i></i><i></i></div><span class="pa-cart"><svg><use href="#i-cart"/></svg></span></div>
+      <div class="pc-art pc-art--shop" aria-hidden="true">
+        <div class="pa-win"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-grid"><i></i><i class="hot"></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="pa-cart"><svg><use href="#i-cart"/></svg><b>2</b></span>
+      </div>
       <h3><i>03</i>Інтернет-магазин</h3>
       <p class="desc">Каталог, кошик і онлайн-оплата.</p>
       <div class="pc-term">
@@ -1576,7 +1634,10 @@ img,video{max-width:100%;height:auto}
     </article>
     <article class="price-card reveal d3">
       
-      <div class="pc-art pc-art--redesign" aria-hidden="true"><div class="pa-page pa-page--old"><b></b><i></i><i></i></div><svg class="pa-arrow"><use href="#i-arrow"/></svg><div class="pa-page pa-page--new"><b></b><i></i><span></span></div></div>
+      <div class="pc-art pc-art--redesign" aria-hidden="true">
+        <div class="pa-win pa-win--split"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-split"><div class="pa-old"><b></b><i></i><i></i><i></i><i></i></div><div class="pa-new"><b></b><b></b><span></span></div></div></div>
+        <span class="pa-handle"><svg><use href="#i-lr"/></svg></span>
+      </div>
       <h3><i>04</i>Редизайн</h3>
       <p class="desc">Новий дизайн, структура і тексти для старого сайту.</p>
       <div class="pc-term">
