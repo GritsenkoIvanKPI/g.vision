@@ -618,10 +618,9 @@
   .cover-url { font-size: 15px; color: var(--mute-2); }
   .case-open { position: absolute; right: 16px; top: 16px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); opacity: 0; transform: scale(.8); transition: opacity .3s var(--ease-out), transform .5s var(--spring); }
   .case:hover .case-open, .case:focus-visible .case-open { opacity: 1; transform: none; }
-  .case-desc { position: relative; margin: 6px 0 0; max-width: 560px; font-size: 16px; line-height: 1.5; color: #c4c6cc; }
+  .case-desc { position: relative; margin: 8px 0 0; max-width: 560px; font-size: 15px; line-height: 1.55; color: var(--mute-2); }
   .btn-count { margin-left: -4px; font-size: 12px; opacity: .7; }
-  .case-cap { margin: 16px 0 0; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -0.01em; }
-  .case-cap span { color: var(--mute-2); }
+  .case-cap { margin: 20px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
   .case-more { display: flex; justify-content: center; margin-top: var(--head); }
 
   /* ---------- CTA card (light) ---------- */
@@ -1264,7 +1263,7 @@
   p, li, dd, blockquote, .answer, .lead, small, label, summary { text-wrap: pretty; }
   /* typography helpers */
   .nowrap { white-space: nowrap; }
-  @media (max-width: 374px) { .case-cap { font-size: 16px; } }
+  @media (max-width: 374px) { .case-cap { font-size: 18px; } }
   @media (min-width: 1024px) { .faq-side .display { font-size: clamp(32px, 2.7vw, 40px); } }
   @media (max-width: 767px) { .cta-card .display--lg { font-size: clamp(24px, 7vw, 34px); } }
   @media (max-width: 1023px) { .faq-tab .tl-x { display: none; } }
@@ -1519,7 +1518,7 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/dsmotors.webp" alt="Сайт DS Motors: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">DS Motors <span>Спецтехніка з Європи</span></p>
+      <p class="case-cap">DS Motors</p>
       <p class="case-desc">Каталог і доставка спецтехніки з Європи під ключ.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
@@ -1527,7 +1526,7 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/emilyhoon.webp" alt="Сайт Emily Hoon: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">Emily Hoon <span>Функціональна медицина</span></p>
+      <p class="case-cap">Emily Hoon</p>
       <p class="case-desc">Особистий бренд: програми і запис на консультацію.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
@@ -1535,7 +1534,7 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/nrg-solar.webp" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">Energy Solar <span>Сонячна енергетика</span></p>
+      <p class="case-cap">Energy Solar</p>
       <p class="case-desc">Сонячні станції з розрахунком вартості онлайн.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
@@ -1543,7 +1542,7 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/ridetoalps.webp" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-      <p class="case-cap">ridetoalps <span>Трансфери в Альпи</span></p>
+      <p class="case-cap">ridetoalps</p>
       <p class="case-desc">Трансфери з Мюнхена з фіксованою ціною і бронюванням.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
