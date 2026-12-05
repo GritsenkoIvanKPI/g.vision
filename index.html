@@ -611,12 +611,6 @@
   .case:active .media img { transform: scale(1.015); }
   .case { position: relative; display: grid; align-content: start; }
   .case > .media { grid-area: 1 / 1; }
-  .media-tag { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .media-tag .chip { background: transparent; border-color: #4a4950; color: #d0d2d7; }
-  @media (min-width: 1024px) {
-    .media-tag { grid-area: 1 / 1; align-self: end; z-index: 3; margin: 0 0 var(--s3) var(--s3); pointer-events: none; }
-    .media-tag .chip { background: rgba(0,0,0,.55); border-color: rgba(255,255,255,.22); color: #fff; }
-  }
   .chip { font-size: 14px; line-height: 1; padding: 8px 12px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.22); color: #fff; backdrop-filter: blur(6px); }
   .media--cover { display: grid; place-content: center; justify-items: center; gap: 10px; background: radial-gradient(120% 90% at 30% 20%, #2e2d33, #141416); }
   .media--cover::before, .media--cover::after { display: none; }
@@ -1516,7 +1510,6 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/dsmotors.webp" alt="Сайт DS Motors: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-        <div class="media-tag"><span class="chip">Корпоративний сайт</span><span class="chip">Україна · Польща</span></div>
       <p class="case-cap">DS Motors <span>Спецтехніка з Європи</span></p>
       <p class="case-desc">Каталог і доставка спецтехніки з Європи під ключ.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
@@ -1525,7 +1518,6 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/emilyhoon.webp" alt="Сайт Emily Hoon: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-        <div class="media-tag"><span class="chip">Особистий бренд</span><span class="chip">Webflow</span></div>
       <p class="case-cap">Emily Hoon <span>Функціональна медицина</span></p>
       <p class="case-desc">Особистий бренд: програми і запис на консультацію.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
@@ -1534,7 +1526,6 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/nrg-solar.webp" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-        <div class="media-tag"><span class="chip">Корпоративний сайт</span><span class="chip">Custom code</span></div>
       <p class="case-cap">Energy Solar <span>Сонячна енергетика</span></p>
       <p class="case-desc">Сонячні станції з розрахунком вартості онлайн.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
@@ -1543,7 +1534,6 @@ img,video{max-width:100%;height:auto}
       <div class="media"><img src="assets/cases/ridetoalps.webp" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
-        <div class="media-tag"><span class="chip">Сервіс бронювання</span><span class="chip">Німеччина · Австрія</span></div>
       <p class="case-cap">ridetoalps <span>Трансфери в Альпи</span></p>
       <p class="case-desc">Трансфери з Мюнхена з фіксованою ціною і бронюванням.</p>
       <span class="sr-only">(відкривається в новій вкладці)</span>
