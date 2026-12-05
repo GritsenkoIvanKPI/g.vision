@@ -497,19 +497,26 @@
   .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 0; }
   /* legibility scrim: top-left for the headline, bottom for prices and buttons */
   .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.84) 30%, rgba(12,12,13,0) 52%), linear-gradient(to bottom, rgba(14,14,15,.74) 0, rgba(14,14,15,.7) 40%, rgba(14,14,15,0) 56%); }
-  .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; line-height: 1.3; color: var(--white); }
-  .hero-eyebrow svg { width: 18px; height: 18px; padding: 3px; border-radius: 4px; background: var(--accent); color: var(--on-accent); }
-  .hero-title { margin-top: 14px; font-weight: 400; font-size: clamp(24px, 8.4vw, 50px); line-height: 1.1; letter-spacing: -0.03em; color: var(--white); }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 14px 7px 7px; border-radius: var(--pill);
+    font-size: 14px; line-height: 1.3; color: rgba(255,255,255,.86);
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .hero-eyebrow svg { width: 20px; height: 20px; flex: none; padding: 4px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .hero-title { margin-top: 18px; font-weight: 700; font-size: clamp(23px, 7.4vw, 50px); line-height: 1.08; letter-spacing: -0.03em; color: var(--white); }
+  .hero-title .hl { color: var(--accent); }
   .hero-dot {
     display: inline-block; width: .15em; height: .15em; margin-left: .06em; border-radius: 50%;
     background: var(--accent); animation: dot-pulse 3.2s var(--ease-out) infinite;
   }
   @keyframes dot-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.82); } }
-  .hero-sub { margin: 16px 0 0; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.4; letter-spacing: -0.01em; color: var(--white); }
+  .hero-sub { margin: 16px 0 0; font-size: clamp(16px, 4.4vw, 22px); line-height: 1.45; letter-spacing: -0.01em; color: rgba(255,255,255,.64); }
+  .hero-sub strong { font-weight: 500; color: var(--white); }
   .hero-foot { display: flex; flex-direction: column; gap: 18px; }
   .hero-steps { order: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .hero-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.3; color: rgba(255,255,255,.72); white-space: nowrap; }
-  .hero-steps svg { width: 12px; height: 12px; flex: none; }
+  .hero-steps li { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.3; color: var(--white); white-space: nowrap; }
+  .hero-steps svg { width: 20px; height: 20px; flex: none; padding: 4px; border-radius: 50%; color: var(--accent); background: rgba(245,234,2,.14); box-shadow: inset 0 0 0 1px rgba(245,234,2,.32); }
   .br-md { display: none; }
   .hero-ctas { display: grid; gap: 10px; }
   .hero-ctas .btn { height: 52px; font-size: 17px; }
@@ -523,8 +530,9 @@
     .hero-media img { object-position: 60% 20%; }
     .hero-shade { background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.8) 24%, rgba(12,12,13,.34) 40%, rgba(12,12,13,0) 56%), linear-gradient(to bottom, rgba(14,14,15,.6) 0, rgba(14,14,15,0) 20%), linear-gradient(90deg, rgba(16,16,17,.5) 0, rgba(16,16,17,0) 52%); }
     .hero-copy { padding-top: clamp(8px, 3.4svh, 44px); }
-    .hero-eyebrow { font-size: 17px; }
-    .hero-title { margin-top: clamp(14px, 2.4svh, 28px); font-size: clamp(48px, min(5.2vw, 10svh), 92px); }
+    .hero-eyebrow { font-size: 16px; padding: 8px 18px 8px 8px; }
+    .hero-eyebrow svg { width: 24px; height: 24px; padding: 5px; }
+    .hero-title { margin-top: clamp(18px, 2.8svh, 32px); font-size: clamp(44px, min(4.7vw, 9svh), 84px); }
     .hero-sub { margin-top: clamp(16px, 3svh, 32px); font-size: clamp(21px, min(1.9vw, 3.6svh), 30px); }
     .br-md { display: inline; }
   }
@@ -535,8 +543,8 @@
     .hero-ctas { flex-wrap: nowrap; }
     .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s5); }
     .hero-steps { order: 0; flex: 1; flex-wrap: nowrap; max-width: 760px; justify-content: space-between; gap: var(--s3); padding-bottom: 15px; }
-    .hero-steps li { gap: 10px; font-size: 16px; color: var(--white); }
-    .hero-steps svg { width: 14px; height: 14px; }
+    .hero-steps li { gap: 12px; font-size: 16px; }
+    .hero-steps svg { width: 24px; height: 24px; padding: 5px; }
   }
   /* phone held sideways: keep headline, subheading and buttons on one screen */
   @media (max-height: 500px) and (orientation: landscape) {
@@ -1190,7 +1198,7 @@
   /* service cards: button text fits on narrow phones */
   @media (max-width: 399px) { .price-card .btn { padding-inline: 14px; font-size: 16px; } }
   @media (max-width: 379px) {
-    .hero-eyebrow { font-size: 14px; gap: 8px; }
+    .hero-eyebrow { font-size: 13px; gap: 8px; padding-right: 12px; }
     .why-bars { gap: 6px; } .why-bars i { width: 18px; }
     .quiz .btn--block { font-size: 16px; padding-inline: 16px; } .quiz .btn--block .arrow { display: none; }
   }
@@ -1422,14 +1430,14 @@ img,video{max-width:100%;height:auto}
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="hero-eyebrow hero-in"><svg aria-hidden="true"><use href="#i-plus-b"/></svg>Сайти для бізнесу від маркетологів</p>
-        <h1 class="display hero-title hero-in d1">Покажемо ваш сайт<br>ще до оплати<span class="hero-dot" aria-hidden="true"></span></h1>
-        <p class="hero-sub hero-in d2">Розберемось у вашому бізнесі і за добу<br class="br-md"> <em class="hl">безкоштовно зробимо перший екран.</em></p>
+        <h1 class="display hero-title hero-in d1">Покажемо ваш сайт<br><em class="hl">ще до оплати</em><span class="hero-dot" aria-hidden="true"></span></h1>
+        <p class="hero-sub hero-in d2">Розберемось у вашому бізнесі і за добу<br class="br-md"> <strong>безкоштовно зробимо перший екран.</strong></p>
       </div>
       <div class="hero-foot hero-in d2">
         <ul class="hero-steps">
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Сподобається, працюємо далі</li>
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Ні, ви нічого не винні</li>
-          <li><svg aria-hidden="true"><use href="#i-plus"/></svg>Без передоплати і зобов'язань</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Сподобається, працюємо далі</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ні, ви нічого не винні</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Без передоплати і зобов'язань</li>
         </ul>
         <div class="hero-offer">
           <div class="hero-ctas">
