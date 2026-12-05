@@ -2344,16 +2344,16 @@ img,video{max-width:100%;height:auto}
   (() => {
     // TODO: перевірити бонуси й ваги (ймовірності)
     const PRIZES = [
-      { top: '−5%', sub: 'на сайт', weight: 24 },
-      { top: '−7%', sub: 'на сайт', weight: 14 },
-      { top: '3 міс.', sub: 'підтримки', weight: 14 },
-      { top: '−10%', sub: 'на сайт', weight: 12 },
+      { top: '−15%', sub: 'на сайт', weight: 24 },
+      { top: 'Логотип', sub: 'у подарунок', weight: 14, fs: 34 },
+      { top: '6 міс.', sub: 'підтримки', weight: 14 },
+      { top: '−20%', sub: 'на сайт', weight: 10 },
       { top: 'Домен', sub: 'на рік', weight: 14 },
-      { top: '3 міс.', sub: 'хостингу', weight: 12 },
-      { top: '−15%', sub: 'на сайт', weight: 3 },
-      { top: '+1', sub: 'сторінка', weight: 7 },
+      { top: '1 рік', sub: 'хостингу', weight: 12 },
+      { top: '−30%', sub: 'на сайт', weight: 2 },
+      { top: '+3', sub: 'сторінки', weight: 10 },
     ];
-    const KEY = 'gv_wheel_v3';
+    const KEY = 'gv_wheel_v4';
     const DUR = CONFIG.bonusMinutes * 60e3;
     const card = document.querySelector('[data-wf]');
     if (!card) return;
@@ -2372,7 +2372,7 @@ img,video{max-width:100%;height:auto}
       svg += `<g class="seg" data-seg="${i}">
         <path d="M${c} ${c} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${dark ? '#2a2a2f' : '#ffffff'}" stroke="#111113" stroke-width="3"/>
         <g transform="rotate(${a0 + seg / 2} ${c} ${c})" text-anchor="middle" font-family="Actay, sans-serif">
-          <text x="${c}" y="${c - 250}" font-weight="700" font-size="40" fill="${ink}">${p.top}</text>
+          <text x="${c}" y="${c - 250}" font-weight="700" font-size="${p.fs || 40}" fill="${ink}">${p.top}</text>
           <text x="${c}" y="${c - 216}" font-size="25" fill="${ink}">${p.sub}</text>
         </g>
       </g>`;
