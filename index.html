@@ -638,12 +638,27 @@
   .offer-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 17px; line-height: 1.45; }
   .offer-list li { position: relative; padding-left: 22px; }
   .offer-list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--bg); }
-  .pill-form { margin-top: var(--s4); display: grid; gap: 8px; padding: 8px; border: 1px solid #a6a8ae; border-radius: 32px; background: rgba(255,255,255,.18); }
-  .pill-form input { height: 48px; border: 0; background: transparent; padding: 0 12px; font: inherit; font-size: 16px; color: var(--bg); outline: none; border-radius: 26px; min-width: 0; }
-  .pill-form input::placeholder { color: #6a6d72; }
-  .pill-form input:focus-visible { box-shadow: inset 0 0 0 2px var(--on-accent); }
-  .pill-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #c2002f; }
-  @media (min-width: 640px) { .pill-form { grid-template-columns: 1fr auto; align-items: center; border-radius: var(--pill); } .pill-form input { padding-inline: 18px; } }
+  /* phone form: on phones a white field over a dark button, on wider screens one white pill holding both */
+  .pill-form { margin-top: var(--s4); display: grid; gap: 10px; }
+  .pill-form input {
+    height: 56px; min-width: 0; padding: 0 22px; border: 1px solid rgba(17,17,19,.12); border-radius: var(--pill); background: #fff;
+    font: inherit; font-size: 17px; color: var(--bg); outline: none;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 24px -16px rgba(17,17,19,.35), 0 2px 4px -2px rgba(17,17,19,.12);
+  }
+  .pill-form input::placeholder { color: #8a8d92; }
+  .pill-form input:focus-visible { border-color: var(--on-accent); box-shadow: 0 0 0 3px rgba(245,234,2,.9), 0 10px 24px -16px rgba(17,17,19,.35); }
+  .pill-form input[aria-invalid="true"] { border-color: #c2002f; box-shadow: 0 0 0 3px rgba(194,0,47,.18); }
+  .pill-form .btn { height: 56px; background: var(--on-accent); border-color: var(--on-accent); color: var(--white); box-shadow: 0 14px 26px -14px rgba(17,17,19,.7); }
+  .pill-form .btn::before { background: #2c2c31; }
+  .pill-form .btn:focus-visible { outline: 3px solid var(--on-accent); outline-offset: 3px; }
+  @media (min-width: 640px) {
+    .pill-form { grid-template-columns: 1fr auto; align-items: center; gap: 6px; padding: 6px; border: 1px solid rgba(17,17,19,.12); border-radius: var(--pill); background: #fff;
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -18px rgba(17,17,19,.4), 0 2px 4px -2px rgba(17,17,19,.12); }
+    .pill-form input { height: 52px; padding-inline: 18px; border: 0; background: transparent; box-shadow: none; }
+    .pill-form input:focus-visible { border: 0; box-shadow: inset 0 0 0 2px var(--on-accent); }
+    .pill-form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #c2002f; }
+    .pill-form .btn { height: 52px; }
+  }
   .cta-card .form-note { margin-top: 14px; }
   .form-note { margin-top: 14px; font-size: 14px; color: #5c5f64; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .form-note a { color: var(--bg); font-weight: 500; }
@@ -1228,9 +1243,7 @@
   .form-note a { display: inline-block; padding-block: 9px; margin-block: -9px; }
   /* CTA card form: stacked, button never sticks out */
   @media (max-width: 639px) {
-    .pill-form { padding: 6px; }
-    .pill-form input { height: 52px; padding-inline: 14px; }
-    .pill-form .btn { width: 100%; min-width: 0; height: 52px; padding-inline: 16px; white-space: normal; text-align: center; line-height: 1.2; }
+    .pill-form .btn { width: 100%; min-width: 0; padding-inline: 16px; white-space: normal; text-align: center; line-height: 1.2; }
   }
   /* final quiz button: two calm lines max, arrow keeps its size */
   .quiz .btn--block .arrow { flex: none; }
