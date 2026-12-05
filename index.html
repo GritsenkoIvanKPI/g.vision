@@ -889,32 +889,55 @@
   .wf-label { margin: 0 0 8px; font-size: 17px; line-height: 1.4; }
   .wf-btn { margin-top: 24px; height: 60px; padding: 0 34px; background: var(--on-accent); border-color: var(--on-accent); color: var(--white); }
   .wf-btn::before { background: #34343a; }
-  .wf .btn:focus-visible, .wf input:focus-visible, .wheel-hub:focus-visible { outline: 3px solid var(--on-accent); outline-offset: 3px; }
+  .wf .btn:focus-visible, .wf input:focus-visible { outline: 3px solid var(--on-accent); outline-offset: 3px; }
   .wf-note { margin: 14px 0 0; font-size: 16px; line-height: 1.45; color: #2b2a14; }
   .timer { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .wf-form { display: grid; gap: 10px; margin-top: 20px; max-width: 480px; }
-  .wf-form input { min-width: 0; height: 56px; padding: 0 22px; border: 2px solid var(--white); border-radius: var(--pill); background: var(--white); color: var(--on-accent); font: inherit; font-size: 17px; }
-  .wf-form input::placeholder { color: #66676c; }
-  .wf-form input[aria-invalid="true"] { border-color: #c2002f; }
-  .wf-form .wf-btn { margin-top: 0; }
-  @media (min-width: 480px) and (max-width: 699px), (min-width: 1000px) { .wf-form { grid-template-columns: 1fr 1fr; } .wf-form .wf-btn { grid-column: 1 / -1; } }
-
   .wf-wheel { position: relative; left: 50%; width: 122%; max-width: 640px; aspect-ratio: 1; margin: 34px 0 -40%; transform: translateX(-50%); }
-  .wheel { position: absolute; inset: 0; transform: rotate(22.5deg); transition: transform 6s cubic-bezier(.12, .7, .08, 1); }
+  .wheel { position: absolute; inset: 0; border-radius: 50%; transform: rotate(22.5deg); transition: transform 6s cubic-bezier(.12, .7, .08, 1);
+    box-shadow: 0 40px 70px -36px rgba(17,17,19,.75), 0 10px 24px -14px rgba(17,17,19,.45); }
   .wheel svg { display: block; width: 100%; height: 100%; }
-  .wheel .seg { transition: opacity .4s var(--ease-out); }
-  .wheel.is-settled .seg:not(.is-win) { opacity: .4; }
+  .wheel .seg { transition: opacity .5s var(--ease-out); }
+  .wheel.is-settled .seg:not(.is-win) { opacity: .35; }
   .wheel .seg.is-win path { fill: var(--accent); }
   .wheel .seg.is-win text { fill: var(--on-accent); }
-  .wf-pointer { position: absolute; left: 50%; top: -14px; z-index: 2; width: 9%; max-width: 52px; transform: translateX(-50%); overflow: visible; }
-  .wheel-hub {
-    position: absolute; left: 50%; top: 50%; z-index: 1; width: 23%; aspect-ratio: 1; padding: 0; transform: translate(-50%, -50%); border-radius: 50%;
-    background: var(--on-accent); border: 6px solid var(--accent); display: grid; place-items: center; cursor: pointer; transition: transform .5s var(--spring);
-  }
-  .wheel-hub img { width: 58%; }
-  .wheel-hub:hover { transform: translate(-50%, -50%) scale(1.05); }
-  .wheel-hub:active { transform: translate(-50%, -50%) scale(.96); }
-  .wheel-hub:disabled { cursor: default; transform: translate(-50%, -50%); }
+  .wf-pointer { position: absolute; left: 50%; top: -12px; z-index: 2; width: 7%; max-width: 40px; transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 6px 8px rgba(17,17,19,.35)); }
+  /* quiet centre cap instead of a logo */
+  .wheel-cap { position: absolute; left: 50%; top: 50%; z-index: 1; width: 13%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 35% 30%, #3a3940, #141416 72%); border: 1px solid #45444b;
+    box-shadow: 0 0 0 8px rgba(17,17,19,.55), 0 12px 24px -10px rgba(0,0,0,.8); }
+  .wheel-cap::after { content: ""; position: absolute; inset: 37%; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(245,234,2,.6); }
+
+  /* win popup */
+  .wf-modal { width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 44px 28px 28px; overflow: auto;
+    border: 1px solid #3a3940; border-radius: 28px; text-align: center; color: var(--white);
+    background: radial-gradient(110% 70% at 50% 0%, rgba(245,234,2,.16), rgba(245,234,2,0) 60%), #1d1c1f;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 50px 90px -40px rgba(0,0,0,.9), 0 16px 32px -20px rgba(0,0,0,.6); }
+  .wf-modal[open] { animation: wm-in .7s var(--spring) both; }
+  .wf-modal::backdrop { background: rgba(10,10,11,.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: wm-fade .4s var(--ease-out) both; }
+  @keyframes wm-in { from { opacity: 0; transform: translateY(18px) scale(.95); } to { opacity: 1; transform: none; } }
+  @keyframes wm-fade { from { opacity: 0; } to { opacity: 1; } }
+  .wm-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+    background: rgba(255,255,255,.06); border: 1px solid #3a3940; color: var(--white); cursor: pointer; transition: transform .5s var(--spring); }
+  .wm-close:hover { transform: rotate(90deg); }
+  .wm-close:active { transform: rotate(90deg) scale(.92); }
+  .wm-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wm-eyebrow { display: inline-flex; margin: 0; padding: 7px 14px; border-radius: var(--pill); background: rgba(245,234,2,.12); border: 1px solid rgba(245,234,2,.3);
+    font-size: 13px; line-height: 1.2; letter-spacing: .02em; color: var(--accent); }
+  .wm-prize { display: block; margin-top: 18px; font-size: clamp(32px, 9vw, 44px); line-height: 1.05; letter-spacing: -0.03em; color: var(--white); }
+  .wm-text { margin: 14px auto 0; max-width: 30ch; font-size: 16px; line-height: 1.55; color: var(--mute-2); }
+  .wm-form { display: grid; gap: 10px; margin-top: 26px; }
+  .wm-form input { min-width: 0; height: 56px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--pill); background: var(--white); color: var(--on-accent); font: inherit; font-size: 17px; text-align: center; }
+  .wm-form input::placeholder { color: #8a8d92; }
+  .wm-form input[aria-invalid="true"] { border-color: #ff4d6d; box-shadow: 0 0 0 3px rgba(255,77,109,.25); }
+  .wf-modal .wm-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wm-btn { width: 100%; height: 56px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 16px 30px -16px rgba(245,234,2,.6); }
+  .wm-btn::before { background: rgba(255,255,255,.3); }
+  .wm-view > .wm-btn { margin-top: 26px; }
+  .wm-btn > svg:first-child { width: 18px; height: 18px; flex: none; }
+  .wf-modal .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wm-note { margin: 14px 0 0; font-size: 14px; color: var(--mute-2); }
+  .wm-note .timer { font-weight: 500; color: var(--white); font-variant-numeric: tabular-nums; }
+
   @media (min-width: 700px) {
     .wf { min-height: 440px; display: flex; align-items: center; }
     .wf-body { width: 47%; padding: 40px 0 40px clamp(32px, 4vw, 64px); }
@@ -1223,7 +1246,7 @@
     .hero-dot { animation: none; }
     .why-bars i, .why-bars b { transition: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .wheel { transition-duration: .01s; }
+    .wheel { transition-duration: .01s; } .wf-modal[open], .wf-modal::backdrop { animation: none; }
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* ---------- Mobile polish ---------- */
@@ -1429,6 +1452,7 @@ img,video{max-width:100%;height:auto}
   <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
   <symbol id="i-lr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 7 4 12l5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 7v5l3 2"/></symbol>
   <symbol id="i-q-pay" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></symbol>
@@ -1733,11 +1757,7 @@ img,video{max-width:100%;height:auto}
       <div class="wf-state" data-wheel-claim role="status" aria-live="polite">
         <p class="wf-label">Ваш бонус</p>
         <strong class="display wf-title" data-prize>—</strong>
-        <form class="wf-form" data-claim-form novalidate>
-          <label class="sr-only" for="w-phone">Ваш номер телефону</label>
-          <input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
-          <button class="btn wf-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
-        </form>
+        <button class="btn wf-btn" type="button" data-claim-open>Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
         <p class="wf-note">Тримаємо для вас ще <span class="timer" data-timer>30:00</span></p>
       </div>
 
@@ -1750,10 +1770,31 @@ img,video{max-width:100%;height:auto}
     </div>
 
     <div class="wf-wheel">
-      <svg class="wf-pointer" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 50 3 9a6 6 0 0 1 5.5-9h23a6 6 0 0 1 5.5 9z" fill="#f5ea02" stroke="#111113" stroke-width="4" stroke-linejoin="round"/></svg>
+      <svg class="wf-pointer" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 50 3 9a6 6 0 0 1 5.5-9h23a6 6 0 0 1 5.5 9z" fill="#111113"/><circle cx="20" cy="13" r="4.5" fill="#f5ea02"/></svg>
       <div class="wheel" data-wheel aria-hidden="true"></div>
-      <button class="wheel-hub" type="button" data-spin aria-label="Крутити колесо"><img src="assets/logo-g.png" alt=""></button>
+      <span class="wheel-cap" aria-hidden="true"></span>
     </div>
+
+    <dialog class="wf-modal" data-wf-modal aria-label="Ваш бонус">
+      <button class="wm-close" type="button" data-wm-close aria-label="Закрити"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+      <div class="wm-view" data-m-claim>
+        <p class="wm-eyebrow">Вітаємо! Ваш бонус</p>
+        <strong class="display wm-prize" data-prize>—</strong>
+        <p class="wm-text">Залиште номер, і ми закріпимо бонус за вами.</p>
+        <form class="wm-form" data-claim-form novalidate>
+          <label class="sr-only" for="w-phone">Ваш номер телефону</label>
+          <input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
+          <button class="btn wm-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="wm-note">Бонус діє ще <span class="timer" data-timer>30:00</span></p>
+      </div>
+      <div class="wm-view" data-m-done hidden>
+        <p class="wm-eyebrow">Бонус закріплено</p>
+        <strong class="display wm-prize" data-prize>—</strong>
+        <p class="wm-text">Зателефонуємо протягом 10 хвилин.</p>
+        <a class="btn wm-btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Обговорити в Telegram</a>
+      </div>
+    </dialog>
   </div>
 </section>
 
@@ -2367,21 +2408,24 @@ img,video{max-width:100%;height:auto}
     const form = card.querySelector('[data-claim-form]');
     const spinBtns = card.querySelectorAll('[data-spin]');
     const n = PRIZES.length, seg = 360 / n, size = 720, c = size / 2, r = c - 16;
+    const modal = card.querySelector('[data-wf-modal]');
     const name = p => p.top + ' ' + p.sub;
 
     const pt = (a, rad) => [c + rad * Math.sin(a * Math.PI / 180), c - rad * Math.cos(a * Math.PI / 180)];
     let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="${c}" cy="${c}" r="${c}" fill="#111113"/>`;
     PRIZES.forEach((p, i) => {
-      const a0 = i * seg, [x0, y0] = pt(a0, r), [x1, y1] = pt(a0 + seg, r), dark = i % 2 === 0;
-      const ink = dark ? '#ffffff' : '#111113';
+      const a0 = i * seg, [x0, y0] = pt(a0, r), [x1, y1] = pt(a0 + seg, r);
       svg += `<g class="seg" data-seg="${i}">
-        <path d="M${c} ${c} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${dark ? '#2a2a2f' : '#ffffff'}" stroke="#111113" stroke-width="3"/>
+        <path d="M${c} ${c} L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${i % 2 ? '#26252a' : '#1b1b1e'}" stroke="#111113" stroke-width="2"/>
         <g transform="rotate(${a0 + seg / 2} ${c} ${c})" text-anchor="middle" font-family="Actay, sans-serif">
-          <text x="${c}" y="${c - 250}" font-weight="700" font-size="${p.fs || 40}" fill="${ink}">${p.top}</text>
-          <text x="${c}" y="${c - 216}" font-size="25" fill="${ink}">${p.sub}</text>
+          <text x="${c}" y="${c - 250}" font-weight="700" font-size="${p.fs || 40}" fill="#ffffff">${p.top}</text>
+          <text x="${c}" y="${c - 214}" font-size="23" fill="#a4a8ae">${p.sub}</text>
         </g>
       </g>`;
     });
+    // rim: a hairline and a small light at every segment edge
+    svg += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2"/>`;
+    for (let i = 0; i < n; i++) { const [x, y] = pt(i * seg, c - 8); svg += `<circle cx="${x}" cy="${y}" r="3.5" fill="#f5ea02" opacity=".9"/>`; }
     wheel.innerHTML = svg + '</svg>';
 
     let timerId;
@@ -2403,13 +2447,24 @@ img,video{max-width:100%;height:auto}
       spinBtns.forEach(b => { b.disabled = true; });
       const on = st.claimed ? 'done' : 'claim';
       Object.entries(states).forEach(([k, el]) => el.classList.toggle('is-on', k === on));
+      modal.querySelector('[data-m-claim]').hidden = st.claimed;
+      modal.querySelector('[data-m-done]').hidden = !st.claimed;
       if (st.claimed) clearInterval(timerId); else runTimer(st.ts);
     }
+    const openModal = () => {
+      if (modal.open) return;
+      modal.showModal();
+      if (!state.claimed) setTimeout(() => modal.querySelector('#w-phone').focus(), 60);
+    };
+    modal.querySelector('[data-wm-close]').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    card.querySelector('[data-claim-open]').addEventListener('click', openModal);
 
     // 30 minutes passed without a phone: the bonus burns, the wheel is back to the start
     function expire() {
       if (!state || state.claimed) return;
       state = null;
+      if (modal.open) modal.close();
       localStorage.removeItem(KEY);
       wheel.classList.remove('is-settled');
       wheel.querySelectorAll('.is-win').forEach(el => el.classList.remove('is-win'));
@@ -2443,7 +2498,7 @@ img,video{max-width:100%;height:auto}
       setTimeout(() => {
         save(state);
         render(state);
-        if (innerWidth >= 700) document.getElementById('w-phone').focus({ preventScroll: true });
+        setTimeout(openModal, reduce ? 0 : 500);
       }, reduce ? 50 : 6200);
     }
     spinBtns.forEach(b => b.addEventListener('click', spin));
