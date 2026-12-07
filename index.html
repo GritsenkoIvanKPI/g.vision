@@ -494,9 +494,9 @@
     padding: calc(var(--header-h) + 4px) calc(var(--gutter) - var(--frame)) 20px;
   }
   .hero-media { position: absolute; inset: 0; z-index: -2; }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 0; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; }
   /* legibility scrim: top-left for the headline, bottom for prices and buttons */
-  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.84) 30%, rgba(12,12,13,0) 52%), linear-gradient(to bottom, rgba(14,14,15,.74) 0, rgba(14,14,15,.7) 40%, rgba(14,14,15,0) 56%); }
+  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.92) 0, rgba(12,12,13,.55) 15%, rgba(12,12,13,0) 28%), linear-gradient(to bottom, rgba(14,14,15,.78) 0, rgba(14,14,15,.6) 34%, rgba(14,14,15,0) 50%); }
   .hero-eyebrow {
     display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 14px 7px 7px; border-radius: var(--pill);
     font-size: 14px; line-height: 1.3; color: rgba(255,255,255,.86);
@@ -528,7 +528,7 @@
   @media (min-width: 560px) { .hero-ctas { display: flex; flex-wrap: wrap; } }
   @media (min-width: 768px) {
     .hero-card { padding-bottom: 36px; }
-    .hero-media img { object-position: 60% 20%; }
+    .hero-media img { object-position: 78% 40%; }
     .hero-shade { background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.8) 24%, rgba(12,12,13,.34) 40%, rgba(12,12,13,0) 56%), linear-gradient(to bottom, rgba(14,14,15,.6) 0, rgba(14,14,15,0) 20%), linear-gradient(90deg, rgba(16,16,17,.5) 0, rgba(16,16,17,0) 52%); }
     .hero-copy { padding-top: clamp(8px, 3.4svh, 44px); }
     .hero-eyebrow { font-size: 16px; padding: 8px 18px 8px 8px; }
@@ -538,7 +538,7 @@
     .br-md { display: inline; }
   }
   @media (min-width: 1100px) {
-    .hero-media img { object-position: 52% 20%; }
+    .hero-media img { object-position: 80% 40%; }
   }
   @media (min-width: 1680px) {
     .hero-ctas { flex-wrap: nowrap; }
@@ -558,7 +558,7 @@
   }
   /* portrait screens use the vertical photo */
   @media (min-width: 768px) and (orientation: portrait) {
-    .hero-media img { object-position: 50% 0; }
+    .hero-media img { object-position: 60% 72%; }
     .hero-shade { background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.8) 22%, rgba(12,12,13,0) 44%), linear-gradient(to bottom, rgba(14,14,15,.7) 0, rgba(14,14,15,.6) 38%, rgba(14,14,15,0) 52%); }
   }
 
@@ -1563,8 +1563,8 @@ img,video{max-width:100%;height:auto}
   <div class="hero-frame">
     <div class="hero-card">
       <picture class="hero-media">
-        <source media="(max-width: 767px), (orientation: portrait)" srcset="assets/hero-city-mobile.webp" width="1200" height="2150">
-        <img src="assets/hero-city.webp" alt="Іван Гриценко, засновник G.Vision, у чорному худі на тлі хмарочосів" width="2560" height="1272" fetchpriority="high">
+        <source media="(max-width: 767px), (orientation: portrait)" srcset="assets/hero-studio-mobile.webp" width="768" height="1376">
+        <img src="assets/hero-studio.webp" alt="Іван Гриценко, засновник G.Vision, за ноутбуком у студії" width="1584" height="672" fetchpriority="high">
       </picture>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
