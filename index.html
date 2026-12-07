@@ -528,7 +528,13 @@
   .hero-ctas .btn { height: 52px; font-size: 17px; }
   @media (max-width: 559px) { .hero-ctas .btn { padding: 0 16px; font-size: 15px; gap: 8px; } }
   @media (max-width: 379px) { .hero-ctas .btn { padding: 0 12px; font-size: 14px; gap: 6px; } }
-  @media (max-width: 767px) { .hero-media { top: 96px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px); mask-image: linear-gradient(to bottom, transparent, #000 160px); } }
+  @media (max-width: 767px) {
+    .hero-media { top: 96px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px); mask-image: linear-gradient(to bottom, transparent, #000 160px); }
+    /* set by JS: the face sits in the free band between the copy and the buttons */
+    .hero-card[data-fit] .hero-media { top: var(--hm-top); bottom: auto; height: var(--hm-h);
+      -webkit-mask-image: linear-gradient(to bottom, transparent var(--hm-fade0), #000 var(--hm-fade1)); mask-image: linear-gradient(to bottom, transparent var(--hm-fade0), #000 var(--hm-fade1)); }
+    .hero-card[data-fit] .hero-media img { object-position: 72% 0; }
+  }
   @media (max-width: 767px) and (max-height: 740px) { .hero-card { min-height: 640px; } }
   @media (min-width: 560px) { .hero-ctas { display: flex; flex-wrap: wrap; } }
   @media (min-width: 768px) {
@@ -2273,6 +2279,50 @@ img,video{max-width:100%;height:auto}
     if (!('IntersectionObserver' in window)) return run();
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); run(); } }), { rootMargin: '0px 0px -8% 0px' });
     io.observe(demo);
+  })();
+
+  /* ---------- Hero (phones): keep the face between the copy and the buttons ---------- */
+  (() => {
+    const card = document.querySelector('.hero-card'); if (!card) return;
+    const copy = card.querySelector('.hero-copy'), foot = card.querySelector('.hero-foot'), img = card.querySelector('.hero-media img');
+    // photo is anchored to the bottom of the card; fractions of its height where the hair starts and the chin ends
+    const RATIO = 1935 / 1080, HEAD = .545, CHIN = .69, GAP = 22;
+    const mq = matchMedia('(max-width: 767px)');
+    const fit = () => {
+      card.style.minHeight = ''; delete card.dataset.fit;
+      if (!mq.matches) return;
+      const W = card.clientWidth;
+      const rel = el => el.getBoundingClientRect().top - card.getBoundingClientRect().top;
+      const textBottom = copy.getBoundingClientRect().bottom - card.getBoundingClientRect().top;
+      const footH = card.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
+      const h0 = W * RATIO;
+      let H = card.offsetHeight;
+      // not enough height for the face under the copy: the first screen grows a little
+      const minH = textBottom + GAP + (1 - HEAD) * h0;
+      if (H < minH) { card.style.minHeight = Math.ceil(minH) + 'px'; H = card.offsetHeight; }
+      // spare height: the photo grows (up to 30%) so the face reads bigger, but never above the copy
+      const h = Math.max(h0, Math.min((H - textBottom - GAP) / (1 - HEAD), h0 * 1.3));
+      const top = H - h;
+      // the chin must stay clear of the buttons
+      if (top + CHIN * h > H - footH - 12) { card.style.minHeight = Math.ceil(H + (top + CHIN * h) - (H - footH - 12)) + 'px'; return fit2(); }
+      apply(top, h, textBottom);
+    };
+    const apply = (top, h, textBottom) => {
+      card.style.setProperty('--hm-top', top + 'px');
+      card.style.setProperty('--hm-h', h + 'px');
+      const f0 = Math.max(0, textBottom - 40 - top), f1 = Math.max(f0 + 1, textBottom + GAP - 6 - top);
+      card.style.setProperty('--hm-fade0', f0 + 'px'); card.style.setProperty('--hm-fade1', f1 + 'px');
+      card.dataset.fit = '';
+    };
+    // second pass after the card grew for the chin
+    const fit2 = () => {
+      const H = card.offsetHeight, W = card.clientWidth, h = W * RATIO;
+      const textBottom = copy.getBoundingClientRect().bottom - card.getBoundingClientRect().top;
+      apply(H - h, h, textBottom);
+    };
+    let lw = 0, lh = 0;
+    const onResize = () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 80) return; lw = innerWidth; lh = innerHeight; fit(); };
+    fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', onResize, { passive: true }); mq.addEventListener('change', fit);
   })();
 
   /* ---------- Included: each scene plays when it scrolls into view, replays on hover ---------- */
