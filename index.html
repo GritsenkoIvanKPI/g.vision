@@ -646,9 +646,7 @@
   @media (min-width: 1024px) { .cta-card { display: grid; grid-template: auto 1fr / 1fr 1.15fr; column-gap: var(--s6); padding: var(--s6); } .cta-grid { grid-area: 1 / 2 / 3 / 3; margin-top: 0; } }
   .cta-card h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; letter-spacing: -0.01em; }
   .cta-card p { margin: 0; color: #4c4f54; font-size: 16px; line-height: 1.65; }
-  .offer-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 17px; line-height: 1.45; }
-  .offer-list li { position: relative; padding-left: 22px; }
-  .offer-list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--bg); }
+  .cta-card .cta-sub { max-width: 30em; font-size: 18px; line-height: 1.6; color: #3f4247; }
   /* phone form: on phones a white field over a dark button, on wider screens one white pill holding both */
   .pill-form { margin-top: var(--s4); display: grid; gap: 10px; }
   .pill-form input {
@@ -1667,13 +1665,7 @@ img,video{max-width:100%;height:auto}
     <h2 id="cta-title" class="display display--lg display--dark">Побачте <em class="hl">свій сайт</em> до оплати</h2>
     <div class="cta-grid">
       <div>
-        <h3>Залиште номер, а ми:</h3>
-        <ul class="offer-list">
-          <li>зателефонуємо вам за 10 хвилин</li>
-          <li>розберемось у вашій ніші та клієнтах</li>
-          <li>за добу зробимо перший екран вашого сайту</li>
-        </ul>
-        <p>Сподобається, працюємо далі. Ні, ви нічого не винні.</p>
+        <p class="cta-sub">Зателефонуємо за 10 хвилин. Не сподобається, нічого не винні.</p>
         <form class="pill-form" data-lead="cta" novalidate>
           <label class="sr-only" for="cta-phone">Ваш номер телефону</label>
           <input id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
