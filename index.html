@@ -432,7 +432,7 @@
 
   /* ---------- Header ---------- */
   .header {
-    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+    position: fixed; inset: 0 0 auto 0; z-index: 95; height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
     transition: transform .6s var(--ease-out);
   }
@@ -477,7 +477,7 @@
     .hphone { font-size: 14px; }
   }
   .mobile-menu {
-    position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49; background: var(--bg); padding: var(--s4) var(--gutter) var(--s5);
+    position: fixed; inset: var(--header-h) 0 auto 0; z-index: 94; background: var(--bg); padding: var(--s4) var(--gutter) var(--s5);
     display: grid; gap: var(--s2); border-bottom: 1px solid var(--line);
     opacity: 0; transform: translateY(-12px); pointer-events: none; transition: opacity .3s var(--ease-out), transform .5s var(--spring);
   }
@@ -486,7 +486,8 @@
   .mobile-menu .row { display: flex; gap: 10px; margin-top: var(--s2); flex-wrap: wrap; }
 
   /* ---------- Hero ---------- */
-  .hero { position: relative; overflow: hidden; }
+  /* the photo sits above the site-wide grain layer, so it stays clean */
+  .hero { position: relative; z-index: 91; overflow: hidden; }
   .hero-frame { padding: var(--frame); background: var(--black); }
   .hero-card {
     position: relative; isolation: isolate; overflow: hidden; border-radius: var(--frame-r); background: #17171a;
