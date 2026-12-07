@@ -256,6 +256,10 @@
     transition: transform .5s var(--spring);
     text-decoration: none;
   }
+  /* bold button labels */
+  .btn { font-weight: 700; letter-spacing: -0.02em; }
+  @media (max-width: 379px) { .mobile-menu .btn { font-size: 16px; padding-inline: 18px; } }
+  @media (min-width: 1200px) and (max-width: 1679px) { .price-card .btn { font-size: clamp(14px, 1.05vw, 16px); padding-inline: 14px; } }
   .btn::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
     background: rgba(255,255,255,.1); opacity: 0; transition: opacity .3s var(--ease-out);
