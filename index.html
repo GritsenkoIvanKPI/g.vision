@@ -361,6 +361,14 @@
   ::selection { background: var(--accent); color: var(--on-accent); }
 
   /* Grain */
+  /* Ambient light: soft aqua glows drift with scroll, brighten on fast scroll; a cursor light on desktop */
+  .ambient { position: fixed; inset: 0; z-index: 89; pointer-events: none; overflow: hidden; mix-blend-mode: screen; contain: strict; }
+  .ambient i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
+  .amb-a { width: 78vmax; height: 78vmax; background: radial-gradient(closest-side, rgba(63,217,232,.16), rgba(63,217,232,.06) 45%, rgba(63,217,232,0)); }
+  .amb-b { width: 96vmax; height: 96vmax; background: radial-gradient(closest-side, rgba(38,150,210,.12), rgba(38,150,210,.04) 50%, rgba(38,150,210,0)); }
+  .amb-c { width: 560px; height: 560px; opacity: 0; background: radial-gradient(closest-side, rgba(63,217,232,.11), rgba(63,217,232,0)); transition: opacity .6s var(--ease-out, ease); }
+  .ambient.has-cursor .amb-c { opacity: 1; }
+  @media (max-width: 767px) { .amb-a { width: 120vmax; height: 120vmax; } .amb-b { width: 140vmax; height: 140vmax; } }
   .grain { position: fixed; inset: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 90; opacity: .05; }
 
   .wrap { padding-inline: var(--gutter); }
@@ -1517,6 +1525,7 @@ img,video{max-width:100%;height:auto}
 </head>
 <body>
 
+<div class="ambient" aria-hidden="true"><i class="amb-b"></i><i class="amb-a"></i><i class="amb-c"></i></div>
 <svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 
 <!-- SVG sprite -->
@@ -2789,6 +2798,45 @@ img,video{max-width:100%;height:auto}
     if (!queued.size) return;
     clearTimeout(timer); timer = setTimeout(flush, 40);
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
+})();
+</script>
+<script>
+/* Ambient light: follows the reader through the page */
+(() => {
+  const root = document.querySelector('.ambient'); if (!root) return;
+  const [b, a, c] = root.children;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let W = innerWidth, H = innerHeight, lastY = scrollY, energy = 0, raf = 0, idle = 0;
+  const cur = { ax: 0, ay: 0, bx: 0, by: 0, cx: W / 2, cy: H / 2 }, mouse = { x: W / 2, y: H / 2 };
+  const target = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - H), p = scrollY / max, t = p * Math.PI * 2;
+    return { ax: W * (.5 + .36 * Math.sin(t * 1.5)), ay: H * (.32 + .22 * Math.sin(t * 2.2 + .6)),
+             bx: W * (.5 - .4 * Math.cos(t * 1.1)), by: H * (.72 + .18 * Math.cos(t * 1.7)) };
+  };
+  const place = (el, x, y) => { el.style.transform = `translate3d(${x - el.offsetWidth / 2}px, ${y - el.offsetHeight / 2}px, 0)`; };
+  const draw = () => { place(a, cur.ax, cur.ay); place(b, cur.bx, cur.by); place(c, cur.cx, cur.cy);
+    a.style.opacity = (.75 + .6 * energy).toFixed(3); b.style.opacity = (.8 + .4 * energy).toFixed(3); };
+  Object.assign(cur, target()); draw();
+  if (still) { addEventListener('resize', () => { W = innerWidth; H = innerHeight; Object.assign(cur, target()); draw(); }); return; }
+  const tick = () => {
+    const tg = target(), k = .06;
+    for (const key of ['ax', 'ay', 'bx', 'by']) cur[key] += (tg[key] - cur[key]) * k;
+    cur.cx += (mouse.x - cur.cx) * .12; cur.cy += (mouse.y - cur.cy) * .12;
+    const v = Math.abs(scrollY - lastY); lastY = scrollY;
+    energy += (Math.min(1, v / 70) - energy) * .08;
+    draw();
+    const moving = v > .2 || energy > .01 || Math.abs(tg.ax - cur.ax) + Math.abs(tg.by - cur.by) > .5 || Math.abs(mouse.x - cur.cx) + Math.abs(mouse.y - cur.cy) > .5;
+    idle = moving ? 0 : idle + 1;
+    raf = idle > 20 ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { idle = 0; if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => { W = innerWidth; H = innerHeight; wake(); });
+  if (fine) {
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; root.classList.add('has-cursor'); wake(); }, { passive: true });
+    document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
+  }
 })();
 </script>
 </body>
