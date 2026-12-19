@@ -171,12 +171,12 @@
  ]
 }
 </script>
-<link rel="preload" href="assets/fonts/Actay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ActayWide-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Actay-Regular-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ActayWide-Bold-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular.woff2") format("woff2"), url("assets/fonts/Actay-Regular.otf") format("opentype"); font-weight: 100 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-RegularItalic.woff2") format("woff2"), url("assets/fonts/Actay-RegularItalic.otf") format("opentype"); font-weight: 100 500; font-style: italic; font-display: swap; }
-  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold.woff2") format("woff2"), url("assets/fonts/ActayWide-Bold.otf") format("opentype"); font-weight: 600 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular-sub.woff2") format("woff2"), url("assets/fonts/Actay-Regular.otf") format("opentype"); font-weight: 100 500; font-style: normal; font-display: swap; }
+  i, em { font-style: normal; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold-sub.woff2") format("woff2"), url("assets/fonts/ActayWide-Bold.otf") format("opentype"); font-weight: 600 900; font-style: normal; font-display: swap; }
   :root {
     --bg: #1d1c1f;
     --black: #000;
@@ -227,7 +227,7 @@
   ::selection { background: var(--accent); color: var(--on-accent); }
 
   /* Grain */
-  .grain { position: fixed; inset: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 90; opacity: .05; }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px; }
 
   .wrap { padding-inline: var(--gutter); }
   .band-bg { background: var(--bg); }
@@ -792,11 +792,11 @@
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
   @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
   @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
-  .footer h4 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
+  .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
   .footer ul { gap: 0; }
-  .footer h4 { margin-bottom: 2px; }
+  .footer h3 { margin-bottom: 2px; }
   .footer ul a:hover, .footer .muted-link:hover { color: var(--white); }
   .footer .stack { display: grid; gap: 4px; margin-bottom: var(--s3); }
   .copy { margin-top: var(--s4); font-size: 14px; color: var(--mute-2); }
@@ -892,7 +892,7 @@ img,video{max-width:100%;height:auto}
 <body class="page-solid">
 
 <div class="backdrop" aria-hidden="true"><i></i></div>
-<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- SVG sprite -->
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
@@ -914,7 +914,7 @@ img,video{max-width:100%;height:auto}
 <!-- ============ HEADER ============ -->
 <header class="header wrap" data-header>
   <a href="index.html" class="brand" aria-label="G.Vision — на головну">
-    <img src="assets/logo-g.png" alt="" width="40" height="40">
+    <img src="assets/logo-g-132.webp" alt="" width="40" height="40">
     <span>G.Vision</span>
   </a>
   <nav class="nav" aria-label="Основна навігація">
@@ -954,7 +954,7 @@ img,video{max-width:100%;height:auto}
 <section class="band-black wrap section--flush section" aria-label="Список кейсів">
   <div class="cases" data-cases>
     <a class="case reveal" href="https://dsmotors.cc/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/dsmotors.webp" alt="Сайт DS Motors: перший екран" width="1200" height="750">
+      <div class="media"><img src="assets/cases/dsmotors.webp" srcset="assets/cases/s/dsmotors-480.webp 480w, assets/cases/s/dsmotors-800.webp 800w, assets/cases/dsmotors.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт DS Motors: перший екран" width="1200" height="750" fetchpriority="high">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">DS Motors</p>
@@ -962,7 +962,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://www.emilyhoon.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/emilyhoon.webp" alt="Сайт Emily Hoon: перший екран" width="1200" height="750">
+      <div class="media"><img src="assets/cases/emilyhoon.webp" srcset="assets/cases/s/emilyhoon-480.webp 480w, assets/cases/s/emilyhoon-800.webp 800w, assets/cases/emilyhoon.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Emily Hoon: перший екран" width="1200" height="750">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Emily Hoon</p>
@@ -970,7 +970,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://nrg-solar.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/nrg-solar.webp" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/nrg-solar.webp" srcset="assets/cases/s/nrg-solar-480.webp 480w, assets/cases/s/nrg-solar-800.webp 800w, assets/cases/nrg-solar.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Energy Solar</p>
@@ -978,7 +978,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://ridetoalps.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/ridetoalps.webp" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/ridetoalps.webp" srcset="assets/cases/s/ridetoalps-480.webp 480w, assets/cases/s/ridetoalps-800.webp 800w, assets/cases/ridetoalps.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">ridetoalps</p>
@@ -986,7 +986,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://www.lacleescapes.uk/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/lacleescapes.webp" alt="Сайт La Clé Escapes: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/lacleescapes.webp" srcset="assets/cases/s/lacleescapes-480.webp 480w, assets/cases/s/lacleescapes-800.webp 800w, assets/cases/lacleescapes.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт La Clé Escapes: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">La Clé Escapes</p>
@@ -994,7 +994,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://www.botanicalextracts.pro/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/botanicalextracts.webp" alt="Сайт Botanical Extracts Pro: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/botanicalextracts.webp" srcset="assets/cases/s/botanicalextracts-480.webp 480w, assets/cases/s/botanicalextracts-800.webp 800w, assets/cases/botanicalextracts.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Botanical Extracts Pro: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Botanical Extracts Pro</p>
@@ -1002,7 +1002,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://www.inputsoft.net/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/inputsoft.webp" alt="Сайт INPUT SOFT: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/inputsoft.webp" srcset="assets/cases/s/inputsoft-480.webp 480w, assets/cases/s/inputsoft-800.webp 800w, assets/cases/inputsoft.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт INPUT SOFT: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">INPUT SOFT</p>
@@ -1010,7 +1010,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://ugpua.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/ugpua.webp" alt="Сайт UGP: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/ugpua.webp" srcset="assets/cases/s/ugpua-480.webp 480w, assets/cases/s/ugpua-800.webp 800w, assets/cases/ugpua.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт UGP: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">UGP</p>
@@ -1018,7 +1018,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://vektrum.no/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/vektrum.webp" alt="Сайт Vektrum: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/vektrum.webp" srcset="assets/cases/s/vektrum-480.webp 480w, assets/cases/s/vektrum-800.webp 800w, assets/cases/vektrum.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Vektrum: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Vektrum</p>
@@ -1026,7 +1026,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://doverka.eu/" target="_blank" rel="noopener" data-cat="landing">
-      <div class="media"><img src="assets/cases/doverka.webp" alt="Сайт Doverka: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/doverka.webp" srcset="assets/cases/s/doverka-480.webp 480w, assets/cases/s/doverka-800.webp 800w, assets/cases/doverka.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Doverka: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Doverka</p>
@@ -1034,7 +1034,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://alfagold.vercel.app/" target="_blank" rel="noopener" data-cat="landing">
-      <div class="media"><img src="assets/cases/alfagold.webp" alt="Сайт Alfa Gold: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/alfagold.webp" srcset="assets/cases/s/alfagold-480.webp 480w, assets/cases/s/alfagold-800.webp 800w, assets/cases/alfagold.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Alfa Gold: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Alfa Gold</p>
@@ -1042,7 +1042,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://360event.vercel.app/" target="_blank" rel="noopener" data-cat="landing">
-      <div class="media"><img src="assets/cases/360event.webp" alt="Сайт Перевірка 360°: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/360event.webp" srcset="assets/cases/s/360event-480.webp 480w, assets/cases/s/360event-800.webp 800w, assets/cases/360event.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Перевірка 360°: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Перевірка 360°</p>
@@ -1050,7 +1050,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://www.iconicyou.net/" target="_blank" rel="noopener" data-cat="landing">
-      <div class="media"><img src="assets/cases/iconicyou.webp" alt="Сайт Iconic You: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/iconicyou.webp" srcset="assets/cases/s/iconicyou-480.webp 480w, assets/cases/s/iconicyou-800.webp 800w, assets/cases/iconicyou.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Iconic You: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Iconic You</p>
@@ -1058,7 +1058,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://www.obh-mobility.com/" target="_blank" rel="noopener" data-cat="shop">
-      <div class="media"><img src="assets/cases/obh-mobility.webp" alt="Сайт OBH: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/obh-mobility.webp" srcset="assets/cases/s/obh-mobility-480.webp 480w, assets/cases/s/obh-mobility-800.webp 800w, assets/cases/obh-mobility.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт OBH: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">OBH</p>
@@ -1066,7 +1066,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://skins-official.com/" target="_blank" rel="noopener" data-cat="shop">
-      <div class="media"><img src="assets/cases/skins-official.webp" alt="Сайт Skins: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/skins-official.webp" srcset="assets/cases/s/skins-official-480.webp 480w, assets/cases/s/skins-official-800.webp 800w, assets/cases/skins-official.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Skins: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Skins</p>
@@ -1074,7 +1074,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://hulklaptops.com.ua/" target="_blank" rel="noopener" data-cat="shop">
-      <div class="media"><img src="assets/cases/hulklaptops.webp" alt="Сайт Hulk Laptops: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/hulklaptops.webp" srcset="assets/cases/s/hulklaptops-480.webp 480w, assets/cases/s/hulklaptops-800.webp 800w, assets/cases/hulklaptops.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Hulk Laptops: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Hulk Laptops</p>
@@ -1122,13 +1122,13 @@ img,video{max-width:100%;height:auto}
 <!-- ============ CONTACTS / FOOTER ============ -->
 <footer class="footer band-bg">
   <div>
-    <div class="stack"><h4>Маєте питання?</h4><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
-    <div class="stack"><h4>Хочете поговорити?</h4><a class="link muted-link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram @gvision_agency</a></div>
-    <a href="index.html" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g.png" alt="" width="40" height="40"><span>G.Vision</span></a>
+    <div class="stack"><h3>Маєте питання?</h3><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram @gvision_agency</a></div>
+    <a href="index.html" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h4>Навігація</h4><ul><li><a class="link" href="cases.html" aria-current="page">Кейси</a></li><li><a class="link" href="index.html#services">Послуги</a></li><li><a class="link" href="index.html#bonus">Бонус</a></li><li><a class="link" href="index.html#reviews">Відгуки</a></li><li><a class="link" href="index.html#faq">FAQ</a></li></ul></div>
-  <div><h4>Соцмережі</h4><ul><li><a class="link" href="#" rel="noopener">Instagram</a></li><li><a class="link" href="#" rel="noopener">TikTok</a></li><li><a class="link" href="#" rel="noopener">YouTube</a></li><li><a class="link" href="#" rel="noopener">LinkedIn</a></li></ul></div>
-  <div><h4>Юридичне</h4><ul><li><a class="link" href="#">Політика конфіденційності</a></li><li><a class="link" href="#">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="cases.html" aria-current="page">Кейси</a></li><li><a class="link" href="index.html#services">Послуги</a></li><li><a class="link" href="index.html#bonus">Бонус</a></li><li><a class="link" href="index.html#reviews">Відгуки</a></li><li><a class="link" href="index.html#faq">FAQ</a></li></ul></div>
+  <div><h3>Соцмережі</h3><ul><li><a class="link" href="#" rel="noopener">Instagram</a></li><li><a class="link" href="#" rel="noopener">TikTok</a></li><li><a class="link" href="#" rel="noopener">YouTube</a></li><li><a class="link" href="#" rel="noopener">LinkedIn</a></li></ul></div>
+  <div><h3>Юридичне</h3><ul><li><a class="link" href="#">Політика конфіденційності</a></li><li><a class="link" href="#">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 
 <script>

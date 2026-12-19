@@ -9,6 +9,7 @@
 !/sitemap.xml
 !/site.webmanifest
 !/serve.mjs
+!/vercel.json
 !/assets/
 
 .DS_Store

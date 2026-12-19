@@ -305,12 +305,14 @@
  ]
 }
 </script>
-<link rel="preload" href="assets/fonts/Actay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/ActayWide-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" media="(max-width: 767px), (orientation: portrait)" imagesrcset="assets/hero-office-mobile-720.avif 720w, assets/hero-office-mobile-1060.avif 1060w, assets/hero-office-mobile-1320.avif 1320w" imagesizes="145vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(min-width: 768px) and (orientation: landscape)" href="assets/hero-office.avif" fetchpriority="high">
+<link rel="preload" href="assets/fonts/Actay-Regular-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ActayWide-Bold-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular.woff2") format("woff2"), url("assets/fonts/Actay-Regular.otf") format("opentype"); font-weight: 100 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-RegularItalic.woff2") format("woff2"), url("assets/fonts/Actay-RegularItalic.otf") format("opentype"); font-weight: 100 500; font-style: italic; font-display: swap; }
-  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold.woff2") format("woff2"), url("assets/fonts/ActayWide-Bold.otf") format("opentype"); font-weight: 600 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular-sub.woff2") format("woff2"), url("assets/fonts/Actay-Regular.otf") format("opentype"); font-weight: 100 500; font-style: normal; font-display: swap; }
+  i, em { font-style: normal; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold-sub.woff2") format("woff2"), url("assets/fonts/ActayWide-Bold.otf") format("opentype"); font-weight: 600 900; font-style: normal; font-display: swap; }
   :root {
     --bg: #1d1c1f;
     --black: #000;
@@ -361,7 +363,7 @@
   ::selection { background: var(--accent); color: var(--on-accent); }
 
   /* Grain */
-  .grain { position: fixed; inset: -50%; width: 200%; height: 200%; pointer-events: none; z-index: 90; opacity: .05; }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px; }
 
   .wrap { padding-inline: var(--gutter); }
   .band-bg { background: var(--bg); }
@@ -1294,11 +1296,11 @@
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
   @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
   @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
-  .footer h4 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
+  .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
   .footer ul { gap: 0; }
-  .footer h4 { margin-bottom: 2px; }
+  .footer h3 { margin-bottom: 2px; }
   .footer ul a:hover, .footer .muted-link:hover { color: var(--white); }
   .footer .stack { display: grid; gap: 4px; margin-bottom: var(--s3); }
   .copy { margin-top: var(--s4); font-size: 14px; color: var(--mute-2); }
@@ -1524,7 +1526,7 @@ img,video{max-width:100%;height:auto}
 <body>
 
 <div class="backdrop" aria-hidden="true"><i></i></div>
-<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- SVG sprite -->
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
@@ -1554,7 +1556,7 @@ img,video{max-width:100%;height:auto}
 <!-- ============ HEADER ============ -->
 <header class="header wrap" data-header>
   <a href="#top" class="brand" aria-label="G.Vision — на головну">
-    <img src="assets/logo-g.png" alt="" width="40" height="40">
+    <img src="assets/logo-g-132.webp" alt="" width="40" height="40">
     <span>G.Vision</span>
   </a>
   <nav class="nav" aria-label="Основна навігація">
@@ -1592,7 +1594,9 @@ img,video{max-width:100%;height:auto}
   <div class="hero-frame">
     <div class="hero-card">
       <picture class="hero-media">
+        <source media="(max-width: 767px), (orientation: portrait)" type="image/avif" srcset="assets/hero-office-mobile-720.avif 720w, assets/hero-office-mobile-1060.avif 1060w, assets/hero-office-mobile-1320.avif 1320w" sizes="145vw" width="1320" height="2319">
         <source media="(max-width: 767px), (orientation: portrait)" srcset="assets/hero-office-mobile.webp" width="1320" height="2319">
+        <source type="image/avif" srcset="assets/hero-office.avif" width="1672" height="941">
         <img src="assets/hero-office.webp" alt="Іван Гриценко, засновник G.Vision, за ноутбуком в офісі" width="1672" height="941" fetchpriority="high">
       </picture>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -1636,7 +1640,7 @@ img,video{max-width:100%;height:auto}
   </div>
   <div class="cases">
     <a class="case reveal" href="https://dsmotors.cc/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/dsmotors.webp" alt="Сайт DS Motors: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/dsmotors.webp" srcset="assets/cases/s/dsmotors-480.webp 480w, assets/cases/s/dsmotors-800.webp 800w, assets/cases/dsmotors.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт DS Motors: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">DS Motors</p>
@@ -1644,7 +1648,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://www.emilyhoon.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/emilyhoon.webp" alt="Сайт Emily Hoon: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/emilyhoon.webp" srcset="assets/cases/s/emilyhoon-480.webp 480w, assets/cases/s/emilyhoon-800.webp 800w, assets/cases/emilyhoon.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Emily Hoon: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Emily Hoon</p>
@@ -1652,7 +1656,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://nrg-solar.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/nrg-solar.webp" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/nrg-solar.webp" srcset="assets/cases/s/nrg-solar-480.webp 480w, assets/cases/s/nrg-solar-800.webp 800w, assets/cases/nrg-solar.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт Energy Solar: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Energy Solar</p>
@@ -1660,7 +1664,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://ridetoalps.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media"><img src="assets/cases/ridetoalps.webp" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
+      <div class="media"><img src="assets/cases/ridetoalps.webp" srcset="assets/cases/s/ridetoalps-480.webp 480w, assets/cases/s/ridetoalps-800.webp 800w, assets/cases/ridetoalps.webp 1200w" sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" alt="Сайт ridetoalps: перший екран" width="1200" height="750" loading="lazy">
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">ridetoalps</p>
@@ -1703,32 +1707,32 @@ img,video{max-width:100%;height:auto}
     <div class="vr-stage" data-vr-stage>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-1.mp4" poster="assets/reviews/review-1.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-1.mp4" data-poster="assets/reviews/review-1.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 1"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-2.mp4" poster="assets/reviews/review-2.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-2.mp4" data-poster="assets/reviews/review-2.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 2"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-3.mp4" poster="assets/reviews/review-3.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-3.mp4" data-poster="assets/reviews/review-3.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 3"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-4.mp4" poster="assets/reviews/review-4.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-4.mp4" data-poster="assets/reviews/review-4.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 4"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-5.mp4" poster="assets/reviews/review-5.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-5.mp4" data-poster="assets/reviews/review-5.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 5"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-6.mp4" poster="assets/reviews/review-6.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-6.mp4" data-poster="assets/reviews/review-6.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 6"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
     </div>
@@ -1936,7 +1940,7 @@ img,video{max-width:100%;height:auto}
 
   <div class="why-grid">
     <article class="why-card why-card--wide reveal">
-      <div class="why-top"><div class="why-merge" aria-hidden="true"><span>Тексти</span><span>Дизайн</span><span>Розробка</span><span>Запуск</span><img src="assets/logo-g.png" alt="" width="44" height="44"></div><span class="why-num">01</span></div>
+      <div class="why-top"><div class="why-merge" aria-hidden="true"><span>Тексти</span><span>Дизайн</span><span>Розробка</span><span>Запуск</span><img src="assets/logo-g-132.webp" alt="" width="44" height="44"></div><span class="why-num">01</span></div>
       <h3>Одна команда на весь проєкт</h3>
       <p>Тексти, дизайн і розробка в одних руках.</p>
     </article>
@@ -1969,8 +1973,8 @@ img,video{max-width:100%;height:auto}
 
   <div class="founder">
     <figure class="founder-photo reveal">
-      <img src="assets/founder.jpg" alt="Іван Гриценко, засновник G.Vision" width="800" height="800" loading="lazy">
-      <img class="fp-mono" src="assets/founder.jpg" alt="" aria-hidden="true" width="800" height="800" loading="lazy">
+      <img src="assets/founder.webp" alt="Іван Гриценко, засновник G.Vision" width="640" height="640" loading="lazy">
+      <img class="fp-mono" src="assets/founder.webp" alt="" aria-hidden="true" width="640" height="640" loading="lazy">
       <figcaption><b>Іван Гриценко</b><span>Засновник G.Vision</span></figcaption>
     </figure>
     <div class="founder-body">
@@ -2195,13 +2199,13 @@ img,video{max-width:100%;height:auto}
 <!-- ============ CONTACTS / FOOTER ============ -->
 <footer class="footer band-bg">
   <div>
-    <div class="stack"><h4>Маєте питання?</h4><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
-    <div class="stack"><h4>Хочете поговорити?</h4><a class="link muted-link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram @gvision_agency</a></div>
-    <a href="#top" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g.png" alt="" width="40" height="40"><span>G.Vision</span></a>
+    <div class="stack"><h3>Маєте питання?</h3><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/gvision_agency" target="_blank" rel="noopener">Telegram @gvision_agency</a></div>
+    <a href="#top" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h4>Навігація</h4><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#services">Послуги</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
-  <div><h4>Соцмережі</h4><ul><li><a class="link" href="#" rel="noopener">Instagram</a></li><li><a class="link" href="#" rel="noopener">TikTok</a></li><li><a class="link" href="#" rel="noopener">YouTube</a></li><li><a class="link" href="#" rel="noopener">LinkedIn</a></li></ul></div>
-  <div><h4>Юридичне</h4><ul><li><a class="link" href="#">Політика конфіденційності</a></li><li><a class="link" href="#">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#services">Послуги</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Соцмережі</h3><ul><li><a class="link" href="#" rel="noopener">Instagram</a></li><li><a class="link" href="#" rel="noopener">TikTok</a></li><li><a class="link" href="#" rel="noopener">YouTube</a></li><li><a class="link" href="#" rel="noopener">LinkedIn</a></li></ul></div>
+  <div><h3>Юридичне</h3><ul><li><a class="link" href="#">Політика конфіденційності</a></li><li><a class="link" href="#">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 
 <script>
@@ -2322,6 +2326,15 @@ img,video{max-width:100%;height:auto}
     let lw = 0, lh = 0;
     const onResize = () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 80) return; lw = innerWidth; lh = innerHeight; fit(); };
     fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', onResize, { passive: true }); mq.addEventListener('change', fit);
+  })();
+
+  /* ---------- Reviews: posters load only when the section is near ---------- */
+  (() => {
+    const list = document.querySelectorAll('video[data-poster]'), sec = document.querySelector('#reviews');
+    const load = () => list.forEach(v => { v.poster = v.dataset.poster; });
+    if (!sec || !('IntersectionObserver' in window)) return load();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '1200px 0px' });
+    io.observe(sec);
   })();
 
   /* ---------- Included: each scene plays when it scrolls into view, replays on hover ---------- */
