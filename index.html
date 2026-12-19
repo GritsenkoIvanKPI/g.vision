@@ -1727,13 +1727,18 @@ img,video{max-width:100%;height:auto}
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-5.mp4" data-poster="assets/reviews/review-5.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-7.mp4" data-poster="assets/reviews/review-7.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 5"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
       <div class="vr-item" data-vr-item>
         <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-        <div class="vr-media"><video src="assets/reviews/review-6.mp4" data-poster="assets/reviews/review-6.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <div class="vr-media"><video src="assets/reviews/review-5.mp4" data-poster="assets/reviews/review-5.webp" width="400" height="400" preload="none" playsinline></video></div>
         <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 6"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
+      </div>
+      <div class="vr-item" data-vr-item>
+        <svg class="vr-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
+        <div class="vr-media"><video src="assets/reviews/review-6.mp4" data-poster="assets/reviews/review-6.webp" width="400" height="400" preload="none" playsinline></video></div>
+        <button class="vr-btn" type="button" aria-label="Дивитися відеовідгук 7"><span class="vr-icon"><svg class="i-eye" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
       </div>
     </div>
     <div class="vr-nav">
@@ -2452,19 +2457,21 @@ img,video{max-width:100%;height:auto}
     const stage = root.querySelector('[data-vr-stage]');
     const items = [...root.querySelectorAll('[data-vr-item]')];
     const n = items.length;
-    // positions run -2..3; the item at +-3 is hidden and teleports sides when needed
-    const pos = items.map((_, i) => ((i - 3 + n + 2) % n) - 2);
+    // five items are visible (-2..2), the rest wait hidden at +-3; works for six videos and more
+    const pos = items.map((_, i) => i - 3);
     let queue = 0, suppressClick = false;
 
     const vid = el => el.querySelector('video');
-    const paint = () => items.forEach((el, i) => { el.dataset.d = pos[i]; });
+    const paint = () => items.forEach((el, i) => { el.dataset.d = Math.min(3, pos[i]); });
     const pauseAll = except => items.forEach(el => { const v = vid(el); if (v !== except && !v.paused) v.pause(); });
 
     function step(dir) {
-      const from = -3 * dir;                       // hidden on the exit side: move it to the entry side first
-      items.forEach((el, i) => {
-        if (pos[i] === from) { pos[i] = -from; el.classList.add('is-jump'); el.dataset.d = pos[i]; }
-      });
+      const jump = (i, to) => { pos[i] = to; items[i].classList.add('is-jump'); items[i].dataset.d = Math.min(3, to); };
+      // nobody waits on the entry side (six videos): bring the hidden item over from the exit side
+      if (!pos.includes(3 * dir)) jump(pos.indexOf(-3 * dir), 3 * dir);
+      // going past the hidden edge: wrap around to the other end of the queue
+      const last = Math.max(3, n - 4);
+      pos.forEach((p, i) => { if (p - dir < -3) jump(i, p + n); else if (p - dir > last) jump(i, p - n); });
       void stage.offsetWidth;
       items.forEach(el => el.classList.remove('is-jump'));
       for (let i = 0; i < n; i++) pos[i] -= dir;
