@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gvision.agency/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://gvision.agency/assets/og/og-home.jpg</image:loc></image:image>
@@ -10,9 +10,21 @@
   </url>
   <url>
     <loc>https://gvision.agency/cases.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://gvision.agency/assets/og/og-cases.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision.agency/privacy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://gvision.agency/terms.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
 </urlset>

@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Політика конфіденційності | G.Vision</title>
+<meta name="description" content="Які дані збирає сайт G.Vision, навіщо, де вони зберігаються і як їх видалити.">
+<link rel="canonical" href="https://gvision.agency/privacy.html">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d1c1f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="G.Vision">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://gvision.agency/privacy.html">
+<meta property="og:title" content="Політика конфіденційності | G.Vision">
+<meta property="og:description" content="Які дані збирає сайт G.Vision, навіщо, де вони зберігаються і як їх видалити.">
+<meta property="og:image" content="https://gvision.agency/assets/og/og-home.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/Actay-Regular-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ActayWide-Bold-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular-sub.woff2") format("woff2"); font-weight: 100 500; font-style: normal; font-display: swap; }
+  i, em { font-style: normal; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold-sub.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #1d1c1f;
+    --black: #000;
+    --mute: #575b5f;
+    --mute-2: #a4a8ae;
+    --heading: #ededf1;
+    --surface: #26252a;
+    --surface-2: #2e2d33;
+    --light: #d4d5da;
+    --white: #fff;
+    --white-60: #fff6;
+    --line: #3a3940;
+    --accent: #3fd9e8;
+    --accent-2: #3fd9e8;
+    --accent-hover: #26c4d4;
+    --on-accent: #111113;
+
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+    --s6: 64px; --s7: 96px; --s8: 128px; --s9: 160px;
+
+    --sec: 80px; --head: 28px; --block: 40px;
+    --gutter: 24px;
+    --header-h: 72px;
+    --frame: 0px; --frame-r: 0px;
+    --pill: 999px;
+    --radius: 6px;
+    --radius-lg: 16px;
+
+    --spring: cubic-bezier(.22, 1.2, .36, 1);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+
+    --f-display: "Actay", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Actay", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (min-width: 768px) { :root { --gutter: 48px; --header-h: 104px; --sec: 112px; --head: 36px; --block: 48px; } }
+  @media (min-width: 1024px) { :root { --sec: 136px; --head: 44px; --block: 56px; } }
+  @media (min-width: 1440px) { :root { --sec: 160px; } }
+  @media (min-width: 480px) and (max-width: 767px) { :root { --gutter: 32px; } }
+  @media (min-width: 1024px) { :root { --gutter: clamp(64px, 6.25vw, 96px); } }
+  @media (min-width: 1872px) { :root { --gutter: calc((100vw - 1680px) / 2); } }
+
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--white); font-family: var(--f-body); font-size: 17px; line-height: 1.7; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px; }
+
+  .wrap { padding-inline: var(--gutter); }
+  .band-bg { background: var(--bg); }
+  .band-black { background: var(--black); }
+
+  .display {
+    font-family: var(--f-display); font-weight: 700;
+    color: var(--heading); line-height: 1.1; letter-spacing: -0.02em; margin: 0;
+  }
+  .display--xl { font-size: clamp(32px, 4.4vw, 60px); }
+  .display--lg { font-size: clamp(30px, 4vw, 54px); }
+    .hl { font-style: normal; color: var(--accent-2); }
+  .eyebrow { font-size: 15px; letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+  .lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; letter-spacing: 0; }
+  .muted { color: var(--mute-2); }
+  .soft { color: rgba(255,255,255,.8); }
+
+  .btn {
+    position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 56px; padding: 0 26px; border-radius: var(--pill); font-size: 19px; line-height: 1; letter-spacing: -0.01em;
+    color: var(--white); border: 1px solid rgba(255,255,255,.7); background: transparent; cursor: pointer; white-space: nowrap;
+    transition: transform .5s var(--spring);
+    text-decoration: none;
+  }
+  .btn { font-weight: 700; letter-spacing: -0.02em; }
+  @media (max-width: 379px) { .mobile-menu .btn { font-size: 16px; padding-inline: 18px; } }
+  .btn::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+    background: rgba(255,255,255,.1); opacity: 0; transition: opacity .3s var(--ease-out);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover::before { opacity: 1; }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .btn--primary {
+    background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+  }
+  .btn--primary::before { background: var(--accent-hover); }
+  .btn--sm { height: 46px; padding: 0 20px; font-size: 17px; }
+  .btn--dark { color: var(--bg); border-color: rgba(29,28,31,.35); }
+  .btn--dark::before { background: rgba(29,28,31,.08); }
+  .btn--white { background: var(--white); border-color: var(--white); color: var(--bg); }
+  .btn--white::before { background: #ececf0; }
+  .btn--block { width: 100%; }
+  .btn .arrow { transition: transform .5s var(--spring); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .icon-btn {
+    position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.32); background: rgba(18,18,19,.45); color: var(--white); transition: transform .5s var(--spring);
+  }
+  .icon-btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(255,255,255,.1); opacity: 0; transition: opacity .3s var(--ease-out); }
+  .icon-btn:hover { transform: translateY(-2px); }
+  .icon-btn:hover::before { opacity: 1; }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .icon-btn svg { width: 20px; height: 20px; position: relative; }
+
+  .link {
+    position: relative; color: inherit; text-decoration: none; display: inline-block; transition: transform .4s var(--spring);
+  }
+  .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease-out); }
+  .link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .link:active { transform: translateY(1px); }
+  .link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; border-radius: 2px; }
+
+  .header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+    transition: transform .6s var(--ease-out);
+  }
+  .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.1); opacity: 0; transition: opacity .3s; }
+  .header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); opacity: 0; transition: opacity .3s var(--ease-out); }
+  .header.is-solid::before, .header.is-scrolled::before, .header:has(+ .mobile-menu.is-open)::before { opacity: 1; }
+  .header.is-scrolled::after { opacity: 1; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--white); text-decoration: none; transition: transform .5s var(--spring); }
+  .brand:hover { transform: translateY(-1px); }
+  .brand:active { transform: scale(.97); }
+  .brand:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; border-radius: 4px; }
+  .brand img { width: 34px; height: 34px; object-fit: contain; }
+  .brand span { font-weight: 600; font-size: 21px; letter-spacing: -0.02em; }
+  .nav { display: none; align-items: center; gap: 40px; }
+  .nav a { font-size: 17px; color: var(--white); padding-block: 9px; }
+  .nav-badged sup { position: absolute; left: 100%; top: -12px; margin-left: -5px; padding: 3px 6px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 1; }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-actions .icon-btn:not(.burger) { display: none; }
+  .hphone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 4px; border-radius: var(--pill); color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; transition: transform .5s var(--spring); }
+  .hphone svg { display: none; flex: none; width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px -8px rgba(63,217,232,.45); transition: transform .6s var(--spring); }
+  .hphone span { transition: transform .5s var(--spring); }
+  .hphone:hover svg { transform: rotate(-14deg) scale(1.06); }
+  .hphone:hover span { transform: translateX(2px); }
+  .hphone:active { transform: scale(.97); }
+  .hphone:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+  @media (min-width: 480px) { .hphone { font-size: 17px; } .hphone svg { display: block; } }
+  @media (min-width: 1280px) { .hphone { font-size: 18px; margin-left: 6px; } }
+  .burger { display: inline-grid; }
+  @media (min-width: 640px) { .header-actions .icon-btn:not(.burger) { display: inline-grid; } }
+  @media (min-width: 1280px) {
+    .nav { display: flex; }
+    .burger { display: none; }
+  }
+
+  @media (max-width: 374px) {
+    .header { gap: 8px; }
+    .brand { gap: 8px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { font-size: 18px; }
+    .header-actions { gap: 8px; }
+    .hphone { font-size: 14px; }
+  }
+  .mobile-menu {
+    position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49; background: var(--bg); padding: var(--s4) var(--gutter) var(--s5);
+    display: grid; gap: var(--s2); border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(-12px); pointer-events: none; transition: opacity .3s var(--ease-out), transform .5s var(--spring);
+  }
+  .mobile-menu.is-open { opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-menu a.link { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; color: var(--white); justify-self: start; }
+  .mobile-menu .row { display: flex; gap: 10px; margin-top: var(--s2); flex-wrap: wrap; }
+
+  .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
+  .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
+  .footer ul { gap: 0; }
+  .footer h3 { margin-bottom: 2px; }
+  .footer ul a:hover, .footer .muted-link:hover { color: var(--white); }
+  .footer .stack { display: grid; gap: 4px; margin-bottom: var(--s3); }
+  .copy { margin-top: var(--s4); font-size: 14px; color: var(--mute-2); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 419px) {
+    .header { gap: 8px; }
+    .brand { gap: 8px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand span { font-size: 18px; }
+    .header-actions { gap: 8px; }
+    .hphone { font-size: 14px; padding-inline: 2px; }
+  }
+  @media (max-width: 339px) { .header .brand span { display: none; } .hphone { font-size: 15px; } }
+  .mobile-menu a.link { padding-block: 8px; }
+  h1, h2, h3, h4, .display, figcaption { text-wrap: balance; }
+  p, li, dd, blockquote, .answer, .lead, small, label, summary { text-wrap: pretty; }
+  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  @media (max-width: 767px) { .btn { width: 100%; } }
+  body { background: #0b0b0d; }
+  .band-bg, .band-black { background: transparent; }
+  .hero.band-bg, .footer.band-bg { background: var(--bg); }
+  .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background: radial-gradient(90% 55% at 50% 118%, rgba(8,145,178,.38), rgba(3,47,58,.26) 45%, rgba(3,47,58,0) 75%), linear-gradient(180deg, #111113 0%, #0b0b0d 45%, #071116 100%); }
+  .backdrop i { position: absolute; left: 0; right: 0; top: -64px; height: calc(100% + 128px); will-change: transform;
+    background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: 64px 64px; background-position: center top;
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 100%, #000 20%, rgba(0,0,0,.35) 60%, transparent 90%); mask-image: radial-gradient(120% 90% at 50% 100%, #000 20%, rgba(0,0,0,.35) 60%, transparent 90%); }
+  .form-consent { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #5c5f64; }
+  .form-consent a, .quiz .privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .form-consent a:hover, .quiz .privacy a:hover { text-decoration-thickness: 2px; }
+  .form-consent a:active, .quiz .privacy a:active { opacity: .7; }
+  .form-consent a:focus-visible, .quiz .privacy a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  .cta-card .form-consent { margin-top: 18px; font-size: 14px; line-height: 1.5; }
+  .is-sent .form-consent { display: none; }
+  .wf-modal .form-consent { color: var(--mute-2); }
+
+  .legal { padding-block: calc(var(--header-h) + 48px) var(--sec); }
+  .legal-head { max-width: 900px; }
+  .legal-title { font-size: min(60px, calc((100vw - 2 * var(--gutter)) / var(--len))); letter-spacing: -0.03em; white-space: nowrap; }
+  .legal--privacy { --len: 15.2; } .legal--terms { --len: 11.7; }
+  .nowrap { white-space: nowrap; }
+  .legal-date { margin: 20px 0 0; font-size: 15px; color: var(--mute-2); }
+  .legal-grid { margin-top: var(--block); display: grid; gap: var(--s5); }
+  .legal-toc { display: none; }
+  .legal-body { min-width: 0; max-width: 760px; }
+  .legal-intro { margin: 0 0 var(--s5); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--heading); }
+  .legal-body section { padding-block: var(--s4); border-top: 1px solid var(--line); }
+  .legal-body h2 { margin: 0 0 var(--s2); font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.25; letter-spacing: -0.02em; color: var(--heading); }
+  @media (max-width: 379px) { .legal-body h2 { font-size: 17px; } }
+  .legal-body section p { margin: 14px 0 0; color: #cfd1d6; }
+  .legal-body h2 + p { margin-top: 0; }
+  .legal-body section ul { margin: 14px 0 0; display: grid; gap: 10px; }
+  .legal-body section li { position: relative; padding-left: 24px; color: #cfd1d6; }
+  .legal-body section li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .legal-body b { font-weight: 500; color: var(--white); }
+  .legal-body p a, .legal-body li a, .legal-req a { color: var(--white); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .legal-body a:hover { color: var(--accent); }
+  .legal-body a:active { opacity: .7; }
+  .legal-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .legal-req { margin: 20px 0 0; padding: 8px var(--s3); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 24px 48px -32px rgba(3,47,58,.8); }
+  .legal-req div { display: grid; gap: 2px; padding: 14px 0; }
+  .legal-req div + div { border-top: 1px solid var(--line); }
+  .legal-req dt { font-size: 14px; line-height: 1.5; color: var(--mute-2); }
+  .legal-req dd { margin: 0; line-height: 1.5; color: var(--white); overflow-wrap: anywhere; }
+  .legal-req a { white-space: nowrap; }
+  @media (max-width: 479px) { .legal-req a { font-size: min(17px, calc((100vw - 2 * var(--gutter) - 50px) / 17.6)); } }
+  @media (min-width: 640px) { .legal-req div { grid-template-columns: 130px 1fr; gap: var(--s3); align-items: baseline; } }
+  @media (min-width: 1024px) {
+    .legal { padding-top: calc(var(--header-h) + 72px); }
+    .legal-grid { grid-template-columns: minmax(240px, 300px) minmax(0, 760px); gap: clamp(48px, 7vw, 120px); }
+    .legal-toc { display: block; position: sticky; top: calc(var(--header-h) + 24px); align-self: start; max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; }
+    .legal-toc ol { display: grid; border-left: 1px solid var(--line); }
+    .legal-toc a { display: block; padding: 7px 0 7px 20px; font-size: 15px; line-height: 1.4; color: var(--mute-2); text-decoration: none; transition: transform .4s var(--spring); }
+    .legal-toc a:hover { color: var(--white); transform: translateX(4px); }
+    .legal-toc a:active { transform: translateX(2px); }
+    .legal-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+    .legal-body section:first-of-type { border-top: 0; padding-top: 0; }
+  }
+</style>
+<style id="base-reset">
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.25em}sup{top:-.5em}
+table{text-indent:0;border-color:inherit;border-collapse:collapse}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}
+progress{vertical-align:baseline}
+::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}
+[type=search]{-webkit-appearance:textfield;outline-offset:-2px}
+::-webkit-search-decoration{-webkit-appearance:none}
+summary{display:list-item}
+blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+fieldset{margin:0;padding:0}
+legend{padding:0}
+ol,ul,menu{list-style:none;margin:0;padding:0}
+dialog{padding:0}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+button,[role=button]{cursor:pointer}
+:disabled{cursor:default}
+img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]:where(:not([hidden=until-found])){display:none}
+</style>
+</head>
+<body class="page-solid">
+
+<div class="backdrop" aria-hidden="true"><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 8h18M3 16h18"/></symbol>
+</svg>
+
+<header class="header wrap" data-header>
+  <a href="index.html" class="brand" aria-label="G.Vision — на головну">
+    <img src="assets/logo-g-132.webp" alt="" width="40" height="40">
+    <span>G.Vision</span>
+  </a>
+  <nav class="nav" aria-label="Основна навігація">
+    <a class="link nav-badged" href="cases.html">Кейси<sup>76+</sup></a>
+    <a class="link" href="index.html#services">Послуги</a>
+    <a class="link" href="index.html#bonus">Бонус</a>
+    <a class="link" href="index.html#reviews">Відгуки</a>
+    <a class="link" href="index.html#contact">Контакти</a>
+  </nav>
+  <div class="header-actions">
+    <a class="icon-btn" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg><use href="#i-tg"/></svg></a>
+    <a class="icon-btn" href="https://wa.me/380952558810" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    <a class="hphone" href="tel:+380677384100" aria-label="Подзвонити: +380 67 738 41 00"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+380 67 738 41 00</span></a>
+    <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="mobile-menu" data-menu>
+  <a class="link" href="cases.html">Кейси</a>
+  <a class="link" href="index.html#services">Послуги</a>
+  <a class="link" href="index.html#bonus">Бонус</a>
+  <a class="link" href="index.html#reviews">Відгуки</a>
+  <a class="link" href="index.html#faq">FAQ</a>
+  <a class="link" href="index.html#contact">Контакти</a>
+  <div class="row">
+    <a class="btn btn--primary" href="index.html#contact">Отримати перший екран</a>
+    <a class="btn" href="https://t.me/website_gritsenko" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Telegram</a>
+  </div>
+</div>
+
+<main class="legal legal--privacy wrap">
+  <div class="legal-head">
+    <h1 class="display legal-title">Політика конфіденційності</h1>
+    <p class="legal-date">Оновлено 19 грудня 2026 року</p>
+  </div>
+  <div class="legal-grid">
+    <nav class="legal-toc" aria-label="Зміст"><ol><li><a href="#p1">Хто відповідає за дані</a></li><li><a href="#p2">Які дані ми отримуємо</a></li><li><a href="#p3">Навіщо вони потрібні</a></li><li><a href="#p4">На якій підставі</a></li><li><a href="#p5">Кому ми передаємо дані</a></li><li><a href="#p6">Скільки ми їх зберігаємо</a></li><li><a href="#p7">Cookies і пам’ять браузера</a></li><li><a href="#p8">Ваші права</a></li><li><a href="#p9">Як ми захищаємо дані</a></li><li><a href="#p10">Діти та сторонні сайти</a></li><li><a href="#p11">Зміни в політиці</a></li></ol></nav>
+    <div class="legal-body">
+<p class="legal-intro">Коротко: ми просимо лише номер телефону, щоб зателефонувати вам щодо сайту. Не продаємо дані, не надсилаємо розсилок і видаляємо все на ваш запит.</p>
+<section id="p1">
+<h2>1. Хто відповідає за дані</h2>
+<p>Володілець персональних даних, які ви залишаєте на сайті gvision.agency, — ФОП Гриценко Іван Олександрович, який працює під назвою G.Vision (далі «ми»).</p>
+<dl class="legal-req">
+  <div><dt>Виконавець</dt><dd>ФОП Гриценко Іван Олександрович</dd></div>
+  <div><dt>РНОКПП</dt><dd>3806307131</dd></div>
+  <div><dt>Запис в ЄДР</dt><dd>№&nbsp;2010350000000951245 <span class="nowrap">від 08.01.2026</span></dd></div>
+  <div><dt>Адреса</dt><dd>37002, Полтавська обл., Лубенський р-н, м.&nbsp;Пирятин, пров.&nbsp;Тупий, буд.&nbsp;36</dd></div>
+  <div><dt>Оподаткування</dt><dd>Платник єдиного податку 3&nbsp;групи, не платник ПДВ</dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:web.designer.gritsenko@gmail.com">web.designer.gritsenko@<wbr>gmail.com</a></dd></div>
+  <div><dt>Телефон</dt><dd><a href="tel:+380952558810">+38 095 255 88 10</a></dd></div>
+</dl>
+</section>
+<section id="p2">
+<h2>2. Які дані ми отримуємо</h2>
+<p>Ви передаєте їх самі, коли надсилаєте форму:</p>
+<ul>
+  <li><b>Номер телефону.</b> Єдине обов’язкове поле.</li>
+  <li><b>Відповіді на питання</b> про тип сайту, сферу бізнесу і бажані терміни. Їх можна пропустити.</li>
+  <li><b>Бонус,</b> який випав вам у колесі.</li>
+</ul>
+<p>Разом із заявкою ми отримуємо час надсилання та адресу сторінки, з якої її надіслано, зокрема рекламні мітки в цій адресі.</p>
+<p>Під час роботи сайту сервер обробляє технічні дані: IP-адресу, тип браузера і час запиту. Вони потрібні для роботи сайту та захисту від спаму.</p>
+<p>Якщо ви пишете нам у Telegram, WhatsApp чи на пошту, ми бачимо ваш профіль або адресу і текст звернення.</p>
+<p>Ми не просимо паспортних даних, номерів карток чи чутливої інформації. Будь ласка, не надсилайте їх через сайт.</p>
+</section>
+<section id="p3">
+<h2>3. Навіщо вони потрібні</h2>
+<ul>
+  <li>зателефонувати вам і обговорити завдання;</li>
+  <li>підготувати безкоштовний перший екран;</li>
+  <li>закріпити за вами бонус;</li>
+  <li>укласти і виконати договір, якщо вирішите працювати з нами;</li>
+  <li>захистити сайт від спаму і зловживань;</li>
+  <li>виконати вимоги закону, зокрема податкового обліку.</li>
+</ul>
+<p>Рекламних розсилок за цими номерами ми не робимо.</p>
+</section>
+<section id="p4">
+<h2>4. На якій підставі</h2>
+<p>Ми обробляємо дані за Законом України «Про захист персональних даних» на таких підставах:</p>
+<ul>
+  <li><b>ваша згода,</b> яку ви даєте, коли натискаєте кнопку у формі;</li>
+  <li><b>підготовка і виконання договору</b> з вами;</li>
+  <li><b>обов’язок за законом,</b> наприклад зберігання первинних документів;</li>
+  <li><b>законний інтерес:</b> безпека сайту.</li>
+</ul>
+<p>Якщо ви перебуваєте в Європейському Союзі, ми також враховуємо вимоги Регламенту (ЄС) 2016/679 (GDPR).</p>
+</section>
+<section id="p5">
+<h2>5. Кому ми передаємо дані</h2>
+<p>Ми не продаємо і не публікуємо ваші дані. Доступ до них мають лише ті, без кого сайт і робота над проєктом неможливі:</p>
+<ul>
+  <li><b>Hostinger</b> — хостинг, на якому працює сайт;</li>
+  <li><b>Telegram</b> — туди надходять заявки із сайту;</li>
+  <li><b>WhatsApp, Google</b> — якщо ви пишете нам у месенджер чи на пошту;</li>
+  <li><b>учасники команди G.Vision</b> — лише в обсязі, потрібному для вашого проєкту;</li>
+  <li><b>державні органи</b> — якщо цього вимагає закон.</li>
+</ul>
+<p>Сервери цих сервісів можуть бути за межами України. Надсилаючи форму, ви погоджуєтеся на таку передачу даних. Сервіси обробляють їх за власними правилами конфіденційності.</p>
+</section>
+<section id="p6">
+<h2>6. Скільки ми їх зберігаємо</h2>
+<ul>
+  <li><b>Заявки, що не стали договором,</b> — до 12 місяців від останнього спілкування.</li>
+  <li><b>Дані клієнтів</b> — протягом дії договору і строку зберігання документів, встановленого законом.</li>
+  <li><b>Технічні журнали сервера</b> — протягом строку, який встановлює хостинг.</li>
+</ul>
+<p>Якщо ви попросите видалити дані раніше, ми це зробимо, крім документів, які зобов’язані зберігати за законом.</p>
+</section>
+<section id="p7">
+<h2>7. Cookies і пам’ять браузера</h2>
+<p>Зараз сайт не використовує cookies, рекламних пікселів і систем аналітики.</p>
+<p>Якщо ви крутите колесо бонусів, ваш результат і час обертання записуються в пам’ять вашого браузера (localStorage). Так бонус не зникає після оновлення сторінки. Видалити цей запис можна в налаштуваннях браузера, очистивши дані сайту.</p>
+<p>Якщо ми підключимо аналітику чи рекламу, то оновимо цю сторінку і, де потрібно, попросимо вашу згоду.</p>
+</section>
+<section id="p8">
+<h2>8. Ваші права</h2>
+<p>Ви можете:</p>
+<ul>
+  <li>дізнатися, які ваші дані ми маємо, звідки вони і кому передані;</li>
+  <li>отримати їхню копію;</li>
+  <li>виправити неточності;</li>
+  <li>відкликати згоду або заперечити проти обробки;</li>
+  <li>вимагати видалення даних;</li>
+  <li>подати скаргу Омбудсману (Уповноваженому Верховної Ради України з прав людини) або до суду.</li>
+</ul>
+<p>Щоб скористатися цими правами, напишіть на <a href="mailto:web.designer.gritsenko@gmail.com">web.designer.gritsenko@<wbr>gmail.com</a> з будь-якого зручного вам акаунта і вкажіть номер телефону, який залишали. Відповімо протягом 30 календарних днів. Ми можемо попросити підтвердити, що номер справді ваш.</p>
+<p>Відкликання згоди не впливає на обробку, яка відбулася до нього.</p>
+</section>
+<section id="p9">
+<h2>9. Як ми захищаємо дані</h2>
+<p>Сайт працює через захищене з’єднання HTTPS. Заявки не зберігаються у відкритому доступі, а потрапляють у закритий чат, доступ до якого мають лише ті, хто з ними працює.</p>
+<p>Жоден спосіб передачі даних в інтернеті не безпечний на 100%. Якщо станеться витік, що може вам зашкодити, ми повідомимо вас.</p>
+</section>
+<section id="p10">
+<h2>10. Діти та сторонні сайти</h2>
+<p>Наші послуги призначені для бізнесу, тому ми свідомо не збираємо дані неповнолітніх.</p>
+<p>На сайті є посилання на роботи клієнтів, соцмережі та месенджери. За обробку даних на тих ресурсах відповідають їхні власники.</p>
+</section>
+<section id="p11">
+<h2>11. Зміни в політиці</h2>
+<p>Ми можемо оновлювати цю політику. Чинна версія завжди на цій сторінці, дата оновлення вказана вгорі.</p>
+<p>Питання щодо ваших даних: <a href="mailto:web.designer.gritsenko@gmail.com">web.designer.gritsenko@<wbr>gmail.com</a> або <a href="tel:+380952558810">+38 095 255 88 10</a>.</p>
+</section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer band-bg">
+  <div>
+    <div class="stack"><h3>Маєте питання?</h3><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a></div>
+    <a href="index.html" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
+  </div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="cases.html">Кейси</a></li><li><a class="link" href="index.html#services">Послуги</a></li><li><a class="link" href="index.html#bonus">Бонус</a></li><li><a class="link" href="index.html#reviews">Відгуки</a></li><li><a class="link" href="index.html#faq">FAQ</a></li></ul></div>
+  <div><h3>Соцмережі</h3><ul><li><a class="link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h3>Юридичне</h3><ul><li><a class="link" href="privacy.html" aria-current="page">Політика конфіденційності</a></li><li><a class="link" href="terms.html">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
+</footer>
+
+<script>
+  (() => {
+    const header = document.querySelector('[data-header]');
+    if (document.body.classList.contains('page-solid')) header.classList.add('is-solid');
+    const menu = document.querySelector('[data-menu]');
+    const burger = document.querySelector('[data-burger]');
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      header.classList.toggle('is-scrolled', y > 10);
+      lastY = y;
+    }, { passive: true });
+    const setMenu = open => { menu.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+    burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  })();
+</script>
+<script>
+(() => {
+  const NB = ' ', WJ = '⁠';
+  const SHORT = 'а|і|й|в|у|з|о|та|до|за|на|не|ні|по|чи|що|як|від|для|без|під|над|при|про|між|із|зі|об|це|ми|ви|але|або|щоб|аж|ще|бо|то';
+  const reShort = new RegExp('(^|[\\s\\u00a0(«"„“—–·])(' + SHORT + ')(,?)[ \\t\\n]+', 'giu');
+  const reNum = /(\d[\d.,:+%]*)[ \t\n]+(?=[^\s\d·—–])/g;
+  const reRange = /(\d)[–—](\d)/g;
+  const reDash = /[ \t\n]+([—–·])/g;
+  const reDot = /·[ \t\n]+/g;
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|svg|SVG|TEXT|NOSCRIPT)$/;
+  const fix = t => {
+    let s = t;
+    for (let i = 0; i < 3; i++) s = s.replace(reShort, (m, pre, w, c) => pre + w + c + NB);
+    return s.replace(/(\p{L})-(?=\p{L})/gu, '$1-' + WJ).replace(reRange, '$1' + WJ + '–' + WJ + '$2').replace(reNum, '$1' + NB).replace(reDash, NB + '$1').replace(reDot, '·' + NB);
+  };
+  const textNodes = root => {
+    const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => { for (let p = n.parentNode; p && p !== root.parentNode; p = p.parentNode) if (p.nodeType === 1 && SKIP.test(p.nodeName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }
+    });
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  };
+
+  const BLOCKS = 'p, li, h1, h2, h3, h4, summary, .answer, figcaption, blockquote, dd, small, label, button, a.btn, .faq-tab';
+  const isWS = c => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+  const original = new Map();
+  const units = el => {
+    const out = [];
+    for (const n of textNodes(el)) {
+      const v = n.nodeValue; let i = 0;
+      while (i < v.length) {
+        while (i < v.length && isWS(v[i])) i++;
+        if (i >= v.length) break;
+        let j = i; while (j < v.length && !isWS(v[j])) j++;
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, j);
+        const rs = [...r.getClientRects()].filter(x => x.width > 0);
+        if (rs.length) out.push({ n, i, j, t: v.slice(i, j), top: rs[0].top, bottom: rs[0].bottom, word: /[\p{L}\p{N}]/u.test(v.slice(i, j)) });
+        i = j;
+      }
+    }
+    return out;
+  };
+  const lines = us => {
+    const ls = []; let cur = null;
+    for (const u of us) {
+      const c = (u.top + u.bottom) / 2;
+      if (!cur || c > cur.bottom || c < cur.top) { cur = { top: u.top, bottom: u.bottom, us: [] }; ls.push(cur); }
+      else { cur.top = Math.min(cur.top, u.top); cur.bottom = Math.max(cur.bottom, u.bottom); }
+      cur.us.push(u);
+    }
+    return ls;
+  };
+  const wordsIn = l => l.us.reduce((s, u) => s + u.t.split(/\u00a0/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, 0);
+  const lonely = ls => ls.length < 2 ? 0 : ls.filter(l => wordsIn(l) === 1).length;
+  const gapBetween = (a, b) => {
+    if (a.n === b.n) { for (let k = a.j; k < b.i; k++) if (isWS(a.n.nodeValue[k])) return [a.n, k]; return null; }
+    if (a.j < a.n.nodeValue.length && isWS(a.n.nodeValue[a.j])) return [a.n, a.j];
+    if (b.i > 0 && isWS(b.n.nodeValue[b.i - 1])) return [b.n, b.i - 1];
+    return null;
+  };
+  const glue = ([n, k]) => { if (!original.has(n)) original.set(n, n.nodeValue); const v = n.nodeValue; n.nodeValue = v.slice(0, k) + NB + v.slice(k + 1); return () => { n.nodeValue = v; }; };
+  const boxOf = el => { let b = el; while (b && b !== document.body && getComputedStyle(b).display === 'inline') b = b.parentElement; return b; };
+  const docW = () => document.documentElement.scrollWidth;
+  const overflows = (el, w0, d0) => { const b = boxOf(el); return !!b && (b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().width > w0 + 0.5 || docW() > d0); };
+  const settle = el => {
+    const start = lonely(lines(units(el)));
+    if (!start) return;
+    const undos = [];
+    for (let guard = 0; guard < 8; guard++) {
+      const ls = lines(units(el)), before = lonely(ls);
+      if (!before) break;
+      const li = ls.findIndex(l => wordsIn(l) === 1);
+      const L = ls[li], first = L.us[0], last = L.us[L.us.length - 1];
+      const tries = [];
+      if (li > 0) { const p = ls[li - 1].us; const g = gapBetween(p[p.length - 1], first); if (g) tries.push(g); }
+      if (li < ls.length - 1) { const g = gapBetween(last, ls[li + 1].us[0]); if (g) tries.push(g); }
+      let step = false;
+      const box = boxOf(el), w0 = box ? box.getBoundingClientRect().width : 0, d0 = docW();
+      for (const g of tries) {
+        const undo = glue(g);
+        const after = lines(units(el)), n = lonely(after), nli = after.findIndex(l => wordsIn(l) === 1);
+        if (!overflows(el, w0, d0) && (n < before || (n === before && nli >= 0 && nli < li))) { undos.push(undo); step = true; break; }
+        undo();
+      }
+      if (!step) break;
+    }
+    if (lonely(lines(units(el))) >= start) undos.reverse().forEach(u => u());
+  };
+  const CAND = BLOCKS + ', b, span, em, strong, i';
+  const isBox = el => el.matches(BLOCKS) || getComputedStyle(el).display !== 'inline';
+  const leafBlocks = root => [...(root.matches && root.matches(CAND) ? [root] : []), ...root.querySelectorAll(CAND)]
+    .filter(el => el.getClientRects().length && isBox(el) && ![...el.querySelectorAll(CAND)].some(d => d.textContent.trim() && isBox(d)) && !el.closest('.sr-only, [aria-hidden="true"], svg'));
+  const settleAll = root => leafBlocks(root).forEach(settle);
+
+  const run = root => {
+    textNodes(root).forEach(n => { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+    settleAll(root);
+  };
+  run(document.body);
+  const reflow = () => { original.forEach((v, n) => { n.nodeValue = v; }); original.clear(); settleAll(document.body); };
+  document.fonts && document.fonts.ready.then(reflow);
+  let lastW = innerWidth, rt;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(reflow, 150); });
+  let queued = new Set(), timer;
+  const flush = () => { queued.forEach(n => n.isConnected && run(n)); queued = new Set(); };
+  new MutationObserver(list => {
+    list.forEach(m => {
+      m.addedNodes.forEach(n => { if (n.nodeType === 1 && !SKIP.test(n.nodeName)) queued.add(n); });
+      if (m.type === 'attributes' && m.target.nodeType === 1) queued.add(m.target);
+    });
+    if (!queued.size) return;
+    clearTimeout(timer); timer = setTimeout(flush, 40);
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
+})();
+</script>
+<script>
+(() => {
+  const g = document.querySelector('.backdrop i'); if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  const draw = () => { raf = 0; g.style.transform = `translate3d(0, ${-(scrollY * .12 % 64)}px, 0)`; };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+})();
+</script>
+</body>
+</html>
