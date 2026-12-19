@@ -2,9 +2,34 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
+
+// .env.local (KEY=value, never committed): TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID for real test leads from localhost
+const envFile = path.join(__dirname, '.env.local');
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+}
+
+// Local stand-in for Vercel functions: /api/<name> runs api/<name>.js
+const require = createRequire(import.meta.url);
+function runFunction(name, req, res) {
+  const file = path.join(__dirname, 'api', name + '.js');
+  if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
+  let raw = '';
+  req.on('data', c => { raw += c; if (raw.length > 1e6) req.destroy(); });
+  req.on('end', async () => {
+    try { req.body = raw ? JSON.parse(raw) : {}; } catch { req.body = raw; }
+    res.status = code => { res.statusCode = code; return res; };
+    res.json = obj => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); return res; };
+    try { await require(file)(req, res); } catch (e) { console.error(e); if (!res.writableEnded) res.status(500).json({ ok: false, error: 'crashed' }); }
+  });
+}
 
 const MIME = {
   '.html': 'text/html',
@@ -31,6 +56,9 @@ const MIME = {
 
 http.createServer((req, res) => {
   let urlPath = req.url.split('?')[0];
+  const api = /^\/api\/([a-z0-9-]+)$/.exec(urlPath);
+  if (api) { runFunction(api[1], req, res); return; }
+  if (/\/\./.test(urlPath) || urlPath.includes('..')) { res.writeHead(404).end('Not found'); return; } // never serve .env.local
   if (urlPath === '/') urlPath = '/index.html';
   const filePath = path.join(__dirname, urlPath);
   const ext = path.extname(filePath).toLowerCase();

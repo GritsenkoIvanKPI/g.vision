@@ -11,6 +11,7 @@
 !/serve.mjs
 !/vercel.json
 !/assets/
+!/api/
 
 .DS_Store
 # earlier hero versions, not used by the page

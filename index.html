@@ -1487,6 +1487,11 @@
     background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
     background-size: 64px 64px; background-position: center top;
     -webkit-mask-image: radial-gradient(120% 90% at 50% 100%, #000 20%, rgba(0,0,0,.35) 60%, transparent 90%); mask-image: radial-gradient(120% 90% at 50% 100%, #000 20%, rgba(0,0,0,.35) 60%, transparent 90%); }
+  .form-error { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #ff9db0; }
+  .form-error a { color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .form-error a:hover { text-decoration-thickness: 2px; } .form-error a:active { opacity: .7; }
+  .form-error a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+  .cta-card .form-error { margin-top: 14px; color: #a80028; }
 </style>
 <style id="base-reset">
 /* base reset (replaces the Tailwind CDN, which only supplied this) */
@@ -1685,7 +1690,7 @@ img,video{max-width:100%;height:auto}
     <div class="cta-grid">
       <div>
         <p class="cta-sub">Зателефонуємо за 10 хвилин. Не сподобається, нічого не винні.</p>
-        <form class="pill-form" data-lead="cta" novalidate>
+        <form class="pill-form" data-lead="cta" novalidate><span class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
           <label class="sr-only" for="cta-phone">Ваш номер телефону</label>
           <input id="cta-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
           <button class="btn btn--white btn--sm" type="submit">Отримати перший екран</button>
@@ -1920,7 +1925,7 @@ img,video{max-width:100%;height:auto}
         <p class="wm-eyebrow">Вітаємо! Ваш бонус</p>
         <strong class="display wm-prize" data-prize>—</strong>
         <p class="wm-text">Залиште номер, і ми закріпимо бонус за вами.</p>
-        <form class="wm-form" data-claim-form novalidate>
+        <form class="wm-form" data-claim-form novalidate><span class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
           <label class="sr-only" for="w-phone">Ваш номер телефону</label>
           <input id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone>
           <button class="btn wm-btn" type="submit">Забрати бонус <svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></button>
@@ -2153,7 +2158,7 @@ img,video{max-width:100%;height:auto}
     </div>
 
     <div class="contact-form reveal d1">
-      <form class="quiz" data-quiz novalidate>
+      <form class="quiz" data-quiz novalidate><span class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
         <div class="quiz-step is-active" data-step="phone">
           <p class="quiz-badge"><svg aria-hidden="true"><use href="#i-clock"/></svg>Зателефонуємо протягом 10 хвилин</p>
           <div class="field"><label for="c-phone">Ваш номер телефону</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required data-phone></div>
@@ -2216,18 +2221,24 @@ img,video{max-width:100%;height:auto}
 <script>
   /* ---------- Config ---------- */
   const CONFIG = {
-    // TODO: вставити endpoint для заявок (Make/Zapier webhook, Formspree, Telegram-бот). Порожньо = лише console.
-    leadEndpoint: '',
+    leadEndpoint: '/api/lead', // api/lead.js → Telegram
     bonusMinutes: 30, // time to claim the bonus after the spin
   };
 
   async function sendLead(data) {
-    const payload = { ...data, page: location.href, ts: new Date().toISOString() };
-    if (!CONFIG.leadEndpoint) { console.info('[G.Vision lead]', payload); return true; }
+    const payload = { ...data, page: location.href };
     try {
       const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      return r.ok;
-    } catch (e) { return false; }
+      const out = await r.json();
+      return r.ok && out.ok ? out : null; // "thank you" only after Telegram confirmed the delivery
+    } catch (e) { return null; }
+  }
+
+  /* delivery failed: keep the number in the field, offer a retry and a direct chat */
+  function leadError(after, failed) {
+    const old = after.nextElementSibling;
+    if (old && old.matches('.form-error')) old.remove();
+    if (failed) after.insertAdjacentHTML('afterend', '<p class="form-error" role="alert">Не вдалося надіслати. Спробуйте ще раз або <a href="https://t.me/gvision_agency" target="_blank" rel="noopener">напишіть у Telegram</a>.</p>');
   }
 
   /* phone: 9-15 digits, any common separators */
@@ -2368,7 +2379,7 @@ img,video{max-width:100%;height:auto}
     const steps = Object.fromEntries([...form.querySelectorAll('.quiz-step')].map(el => [el.dataset.step, el]));
     const questions = ['type', 'business', 'when'];
     const head = form.querySelector('.quiz-head'), bar = form.querySelector('.quiz-bar i'), count = form.querySelector('.quiz-count');
-    const lead = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), phone: '', answers: {}, sent: false, done: false };
+    const lead = { msg: 0, phone: '', answers: {}, sent: false, done: false };
     let preset = null, queue = [];
 
     const show = key => {
@@ -2387,7 +2398,7 @@ img,video{max-width:100%;height:auto}
     const sendAnswers = () => {
       if (lead.done || !lead.sent || !Object.keys(lead.answers).length) return;
       lead.done = true;
-      sendLead({ source: 'contact', stage: 'quiz', lead_id: lead.id, phone: lead.phone, answers: lead.answers });
+      sendLead({ source: 'contact', stage: 'quiz', reply_to: lead.msg, phone: lead.phone, answers: lead.answers });
     };
 
     const next = () => {
@@ -2408,12 +2419,13 @@ img,video{max-width:100%;height:auto}
       const btn = steps.phone.querySelector('[type=submit]');
       btn.disabled = true;
       lead.phone = form.elements.phone.value.trim();
-      const data = { source: 'contact', stage: 'phone', lead_id: lead.id, phone: lead.phone };
+      const data = { source: 'contact', stage: 'phone', phone: lead.phone, website: form.elements.website.value };
       if (preset) { data.type = preset.label; lead.answers.type = preset.label; }
       const ok = await sendLead(data);
       btn.disabled = false;
-      if (!ok) { alert('Не вдалося надіслати. Напишіть нам у Telegram, будь ласка.'); return; }
-      lead.sent = true;
+      leadError(btn, !ok);
+      if (!ok) return;
+      lead.sent = true; lead.msg = ok.id;
       queue = questions.filter(q => !(q === 'type' && preset));
       if (preset) delete lead.answers.type; // already sent with the phone
       next();
@@ -2445,8 +2457,8 @@ img,video{max-width:100%;height:auto}
       data.source = form.dataset.lead;
       const ok = await sendLead(data);
       btn.disabled = false;
+      leadError(form, !ok);
       if (ok) form.closest('[data-lead-wrap]').classList.add('is-sent');
-      else alert('Не вдалося надіслати. Напишіть нам у Telegram, будь ласка.');
     });
   });
 
@@ -2649,9 +2661,10 @@ img,video{max-width:100%;height:auto}
       const btn = form.querySelector('[type=submit]');
       btn.disabled = true;
       const data = Object.fromEntries(new FormData(form));
-      const ok = await sendLead({ ...data, source: 'wheel', bonus: state.prize, spunAt: new Date(state.ts).toISOString() });
+      const ok = await sendLead({ ...data, source: 'wheel', bonus: state.prize });
       btn.disabled = false;
-      if (!ok) { alert('Не вдалося надіслати. Напишіть нам у Telegram, будь ласка.'); return; }
+      leadError(form, !ok);
+      if (!ok) return;
       state.claimed = true; save(state); render(state);
     });
   })();
