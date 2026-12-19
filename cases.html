@@ -12,7 +12,6 @@
 <meta name="author" content="G.Vision">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1d1c1f">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="G.Vision">
 <meta property="og:locale" content="uk_UA">
@@ -24,13 +23,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Кейси G.Vision: сайти для бізнесу">
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="18 сайтів, за які нам платять — кейси G.Vision">
 <meta name="twitter:description" content="Лендинги, сайти компаній та інтернет-магазини для бізнесу в Україні, Європі та США.">
 <meta name="twitter:image" content="https://gvision.agency/assets/og/og-cases.jpg">
 <meta name="twitter:image:alt" content="Кейси G.Vision: сайти для бізнесу">
-<!-- Icons -->
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -174,9 +171,9 @@
 <link rel="preload" href="assets/fonts/Actay-Regular-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ActayWide-Bold-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular-sub.woff2") format("woff2"), url("assets/fonts/Actay-Regular.otf") format("opentype"); font-weight: 100 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/Actay-Regular-sub.woff2") format("woff2"); font-weight: 100 500; font-style: normal; font-display: swap; }
   i, em { font-style: normal; }
-  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold-sub.woff2") format("woff2"), url("assets/fonts/ActayWide-Bold.otf") format("opentype"); font-weight: 600 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Actay"; src: url("assets/fonts/ActayWide-Bold-sub.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
   :root {
     --bg: #1d1c1f;
     --black: #000;
@@ -197,7 +194,6 @@
     --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
     --s6: 64px; --s7: 96px; --s8: 128px; --s9: 160px;
 
-    /* vertical rhythm: section padding, heading-to-content, block-to-block */
     --sec: 80px; --head: 28px; --block: 40px;
     --gutter: 24px;
     --header-h: 72px;
@@ -217,7 +213,6 @@
   @media (min-width: 1440px) { :root { --sec: 160px; } }
   @media (min-width: 480px) and (max-width: 767px) { :root { --gutter: 32px; } }
   @media (min-width: 1024px) { :root { --gutter: clamp(64px, 6.25vw, 96px); } }
-  /* very wide screens: content stops at 1680px */
   @media (min-width: 1872px) { :root { --gutter: calc((100vw - 1680px) / 2); } }
 
   html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 32px; }
@@ -226,14 +221,12 @@
   img { display: block; max-width: 100%; }
   ::selection { background: var(--accent); color: var(--on-accent); }
 
-  /* Grain */
   .grain { position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px; }
 
   .wrap { padding-inline: var(--gutter); }
   .band-bg { background: var(--bg); }
   .band-black { background: var(--black); }
 
-  /* ---------- Typography ---------- */
   .display {
     font-family: var(--f-display); font-weight: 700;
     color: var(--heading); line-height: 1.1; letter-spacing: -0.02em; margin: 0;
@@ -248,7 +241,6 @@
   .muted { color: var(--mute-2); }
   .soft { color: rgba(255,255,255,.8); }
 
-  /* ---------- Buttons ---------- */
   .btn {
     position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     height: 56px; padding: 0 26px; border-radius: var(--pill); font-size: 19px; line-height: 1; letter-spacing: -0.01em;
@@ -256,7 +248,6 @@
     transition: transform .5s var(--spring);
     text-decoration: none;
   }
-  /* bold button labels */
   .btn { font-weight: 700; letter-spacing: -0.02em; }
   @media (max-width: 379px) { .mobile-menu .btn { font-size: 16px; padding-inline: 18px; } }
   @media (min-width: 1200px) and (max-width: 1679px) { .price-card .btn { font-size: clamp(14px, 1.05vw, 16px); padding-inline: 14px; } }
@@ -300,7 +291,6 @@
   .link:active { transform: translateY(1px); }
   .link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; border-radius: 2px; }
 
-  /* ---------- Header ---------- */
   .header {
     position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
@@ -321,7 +311,6 @@
   .nav-badged sup { position: absolute; left: 100%; top: -12px; margin-left: -5px; padding: 3px 6px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 1; }
   .header-actions { display: flex; align-items: center; gap: 10px; }
   .header-actions .icon-btn:not(.burger) { display: none; }
-  /* phone in the header: number always visible, icon from 480px */
   .hphone { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 4px; border-radius: var(--pill); color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; transition: transform .5s var(--spring); }
   .hphone svg { display: none; flex: none; width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px -8px rgba(63,217,232,.45); transition: transform .6s var(--spring); }
   .hphone span { transition: transform .5s var(--spring); }
@@ -355,7 +344,6 @@
   .mobile-menu a.link { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; color: var(--white); justify-self: start; }
   .mobile-menu .row { display: flex; gap: 10px; margin-top: var(--s2); flex-wrap: wrap; }
 
-  /* ---------- Hero ---------- */
   .hero { position: relative; overflow: hidden; }
   .hero-frame { padding: var(--frame); background: var(--black); }
   .hero-card {
@@ -365,7 +353,6 @@
   }
   .hero-media { position: absolute; inset: 0; z-index: -2; }
   .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 0; }
-  /* legibility scrim: top-left for the headline, bottom for prices and buttons */
   .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.84) 30%, rgba(12,12,13,0) 52%), linear-gradient(to bottom, rgba(14,14,15,.74) 0, rgba(14,14,15,.7) 40%, rgba(14,14,15,0) 56%); }
   .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; line-height: 1.3; color: var(--white); }
   .hero-eyebrow svg { width: 18px; height: 18px; padding: 3px; border-radius: 4px; background: var(--accent); color: var(--on-accent); }
@@ -401,7 +388,6 @@
   @media (min-width: 1280px) {
     .hero-steps { display: flex; flex: 1; max-width: 760px; justify-content: space-between; padding-bottom: 15px; }
   }
-  /* phone held sideways: keep headline, subheading and buttons on one screen */
   @media (max-height: 500px) and (orientation: landscape) {
     .hero-card { min-height: 100svh; padding-bottom: 16px; }
     .hero-copy { padding-top: 0; }
@@ -410,13 +396,11 @@
     .hero-sub { margin-top: 10px; font-size: 17px; }
     .hero-foot { gap: 12px; }
   }
-  /* portrait screens use the vertical photo */
   @media (min-width: 768px) and (orientation: portrait) {
     .hero-media img { object-position: 50% 0; }
     .hero-shade { background: linear-gradient(to top, rgba(12,12,13,.94) 0, rgba(12,12,13,.8) 22%, rgba(12,12,13,0) 44%), linear-gradient(to bottom, rgba(14,14,15,.7) 0, rgba(14,14,15,.6) 38%, rgba(14,14,15,0) 52%); }
   }
 
-  /* ---------- Trust bar ---------- */
   .trust { position: relative; border-top: 1px solid var(--line); background: var(--bg); }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); }
   .stat { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
@@ -437,13 +421,11 @@
   .marquee-track span::after { content: "/"; color: var(--accent); padding-left: var(--s5); }
   @keyframes marquee { to { transform: translateX(-50%); } }
 
-  /* ---------- Sections ---------- */
   .section { padding-block: var(--sec); }
   .section--flush { padding-top: 0; }
   .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
   .section-head p { margin: 0; }
 
-  /* ---------- Cases page ---------- */
   .page-hero { padding: calc(var(--header-h) + var(--s5)) var(--gutter) var(--head); }
   .page-hero .lead { margin: var(--s2) 0 0; max-width: 640px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s4) 0 0; }
@@ -455,7 +437,6 @@
   .filter small { margin-left: 6px; font-size: 14px; opacity: .65; }
   .case[hidden] { display: none; }
 
-  /* ---------- Cases ---------- */
   .cases { display: grid; gap: var(--block) var(--s3); }
   @media (min-width: 768px) { .cases { grid-template-columns: 1fr 1fr; gap: var(--block) var(--s3); } }
   .case { color: var(--white); text-decoration: none; display: block; }
@@ -480,7 +461,6 @@
   .case-cap { margin: 20px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
   .case-more { display: flex; justify-content: center; margin-top: var(--head); }
 
-  /* ---------- CTA card (light) ---------- */
   .cta-card {
     position: relative; overflow: hidden; background: var(--light); color: var(--bg); border-radius: var(--radius-lg);
     padding: var(--s4) var(--s3);
@@ -493,7 +473,6 @@
   .cta-card h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; letter-spacing: -0.01em; }
   .cta-card p { margin: 0; color: #4c4f54; font-size: 16px; line-height: 1.65; }
   .cta-card .cta-sub { max-width: 30em; font-size: 18px; line-height: 1.6; color: #3f4247; }
-  /* phone form: on phones a white field over a dark button, on wider screens one white pill holding both */
   .pill-form { margin-top: var(--s4); display: grid; gap: 10px; }
   .pill-form input {
     height: 56px; min-width: 0; padding: 0 22px; border: 1px solid rgba(17,17,19,.12); border-radius: var(--pill); background: #fff;
@@ -523,7 +502,6 @@
   .is-sent form { display: none; }
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- Services ---------- */
   .price-grid { display: grid; gap: var(--s2); }
   @media (min-width: 700px) { .price-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1200px) { .price-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -547,7 +525,6 @@
   .price-card--accent .btn::before { background: #2a2a2e; }
   .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 14px; font-weight: 500; line-height: 1; padding: 7px 12px; border-radius: 999px; background: var(--on-accent); color: var(--accent); white-space: nowrap;  }
 
-  /* ---------- Included ---------- */
   .inc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--head); }
   .inc-head .lead { margin: 0; }
   .inc-grid { display: grid; gap: var(--s2); }
@@ -607,7 +584,6 @@
   .inc-more li { padding: 9px 16px; border-radius: var(--pill); border: 1px solid #56555d; font-size: 16px; line-height: 1.3; color: var(--white); }
   .fine { margin: var(--s3) 0 0; font-size: 16px; color: var(--mute-2); }
 
-  /* ---------- Fields ---------- */
   .field { display: grid; gap: 8px; }
   .field label { font-size: 14px; color: var(--mute-2); }
   .field input, .field select, .field textarea {
@@ -621,7 +597,6 @@
   .field input:focus-visible, .field select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(63,217,232,.25); }
   .field input[aria-invalid="true"] { border-color: #ff6b8a; }
 
-  /* ---------- Wheel ---------- */
   .wf { position: relative; overflow: hidden; border-radius: 24px; background: var(--accent); color: var(--on-accent); }
   .wf-body { position: relative; padding: 32px 24px 8px; }
   .wf-state { display: none; }
@@ -662,7 +637,6 @@
     .wf-wheel { position: absolute; left: auto; right: 3%; top: 44px; width: 47%; max-width: 680px; margin: 0; transform: none; }
   }
 
-  /* ---------- Why ---------- */
   .why-head { display: grid; gap: var(--s5); align-items: center; }
   @media (min-width: 1024px) { .why-head { grid-template-columns: 1fr auto; } }
   .why-head .display { font-size: clamp(30px, 4vw, 54px); }
@@ -693,7 +667,6 @@
   .meaning b em { font-style: normal; color: var(--accent-2); }
   .meaning span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--mute-2); }
 
-  /* ---------- Reviews ---------- */
   #reviews { overflow-x: clip; }
   .vr { --d: min(66vw, 320px); position: relative; }
   .vr-stage { position: relative; height: var(--d); touch-action: pan-y; }
@@ -711,7 +684,6 @@
   .vr-item[data-d="3"] { transform: translateX(272%) scale(.735); }
   .vr-item[data-d="3"], .vr-item[data-d="-3"] { opacity: 0; visibility: hidden; }
   .vr-media { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--surface); }
-  /* the clips have a white corner around a circle: enlarge slightly so it never shows */
   .vr-media video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.035); }
   .vr-btn { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--on-accent); cursor: pointer; }
   .vr-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
@@ -741,7 +713,6 @@
   @media (min-width: 640px) { .vr { --d: 33vw; } }
   @media (min-width: 1024px) { .vr { --d: min(20.4vw, 400px); } }
 
-  /* ---------- FAQ ---------- */
   .faq-grid { display: grid; gap: var(--s3); }
   @media (min-width: 1024px) { .faq-grid { grid-template-columns: 1fr 1fr; } .faq-grid .display { position: sticky; top: 140px; align-self: start; } }
   .faq-side p { margin: var(--s4) 0 var(--s3); max-width: 420px; }
@@ -759,7 +730,6 @@
   .faq .answer { padding: 0 0 22px 46px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.8); max-width: 600px; }
   .faq details[open] .answer { animation: fade-up .5s var(--ease-out) both; }
 
-  /* ---------- Final CTA ---------- */
   .contact-grid { margin-top: var(--head); display: grid; gap: var(--block); }
   @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--s6); } }
   .contact-grid .lead { margin: 0; max-width: 560px; }
@@ -788,7 +758,6 @@
   .is-sent .contact-success { display: block; animation: fade-up .6s var(--ease-out) both; padding: var(--s5); border-radius: 12px; background: var(--surface); border: 1px solid rgba(63,217,232,.5); }
   .is-sent .main-form { display: none; }
 
-  /* ---------- Footer ---------- */
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
   @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
   @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
@@ -801,7 +770,6 @@
   .footer .stack { display: grid; gap: 4px; margin-bottom: var(--s3); }
   .copy { margin-top: var(--s4); font-size: 14px; color: var(--mute-2); }
 
-  /* ---------- Reveal ---------- */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); }
   .reveal.visible { opacity: 1; transform: none; }
   .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
@@ -814,7 +782,6 @@
     .wheel { transition-duration: .01s; }
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  /* ---------- Mobile polish (shared with index) ---------- */
   @media (max-width: 419px) {
     .header { gap: 8px; }
     .brand { gap: 8px; }
@@ -829,7 +796,6 @@
   @media (max-width: 639px) {
     .pill-form .btn { width: 100%; min-width: 0; padding-inline: 16px; white-space: normal; text-align: center; line-height: 1.2; }
   }
-  /* typography: balanced headings, no orphans in text */
   h1, h2, h3, h4, .display, figcaption { text-wrap: balance; }
   p, li, dd, blockquote, .answer, .lead, small, label, summary { text-wrap: pretty; }
   .nowrap { white-space: nowrap; }
@@ -839,11 +805,9 @@
   @media (max-width: 767px) { .display--xl { font-size: clamp(27px, 8.2vw, 40px); } .display--lg { font-size: clamp(26px, 7.6vw, 38px); } }
   @media (max-width: 374px) { .pill-form .btn { font-size: 15px; white-space: nowrap; } }
   @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
-  /* phones: every text button spans its container (page or card gutters stay) */
   @media (max-width: 767px) {
     .btn { width: 100%; justify-self: stretch; align-self: stretch; }
   }
-  /* Site backdrop: one fixed layer under every section (deep base, fine grid, teal horizon glow) */
   body { background: #0b0b0d; }
   .band-bg, .band-black { background: transparent; }
   .hero.band-bg, .footer.band-bg { background: var(--bg); }
@@ -860,7 +824,6 @@
   .cta-card .form-error { margin-top: 14px; color: #a80028; }
 </style>
 <style id="base-reset">
-/* base reset (replaces the Tailwind CDN, which only supplied this) */
 *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
 html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;line-height:inherit}
@@ -899,7 +862,6 @@ img,video{max-width:100%;height:auto}
 <div class="backdrop" aria-hidden="true"><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 
-<!-- SVG sprite -->
 <svg width="0" height="0" class="sr-only" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></symbol>
@@ -916,7 +878,6 @@ img,video{max-width:100%;height:auto}
   <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 8h18M3 16h18"/></symbol>
 </svg>
 
-<!-- ============ HEADER ============ -->
 <header class="header wrap" data-header>
   <a href="index.html" class="brand" aria-label="G.Vision — на головну">
     <img src="assets/logo-g-132.webp" alt="" width="40" height="40">
@@ -930,7 +891,6 @@ img,video{max-width:100%;height:auto}
     <a class="link" href="#contact">Контакти</a>
   </nav>
   <div class="header-actions">
-    <!-- TODO: замінити на реальні контакти -->
     <a class="icon-btn" href="https://t.me/gvision_agency" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg><use href="#i-tg"/></svg></a>
     <a class="icon-btn" href="https://wa.me/380000000000" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><svg><use href="#i-wa"/></svg></a>
     <a class="hphone" href="tel:+380000000000" aria-label="Подзвонити: +380 00 000 00 00"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+380 00 000 00 00</span></a>
@@ -1087,7 +1047,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal" href="https://www.ldk-partner.com.ua/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media media--cover"><!-- TODO: додати скріншот сайту --><span class="cover-name">LDK Partner</span><span class="cover-url">www.ldk-partner.com.ua</span>
+      <div class="media media--cover"><span class="cover-name">LDK Partner</span><span class="cover-url">www.ldk-partner.com.ua</span>
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">LDK Partner</p>
@@ -1095,7 +1055,7 @@ img,video{max-width:100%;height:auto}
       <span class="sr-only">(відкривається в новій вкладці)</span>
     </a>
     <a class="case reveal d1" href="https://totemdanceschool.com/" target="_blank" rel="noopener" data-cat="corp">
-      <div class="media media--cover"><!-- TODO: додати скріншот сайту --><span class="cover-name">Totem Dance</span><span class="cover-url">totemdanceschool.com</span>
+      <div class="media media--cover"><span class="cover-name">Totem Dance</span><span class="cover-url">totemdanceschool.com</span>
         <span class="case-open" aria-hidden="true"><svg width="18" height="18"><use href="#i-ne"/></svg></span>
       </div>
       <p class="case-cap">Totem Dance</p>
@@ -1124,7 +1084,6 @@ img,video{max-width:100%;height:auto}
 </section>
 </main>
 
-<!-- ============ CONTACTS / FOOTER ============ -->
 <footer class="footer band-bg">
   <div>
     <div class="stack"><h3>Маєте питання?</h3><a class="link muted-link" href="mailto:hello@gvision.agency">hello@gvision.agency</a></div>
@@ -1137,9 +1096,8 @@ img,video{max-width:100%;height:auto}
 </footer>
 
 <script>
-  /* ---------- Config ---------- */
   const CONFIG = {
-    leadEndpoint: '/api/lead', // api/lead.js → Telegram
+    leadEndpoint: '/api/lead',
     bonusHours: 72,
   };
 
@@ -1148,18 +1106,16 @@ img,video{max-width:100%;height:auto}
     try {
       const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const out = await r.json();
-      return r.ok && out.ok ? out : null; // "thank you" only after Telegram confirmed the delivery
+      return r.ok && out.ok ? out : null;
     } catch (e) { return null; }
   }
 
-  /* delivery failed: keep the number in the field, offer a retry and a direct chat */
   function leadError(after, failed) {
     const old = after.nextElementSibling;
     if (old && old.matches('.form-error')) old.remove();
     if (failed) after.insertAdjacentHTML('afterend', '<p class="form-error" role="alert">Не вдалося надіслати. Спробуйте ще раз або <a href="https://t.me/gvision_agency" target="_blank" rel="noopener">напишіть у Telegram</a>.</p>');
   }
 
-  /* phone: 9-15 digits, any common separators */
   const phoneOk = v => { const d = v.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15 && /^[+\d\s()\-]+$/.test(v.trim()); };
   document.addEventListener('input', e => {
     const el = e.target.closest && e.target.closest('[data-phone]');
@@ -1179,7 +1135,6 @@ img,video{max-width:100%;height:auto}
     return ok;
   }
 
-  /* ---------- Header ---------- */
   (() => {
     const header = document.querySelector('[data-header]');
     if (document.body.classList.contains('page-solid')) header.classList.add('is-solid');
@@ -1196,10 +1151,8 @@ img,video{max-width:100%;height:auto}
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   })();
 
-  /* ---------- Marquee duplicate ---------- */
   (() => { const t = document.querySelector('[data-marquee]'); if (t) t.innerHTML += t.innerHTML; })();
 
-  /* ---------- Reveal ---------- */
   (() => {
     const els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
@@ -1209,13 +1162,11 @@ img,video{max-width:100%;height:auto}
     els.forEach(e => io.observe(e));
   })();
 
-  /* ---------- Service CTA -> preselect type ---------- */
   document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
     const sel = document.getElementById('c-type');
     sel.value = a.dataset.type;
   }));
 
-  /* ---------- Lead forms ---------- */
   document.querySelectorAll('form[data-lead]').forEach(form => {
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -1231,7 +1182,6 @@ img,video{max-width:100%;height:auto}
     });
   });
 
-  /* ---------- Case filters ---------- */
   (() => {
     const btns = document.querySelectorAll('[data-filter]');
     btns.forEach(b => b.addEventListener('click', () => {
@@ -1243,14 +1193,12 @@ img,video{max-width:100%;height:auto}
     }));
   })();
 
-  /* ---------- Video reviews ---------- */
   (() => {
     const root = document.querySelector('[data-vr]');
     if (!root) return;
     const stage = root.querySelector('[data-vr-stage]');
     const items = [...root.querySelectorAll('[data-vr-item]')];
     const n = items.length;
-    // positions run -2..3; the item at +-3 is hidden and teleports sides when needed
     const pos = items.map((_, i) => ((i - 3 + n + 2) % n) - 2);
     let queue = 0, suppressClick = false;
 
@@ -1259,7 +1207,7 @@ img,video{max-width:100%;height:auto}
     const pauseAll = except => items.forEach(el => { const v = vid(el); if (v !== except && !v.paused) v.pause(); });
 
     function step(dir) {
-      const from = -3 * dir;                       // hidden on the exit side: move it to the entry side first
+      const from = -3 * dir;
       items.forEach((el, i) => {
         if (pos[i] === from) { pos[i] = -from; el.classList.add('is-jump'); el.dataset.d = pos[i]; }
       });
@@ -1301,7 +1249,6 @@ img,video{max-width:100%;height:auto}
     root.querySelector('[data-vr-next]').addEventListener('click', () => nav(1));
     root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'ArrowRight') nav(1); });
 
-    // swipe
     let x0 = null;
     stage.addEventListener('pointerdown', e => { x0 = e.clientX; suppressClick = false; });
     addEventListener('pointerup', e => {
@@ -1317,9 +1264,7 @@ img,video{max-width:100%;height:auto}
     paint();
   })();
 
-  /* ---------- Wheel of fortune ---------- */
   (() => {
-    // TODO: перевірити бонуси й ваги (ймовірності)
     const PRIZES = [
       { top: '−5%', sub: 'на сайт', weight: 24 },
       { top: '−7%', sub: 'на сайт', weight: 14 },
@@ -1391,7 +1336,6 @@ img,video{max-width:100%;height:auto}
       spinBtns.forEach(b => { b.disabled = true; });
       let pick = Math.random() * PRIZES.reduce((a, p) => a + p.weight, 0), idx = 0;
       while ((pick -= PRIZES[idx].weight) > 0) idx++;
-      // stays near the segment centre so the winning label is upright under the pointer
       const rot = 360 * 7 - (idx * seg + seg / 2) + (Math.random() - 0.5) * seg * 0.3;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       wheel.style.transform = `rotate(${rot}deg)`;
@@ -1420,16 +1364,14 @@ img,video{max-width:100%;height:auto}
   })();
 </script>
 <script>
-/* ---------- Typography: no hanging short words, no one-word lines ---------- */
 (() => {
   const NB = ' ', WJ = '⁠';
-  // service words that stay on the line with the NEXT word
   const SHORT = 'а|і|й|в|у|з|о|та|до|за|на|не|ні|по|чи|що|як|від|для|без|під|над|при|про|між|із|зі|об|це|ми|ви|але|або|щоб|аж|ще|бо|то';
   const reShort = new RegExp('(^|[\\s\\u00a0(«"„“—–·])(' + SHORT + ')(,?)[ \\t\\n]+', 'giu');
-  const reNum = /(\d[\d.,:+%]*)[ \t\n]+(?=[^\s\d·—–])/g;   // 3 дні, 10 хвилин
-  const reRange = /(\d)[–—](\d)/g;                          // 10–20 never splits
-  const reDash = /[ \t\n]+([—–·])/g;                        // слово — далі
-  const reDot = /·[ \t\n]+/g;                               // Telegram · WhatsApp
+  const reNum = /(\d[\d.,:+%]*)[ \t\n]+(?=[^\s\d·—–])/g;
+  const reRange = /(\d)[–—](\d)/g;
+  const reDash = /[ \t\n]+([—–·])/g;
+  const reDot = /·[ \t\n]+/g;
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|svg|SVG|TEXT|NOSCRIPT)$/;
   const fix = t => {
     let s = t;
@@ -1444,11 +1386,10 @@ img,video{max-width:100%;height:auto}
     return out;
   };
 
-  /* ---- one-word lines: measure real lines, glue the lonely word to a neighbour ---- */
   const BLOCKS = 'p, li, h1, h2, h3, h4, summary, .answer, figcaption, blockquote, dd, small, label, button, a.btn, .faq-tab';
   const isWS = c => c === ' ' || c === '\n' || c === '\t' || c === '\r';
-  const original = new Map();   // text node -> value before glueing
-  const units = el => {          // words separated by breakable whitespace, with geometry
+  const original = new Map();
+  const units = el => {
     const out = [];
     for (const n of textNodes(el)) {
       const v = n.nodeValue; let i = 0;
@@ -1476,7 +1417,6 @@ img,video{max-width:100%;height:auto}
   };
   const wordsIn = l => l.us.reduce((s, u) => s + u.t.split(/\u00a0/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, 0);
   const lonely = ls => ls.length < 2 ? 0 : ls.filter(l => wordsIn(l) === 1).length;
-  // the breakable gap between unit a and the following unit b: [node, index] of a whitespace char
   const gapBetween = (a, b) => {
     if (a.n === b.n) { for (let k = a.j; k < b.i; k++) if (isWS(a.n.nodeValue[k])) return [a.n, k]; return null; }
     if (a.j < a.n.nodeValue.length && isWS(a.n.nodeValue[a.j])) return [a.n, a.j];
@@ -1497,20 +1437,19 @@ img,video{max-width:100%;height:auto}
       const li = ls.findIndex(l => wordsIn(l) === 1);
       const L = ls[li], first = L.us[0], last = L.us[L.us.length - 1];
       const tries = [];
-      if (li > 0) { const p = ls[li - 1].us; const g = gapBetween(p[p.length - 1], first); if (g) tries.push(g); }   // pull previous word down
-      if (li < ls.length - 1) { const g = gapBetween(last, ls[li + 1].us[0]); if (g) tries.push(g); }               // pull next word up
+      if (li > 0) { const p = ls[li - 1].us; const g = gapBetween(p[p.length - 1], first); if (g) tries.push(g); }
+      if (li < ls.length - 1) { const g = gapBetween(last, ls[li + 1].us[0]); if (g) tries.push(g); }
       let step = false;
       const box = boxOf(el), w0 = box ? box.getBoundingClientRect().width : 0, d0 = docW();
       for (const g of tries) {
         const undo = glue(g);
         const after = lines(units(el)), n = lonely(after), nli = after.findIndex(l => wordsIn(l) === 1);
-        // accept when better, or equal but the problem moved up a line (cascade)
         if (!overflows(el, w0, d0) && (n < before || (n === before && nli >= 0 && nli < li))) { undos.push(undo); step = true; break; }
         undo();
       }
       if (!step) break;
     }
-    if (lonely(lines(units(el))) >= start) undos.reverse().forEach(u => u());   // no real gain: restore
+    if (lonely(lines(units(el))) >= start) undos.reverse().forEach(u => u());
   };
   const CAND = BLOCKS + ', b, span, em, strong, i';
   const isBox = el => el.matches(BLOCKS) || getComputedStyle(el).display !== 'inline';
@@ -1527,7 +1466,6 @@ img,video{max-width:100%;height:auto}
   document.fonts && document.fonts.ready.then(reflow);
   let lastW = innerWidth, rt;
   addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(reflow, 150); });
-  // content that appears later (opened accordion, switched tab, new quiz step)
   let queued = new Set(), timer;
   const flush = () => { queued.forEach(n => n.isConnected && run(n)); queued = new Set(); };
   new MutationObserver(list => {
@@ -1541,7 +1479,6 @@ img,video{max-width:100%;height:auto}
 })();
 </script>
 <script>
-/* Backdrop grid drifts slowly against the scroll for depth */
 (() => {
   const g = document.querySelector('.backdrop i'); if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let raf = 0;

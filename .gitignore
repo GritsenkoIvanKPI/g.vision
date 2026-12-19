@@ -1,6 +1,6 @@
-# Publish only the site: ignore everything, then allow what it uses
 /*
 !/.gitignore
+!/.htaccess
 !/index.html
 !/cases.html
 !/404.html
@@ -8,12 +8,7 @@
 !/robots.txt
 !/sitemap.xml
 !/site.webmanifest
-!/serve.mjs
-!/vercel.json
 !/assets/
 !/api/
-
+/api/config.php
 .DS_Store
-# earlier hero versions, not used by the page
-/assets/hero-ivan*
-/assets/hero-motion*
