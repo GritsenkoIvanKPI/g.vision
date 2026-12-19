@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://gvision.agency/</loc>
+    <loc>https://gvision-agency.com/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://gvision.agency/assets/og/og-home.jpg</image:loc></image:image>
-    <image:image><image:loc>https://gvision.agency/assets/founder.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/og-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gvision-agency.com/assets/founder.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://gvision.agency/cases.html</loc>
+    <loc>https://gvision-agency.com/cases.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://gvision.agency/assets/og/og-cases.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/og-cases.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://gvision.agency/privacy.html</loc>
+    <loc>https://gvision-agency.com/privacy.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://gvision.agency/terms.html</loc>
+    <loc>https://gvision-agency.com/terms.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
