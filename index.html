@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Розробка сайтів для бізнесу під ключ | G.Vision</title>
+<title>Розробка сайтів під ключ: перший екран безкоштовно | G.Vision</title>
 <meta name="description" content="Створюємо лендинги, сайти компаній та інтернет-магазини під ключ. За добу безкоштовно покажемо перший екран вашого сайту. Без передоплати.">
 <link rel="canonical" href="https://gvision-agency.com/">
 <link rel="alternate" hreflang="uk" href="https://gvision-agency.com/">
@@ -148,7 +148,7 @@
    "@type": "WebPage",
    "@id": "https://gvision-agency.com/#webpage",
    "url": "https://gvision-agency.com/",
-   "name": "Розробка сайтів для бізнесу під ключ | G.Vision",
+   "name": "Розробка сайтів під ключ: перший екран безкоштовно | G.Vision",
    "isPartOf": {
     "@id": "https://gvision-agency.com/#website"
    },
@@ -1482,6 +1482,73 @@ img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:midd
 img,video{max-width:100%;height:auto}
 [hidden]:where(:not([hidden=until-found])){display:none}
 </style>
+<style data-nav>
+  .nav { gap: 36px; }
+  .nav-item { display: flex; }
+  .nav-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 9px 0; border: 0; background: none; color: var(--white); font: inherit; font-size: 17px; cursor: pointer; border-radius: 6px; transition: transform .4s var(--spring); }
+  .nav-trigger:hover { color: var(--accent); }
+  .nav-trigger:active { transform: translateY(1px); }
+  .nav-trigger:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+  .nav-trigger.is-current { color: var(--accent); }
+  .nav-chev { width: 12px; height: 12px; transition: transform .45s var(--spring); }
+  .nav-trigger[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
+  .nav a[aria-current="page"] { color: var(--accent); }
+  .nav-drop {
+    position: absolute; top: calc(100% - 10px); left: 50%; z-index: 2;
+    width: min(1040px, calc(100vw - 2 * var(--gutter)));
+    display: grid; grid-template-columns: 1fr 1fr 320px; gap: var(--s3); padding: var(--s3);
+    border-radius: 22px; border: 1px solid rgba(255,255,255,.09);
+    background: linear-gradient(180deg, #232226, #1d1c1f 40%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 40px 80px -30px rgba(0,0,0,.85), 0 18px 36px -18px rgba(0,0,0,.6), 0 30px 70px -40px rgba(63,217,232,.25);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 10px); pointer-events: none;
+    transition: opacity .25s var(--ease-out), transform .5s var(--spring), visibility 0s linear .25s;
+  }
+  .nav-drop::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 22px; }
+  .nav-item.is-open .nav-drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition: opacity .25s var(--ease-out), transform .5s var(--spring), visibility 0s; }
+  .header.is-open::before { opacity: 1; }
+  .dd-label { margin: 4px 0 10px 12px; font-size: 12px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--mute-2); }
+  .nav-drop ul, .mobile-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .dd-item { position: relative; isolation: isolate; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 10px 12px; border-radius: 14px; color: var(--white); text-decoration: none; transition: transform .45s var(--spring); }
+  .dd-item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgba(255,255,255,.06); opacity: 0; transition: opacity .25s var(--ease-out); }
+  .dd-item:hover { transform: translateX(3px); }
+  .dd-item:hover::before { opacity: 1; }
+  .dd-item:active { transform: scale(.98); }
+  .dd-item:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 0; }
+  .dd-item b { display: block; font-size: 16px; font-weight: 500; line-height: 1.3; }
+  .dd-item small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--mute-2); }
+  .dd-item[aria-current="page"] b { color: var(--accent); }
+  .dd-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); border: 1px solid rgba(255,255,255,.06); color: var(--accent); transition: transform .5s var(--spring); }
+  .dd-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .dd-item:hover .dd-ic { transform: rotate(-6deg) scale(1.06); }
+  .dd-promo { display: flex; flex-direction: column; align-items: flex-start; padding: var(--s3); border-radius: 16px; border: 1px solid rgba(63,217,232,.22);
+    background: radial-gradient(120% 90% at 100% 0%, rgba(63,217,232,.22), transparent 60%), radial-gradient(90% 80% at 0% 100%, rgba(8,145,178,.2), transparent 70%), var(--surface); }
+  .dd-promo b { font-family: var(--f-display); font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; color: var(--heading); }
+  .dd-promo p { margin: 10px 0 var(--s3); font-size: 15px; line-height: 1.5; color: var(--mute-2); }
+  .nav .nav-drop a { padding-block: 0; font-size: 16px; }
+  .nav .nav-drop .dd-item { padding: 10px 12px; }
+  .nav .dd-promo .btn { padding: 12px 20px; font-size: 15px; }
+  .nav .dd-more { font-size: 14px; }
+  .dd-more { margin-top: auto; padding-top: var(--s2); font-size: 14px; color: var(--white); text-decoration: underline; text-decoration-color: rgba(63,217,232,.55); text-underline-offset: 3px; border-radius: 2px; }
+  .dd-more:hover { color: var(--accent); }
+  .dd-more:active { opacity: .7; }
+  .dd-more:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+  .mobile-menu { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; gap: var(--s4); }
+  .mm-groups { display: grid; gap: var(--s3); }
+  @media (min-width: 560px) { .mm-groups { grid-template-columns: 1fr 1fr; } }
+  .mm-groups .dd-label { margin-left: 0; }
+  .mm-link { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; color: var(--white); font-size: 17px; text-decoration: none; border-radius: 10px; transition: transform .45s var(--spring); }
+  .mm-link .dd-ic { width: 38px; height: 38px; border-radius: 10px; }
+  .mm-link .dd-ic svg { width: 18px; height: 18px; }
+  .mm-link:hover { transform: translateX(3px); }
+  .mm-link:active { opacity: .7; }
+  .mm-link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .mm-link[aria-current="page"] { color: var(--accent); }
+  .mm-main { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .mobile-menu .mm-main a.link[aria-current="page"] { color: var(--accent); }
+  .mobile-menu .row { margin-top: 0; }
+  @media (min-width: 1280px) and (max-width: 1439px) { .nav { gap: 28px; } }
+</style>
 </head>
 <body>
 
@@ -1518,9 +1585,27 @@ img,video{max-width:100%;height:auto}
     <span>G.Vision</span>
   </a>
   <nav class="nav" aria-label="Основна навігація">
-    <a class="link nav-badged" href="#cases">Кейси<sup>76+</sup></a>
-    <a class="link" href="#services">Послуги</a>
-    <a class="link" href="#bonus">Бонус</a>
+    <div class="nav-item" data-dd>
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-services" data-dd-btn>Послуги<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-drop" id="nav-services" data-dd-panel>
+        <div class="dd-col">
+          <p class="dd-label">Послуги</p>
+          <ul><li><a class="dd-item" href="/landing"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg></span><span><b>Лендинг</b><small>Одна сторінка під рекламу, від 3 днів</small></span></a></li><li><a class="dd-item" href="/corporate"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span><span><b>Сайт компанії</b><small>Кожна послуга на своїй сторінці</small></span></a></li><li><a class="dd-item" href="/shop"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/></svg></span><span><b>Інтернет-магазин</b><small>Каталог, кошик і онлайн-оплата</small></span></a></li><li><a class="dd-item" href="/redesign"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg></span><span><b>Редизайн</b><small>Новий дизайн без втрати позицій</small></span></a></li></ul>
+        </div>
+        <div class="dd-col">
+          <p class="dd-label">Сайти для</p>
+          <ul><li><a class="dd-item" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span><span><b>Клінік і салонів</b><small>Онлайн-запис, послуги, лікарі</small></span></a></li><li><a class="dd-item" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span><b>Ремонту і монтажу</b><small>Заявки на замір і розрахунок</small></span></a></li><li><a class="dd-item" href="/education"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span><b>Курсів і шкіл</b><small>Програма, реєстрація, оплата</small></span></a></li><li><a class="dd-item" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Логістики</b><small>Запит на розрахунок, кілька мов</small></span></a></li></ul>
+        </div>
+        <div class="dd-promo">
+          <b>Не знаєте, що обрати?</b>
+          <p>Порадимо формат за 10 хвилин і покажемо перший екран безкоштовно.</p>
+          <a class="btn btn--primary btn--sm" href="#contact">Отримати перший екран</a>
+          <a class="dd-more" href="/lending-chy-sait-kompanii">Лендинг чи сайт компанії?</a>
+        </div>
+      </div>
+    </div>
+    <a class="link nav-badged" href="/cases">Кейси<sup>76+</sup></a>
+    <a class="link" href="/blog">Блог</a>
     <a class="link" href="#reviews">Відгуки</a>
     <a class="link" href="#contact">Контакти</a>
   </nav>
@@ -1528,16 +1613,20 @@ img,video{max-width:100%;height:auto}
     <a class="icon-btn" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg><use href="#i-tg"/></svg></a>
     <a class="icon-btn" href="https://wa.me/380952558810" target="_blank" rel="noopener" aria-label="Написати у WhatsApp"><svg><use href="#i-wa"/></svg></a>
     <a class="hphone" href="tel:+380677384100" aria-label="Подзвонити: +380 67 738 41 00"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+380 67 738 41 00</span></a>
-    <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><svg><use href="#i-menu"/></svg></button>
+    <button class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu" data-burger><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
-<div class="mobile-menu" data-menu>
-  <a class="link" href="#cases">Кейси</a>
-  <a class="link" href="#services">Послуги</a>
-  <a class="link" href="#bonus">Бонус</a>
-  <a class="link" href="#reviews">Відгуки</a>
-  <a class="link" href="#faq">FAQ</a>
-  <a class="link" href="#contact">Контакти</a>
+<div class="mobile-menu" id="mobile-menu" data-menu>
+  <div class="mm-groups">
+    <div><p class="dd-label">Послуги</p><ul><li><a class="mm-link" href="/landing"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg></span>Лендинг</a></li><li><a class="mm-link" href="/corporate"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>Сайт компанії</a></li><li><a class="mm-link" href="/shop"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/></svg></span>Інтернет-магазин</a></li><li><a class="mm-link" href="/redesign"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg></span>Редизайн</a></li></ul></div>
+    <div><p class="dd-label">Сайти для</p><ul><li><a class="mm-link" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>Клінік і салонів</a></li><li><a class="mm-link" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>Ремонту і монтажу</a></li><li><a class="mm-link" href="/education"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>Курсів і шкіл</a></li><li><a class="mm-link" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Логістики</a></li></ul></div>
+  </div>
+  <nav class="mm-main" aria-label="Розділи сайту">
+    <a class="link" href="/cases">Кейси</a>
+    <a class="link" href="/blog">Блог</a>
+    <a class="link" href="#reviews">Відгуки</a>
+    <a class="link" href="#contact">Контакти</a>
+  </nav>
   <div class="row">
     <a class="btn btn--primary" href="#contact">Отримати перший екран</a>
     <a class="btn" href="https://t.me/website_gritsenko" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Telegram</a>
@@ -2725,6 +2814,22 @@ document.addEventListener('toggle', e => {
   let raf = 0;
   const draw = () => { raf = 0; g.style.transform = `translate3d(0, ${-(scrollY * .12 % 64)}px, 0)`; };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+})();
+</script>
+<script data-nav>
+(() => {
+  const item = document.querySelector('[data-dd]');
+  if (!item) return;
+  const btn = item.querySelector('[data-dd-btn]'), header = document.querySelector('[data-header]');
+  let t = null, hoverAt = 0;
+  const set = open => { clearTimeout(t); item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); header.classList.toggle('is-open', open); };
+  btn.addEventListener('click', () => set(Date.now() - hoverAt < 700 ? true : !item.classList.contains('is-open')));
+  item.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { if (!item.classList.contains('is-open')) hoverAt = Date.now(); set(true); } });
+  item.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => set(false), 160); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && item.classList.contains('is-open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (!item.contains(e.target)) set(false); });
+  item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) set(false); });
+  item.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
 })();
 </script>
 </body>
