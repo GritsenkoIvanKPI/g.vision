@@ -417,7 +417,18 @@ img,video{max-width:100%;height:auto}
   .mm-main { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: var(--s3); border-top: 1px solid var(--line); }
   .mobile-menu .mm-main a.link[aria-current="page"] { color: var(--accent); }
   .mobile-menu .row { margin-top: 0; }
-  @media (min-width: 1280px) and (max-width: 1439px) { .nav { gap: 28px; } }
+  @media (min-width: 1280px) and (max-width: 1439px) { .nav { gap: 26px; } }
+  .nav span[aria-current="page"], .mobile-menu span[aria-current="page"], .footer span[aria-current="page"] { color: var(--accent); cursor: default; }
+  span.link[aria-current="page"]::after { display: none; }
+  .nav-badged { margin-right: 18px; }
+  .mobile-menu span.link { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; padding-block: 8px; }
+  span.dd-item[aria-current="page"]:hover, span.mm-link[aria-current="page"]:hover { transform: none; }
+  span.dd-item[aria-current="page"]::before { opacity: 1; background: rgba(63,217,232,.07); }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 var(--s3); font-size: 15px; line-height: 1.3; color: var(--mute-2); }
+  .crumbs a { position: relative; color: var(--white); text-decoration: none; transition: opacity .3s var(--ease-out); }
+  .crumbs a:hover { opacity: .75; }
+  .crumbs a:active { opacity: .6; }
+  .crumbs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 </style>
 </head>
 <body class="page-solid">
@@ -458,6 +469,7 @@ img,video{max-width:100%;height:auto}
       </div>
     </div>
     <a class="link nav-badged" href="/cases">Кейси<sup>76+</sup></a>
+    <a class="link" href="/#bonus">Бонус</a>
     <a class="link" href="/blog">Блог</a>
     <a class="link" href="/#reviews">Відгуки</a>
     <a class="link" href="/#contact">Контакти</a>
@@ -476,6 +488,7 @@ img,video{max-width:100%;height:auto}
   </div>
   <nav class="mm-main" aria-label="Розділи сайту">
     <a class="link" href="/cases">Кейси</a>
+    <a class="link" href="/#bonus">Бонус</a>
     <a class="link" href="/blog">Блог</a>
     <a class="link" href="/#reviews">Відгуки</a>
     <a class="link" href="/#contact">Контакти</a>
@@ -488,7 +501,8 @@ img,video{max-width:100%;height:auto}
 
 <main class="legal legal--terms wrap">
   <div class="legal-head">
-    <h1 class="display legal-title">Умови використання</h1>
+    <nav class="crumbs" aria-label="Хлібні крихти"><a href="/">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Умови використання</span></nav>
+  <h1 class="display legal-title">Умови використання</h1>
     <p class="legal-date">Оновлено 19 грудня 2026 року</p>
   </div>
   <div class="legal-grid">
@@ -603,7 +617,7 @@ img,video{max-width:100%;height:auto}
   <div><h3>Послуги</h3><ul><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="/corporate">Сайт компанії</a></li><li><a class="link" href="/shop">Інтернет-магазин</a></li><li><a class="link" href="/redesign">Редизайн</a></li></ul></div>
   <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><a class="link" href="/education">Курсів і шкіл</a></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
   <div><h3>Навігація</h3><ul><li><a class="link" href="/cases">Кейси</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li><li><a class="link" href="/blog">Блог</a></li></ul></div>
-  <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms" aria-current="page">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
+  <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><span class="link" aria-current="page">Умови використання</span></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 
 <script>

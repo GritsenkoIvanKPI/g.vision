@@ -1405,7 +1405,18 @@ img,video{max-width:100%;height:auto}
   .mm-main { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: var(--s3); border-top: 1px solid var(--line); }
   .mobile-menu .mm-main a.link[aria-current="page"] { color: var(--accent); }
   .mobile-menu .row { margin-top: 0; }
-  @media (min-width: 1280px) and (max-width: 1439px) { .nav { gap: 28px; } }
+  @media (min-width: 1280px) and (max-width: 1439px) { .nav { gap: 26px; } }
+  .nav span[aria-current="page"], .mobile-menu span[aria-current="page"], .footer span[aria-current="page"] { color: var(--accent); cursor: default; }
+  span.link[aria-current="page"]::after { display: none; }
+  .nav-badged { margin-right: 18px; }
+  .mobile-menu span.link { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; padding-block: 8px; }
+  span.dd-item[aria-current="page"]:hover, span.mm-link[aria-current="page"]:hover { transform: none; }
+  span.dd-item[aria-current="page"]::before { opacity: 1; background: rgba(63,217,232,.07); }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 var(--s3); font-size: 15px; line-height: 1.3; color: var(--mute-2); }
+  .crumbs a { position: relative; color: var(--white); text-decoration: none; transition: opacity .3s var(--ease-out); }
+  .crumbs a:hover { opacity: .75; }
+  .crumbs a:active { opacity: .6; }
+  .crumbs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 </style>
 <style>
   .svc-hero { position: relative; padding: calc(var(--header-h) + var(--s4)) 0 var(--s6); overflow: hidden; }
@@ -1574,7 +1585,7 @@ img,video{max-width:100%;height:auto}
         </div>
         <div class="dd-col">
           <p class="dd-label">Сайти для</p>
-          <ul><li><a class="dd-item" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span><span><b>Клінік і салонів</b><small>Онлайн-запис, послуги, лікарі</small></span></a></li><li><a class="dd-item" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span><b>Ремонту і монтажу</b><small>Заявки на замір і розрахунок</small></span></a></li><li><a class="dd-item" href="/education" aria-current="page"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span><b>Курсів і шкіл</b><small>Програма, реєстрація, оплата</small></span></a></li><li><a class="dd-item" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Логістики</b><small>Запит на розрахунок, кілька мов</small></span></a></li></ul>
+          <ul><li><a class="dd-item" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span><span><b>Клінік і салонів</b><small>Онлайн-запис, послуги, лікарі</small></span></a></li><li><a class="dd-item" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span><b>Ремонту і монтажу</b><small>Заявки на замір і розрахунок</small></span></a></li><li><span class="dd-item" aria-current="page"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span><b>Курсів і шкіл</b><small>Програма, реєстрація, оплата</small></span></span></li><li><a class="dd-item" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Логістики</b><small>Запит на розрахунок, кілька мов</small></span></a></li></ul>
         </div>
         <div class="dd-promo">
           <b>Не знаєте, що обрати?</b>
@@ -1585,6 +1596,7 @@ img,video{max-width:100%;height:auto}
       </div>
     </div>
     <a class="link nav-badged" href="/cases">Кейси<sup>76+</sup></a>
+    <a class="link" href="/#bonus">Бонус</a>
     <a class="link" href="/blog">Блог</a>
     <a class="link" href="/#reviews">Відгуки</a>
     <a class="link" href="#contact">Контакти</a>
@@ -1599,10 +1611,11 @@ img,video{max-width:100%;height:auto}
 <div class="mobile-menu" id="mobile-menu" data-menu>
   <div class="mm-groups">
     <div><p class="dd-label">Послуги</p><ul><li><a class="mm-link" href="/landing"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg></span>Лендинг</a></li><li><a class="mm-link" href="/corporate"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>Сайт компанії</a></li><li><a class="mm-link" href="/shop"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/></svg></span>Інтернет-магазин</a></li><li><a class="mm-link" href="/redesign"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg></span>Редизайн</a></li></ul></div>
-    <div><p class="dd-label">Сайти для</p><ul><li><a class="mm-link" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>Клінік і салонів</a></li><li><a class="mm-link" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>Ремонту і монтажу</a></li><li><a class="mm-link" href="/education" aria-current="page"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>Курсів і шкіл</a></li><li><a class="mm-link" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Логістики</a></li></ul></div>
+    <div><p class="dd-label">Сайти для</p><ul><li><a class="mm-link" href="/clinic"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></span>Клінік і салонів</a></li><li><a class="mm-link" href="/repair"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>Ремонту і монтажу</a></li><li><span class="mm-link" aria-current="page"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>Курсів і шкіл</span></li><li><a class="mm-link" href="/logistics"><span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>Логістики</a></li></ul></div>
   </div>
   <nav class="mm-main" aria-label="Розділи сайту">
     <a class="link" href="/cases">Кейси</a>
+    <a class="link" href="/#bonus">Бонус</a>
     <a class="link" href="/blog">Блог</a>
     <a class="link" href="/#reviews">Відгуки</a>
     <a class="link" href="#contact">Контакти</a>
@@ -2023,7 +2036,7 @@ img,video{max-width:100%;height:auto}
     <a href="/" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
   <div><h3>Послуги</h3><ul><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="/corporate">Сайт компанії</a></li><li><a class="link" href="/shop">Інтернет-магазин</a></li><li><a class="link" href="/redesign">Редизайн</a></li></ul></div>
-  <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><a class="link" href="/education" aria-current="page">Курсів і шкіл</a></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
+  <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><span class="link" aria-current="page">Курсів і шкіл</span></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
   <div><h3>Навігація</h3><ul><li><a class="link" href="/cases">Кейси</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li><li><a class="link" href="/blog">Блог</a></li></ul></div>
   <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
