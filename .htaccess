@@ -23,9 +23,10 @@ AddType video/mp4 .mp4
   RewriteRule ^ / [R=301,L]
 
   # чисті адреси: /cases.html → /cases
-  RewriteCond %{THE_REQUEST} \s/+(cases|privacy|terms|landing|corporate|shop|redesign|clinic|repair|education|logistics)\.html[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
-  RewriteRule ^(cases|privacy|terms|landing|corporate|shop|redesign|clinic|repair|education|logistics)/$ /$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f

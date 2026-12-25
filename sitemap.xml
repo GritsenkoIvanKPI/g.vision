@@ -65,6 +65,48 @@
     <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-logistics.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://gvision-agency.com/blog</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-blog.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/lending-chy-sait-kompanii</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-lending-chy-sait-kompanii.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/tilda-chy-sait-vid-studii</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-tilda-chy-sait-vid-studii.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/pidgotovka-do-rozrobky-saitu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-pidgotovka-do-rozrobky-saitu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/vid-chogo-zalezhyt-vartist-saitu</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-vid-chogo-zalezhyt-vartist-saitu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/redyzain-saitu-cheklist</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-redyzain-saitu-cheklist.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://gvision-agency.com/cases</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
