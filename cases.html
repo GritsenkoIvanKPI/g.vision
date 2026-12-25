@@ -886,8 +886,8 @@
   .is-sent .main-form { display: none; }
 
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-  @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
+  @media (min-width: 900px) { .footer { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1199px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
   .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
@@ -931,7 +931,7 @@
   @media (max-width: 767px) { .cta-card .display--lg { font-size: clamp(24px, 7vw, 34px); } }
   @media (max-width: 767px) { .display--xl { font-size: clamp(27px, 8.2vw, 40px); } .display--lg { font-size: clamp(26px, 7.6vw, 38px); } }
   @media (max-width: 374px) { .pill-form .btn { font-size: 15px; white-space: nowrap; } }
-  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  @media (min-width: 1200px) { .footer { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.3fr; } }
   @media (max-width: 767px) {
     .btn { width: 100%; justify-self: stretch; align-self: stretch; }
   }
@@ -1349,11 +1349,12 @@ img,video{max-width:100%;height:auto}
 
 <footer class="footer band-bg">
   <div>
-    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a><a class="link muted-link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></div>
     <a href="/" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h3>Навігація</h3><ul><li><a class="link" href="/cases" aria-current="page">Кейси</a></li><li><a class="link" href="/#services">Послуги</a></li><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li></ul></div>
-  <div><h3>Соцмережі</h3><ul><li><a class="link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h3>Послуги</h3><ul><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="/corporate">Сайт компанії</a></li><li><a class="link" href="/shop">Інтернет-магазин</a></li><li><a class="link" href="/redesign">Редизайн</a></li></ul></div>
+  <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><a class="link" href="/education">Курсів і шкіл</a></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="/cases" aria-current="page">Кейси</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li></ul></div>
   <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 

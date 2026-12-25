@@ -105,6 +105,92 @@
      "item": "https://gvision-agency.com/landing"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://gvision-agency.com/landing#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Скільки коштує лендинг?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Залежить від кількості блоків, мов та інтеграцій. Назвемо суму після короткої розмови і зафіксуємо в договорі, вона не зросте. Перший екран робимо безкоштовно."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "За скільки днів буде готовий лендинг?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Перший екран покажемо за добу, весь лендинг — від 3 днів. Термін прописуємо в договорі."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Хто пише тексти для лендингу?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ми. Вивчаємо ваш бізнес і конкурентів, пишемо тексти, а ви лише погоджуєте."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Лендинг чи багатосторінковий сайт: що обрати?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Лендинг підходить, коли є одна головна послуга чи пропозиція і потрібна заявка. Якщо послуг багато і кожну шукають у Google окремо, краще сайт компанії."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чи підходить лендинг для реклами в Google та Instagram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так, це його головна задача: одна пропозиція і одна дія. Підключаємо аналітику, щоб ви бачили, скільки заявок дає реклама."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чи знайдуть лендинг у Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Базове SEO і підключення до Google входять у роботу. Лендинг добре просувається за одним напрямом. Для кількох послуг краще окремі сторінки."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Куди приходять заявки з лендингу?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "У Telegram, на пошту чи в CRM, куди вам зручно."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чи можна зробити лендинг кількома мовами?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так, наприклад українською та англійською. Ми робили сайти для клієнтів в Україні, Європі та США."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чи зможу я сам змінювати лендинг?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так, без програміста. Даємо адмінку та інструкцію."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Лендинг буде повністю мій?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Так. Домен і хостинг оформлюються на вас, усі доступи передаємо після запуску."
+     }
+    }
+   ]
   }
  ]
 }
@@ -1049,8 +1135,8 @@
   .quiz-done-icon svg { width: 24px; height: 24px; }
 
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-  @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
+  @media (min-width: 900px) { .footer { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1199px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
   .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
@@ -1127,7 +1213,7 @@
     .faq-item .answer { padding: 0 16px 18px; }
     .quiz-badge { font-size: 13px; padding-inline: 8px 12px; gap: 8px; }
   }
-  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  @media (min-width: 1200px) { .footer { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.3fr; } }
   @media (min-width: 1280px) and (max-width: 1799px) { .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
   @media (min-width: 768px) {
     .why-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-height: 0; }
@@ -1287,6 +1373,7 @@ img,video{max-width:100%;height:auto}
   .crumbs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .svc-title { margin: 0; font-size: clamp(40px, 6.6vw, 112px); line-height: 1.02; letter-spacing: -0.035em; }
   @media (min-width: 768px) { .svc-title em { display: block; } }
+  @media (max-width: 559px) { .svc-title--l1 { font-size: 9.4vw; } .svc-title--l2 { font-size: 8.2vw; } }
   .svc-row { display: grid; gap: var(--s4); margin-top: var(--s4); }
   .svc-lead { margin: 0; max-width: 33em; }
   .svc-hero .hero-steps { margin-top: var(--s3); }
@@ -1333,7 +1420,7 @@ img,video{max-width:100%;height:auto}
   .stage-text > div.is-on { opacity: 1; transform: none; transition-delay: .15s; }
   .stage-text strong { font-family: var(--f-display); font-size: 17px; line-height: 1.4; color: var(--white); }
   .stage-text span { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 15px; line-height: 1.4; color: var(--mute-2); }
-  .stage-bars { flex: none; display: grid; grid-template-columns: repeat(6, 28px); gap: 6px; }
+  .stage-bars { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 28px; gap: 6px; }
   .stage-bars i { position: relative; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255,255,255,.14); }
   .stage-bars i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
   .stage-bars i.is-done::after { transform: scaleX(1); }
@@ -1351,7 +1438,7 @@ img,video{max-width:100%;height:auto}
     .reel-cap { margin-top: var(--s5); flex-wrap: wrap; gap: 10px 16px; }
     .stage-text { order: 3; flex-basis: 100%; height: 46px; }
     .stage-text > div { flex-direction: column; gap: 2px; }
-    .stage-bars { margin-left: auto; grid-template-columns: repeat(6, 20px); }
+    .stage-bars { margin-left: auto; grid-auto-columns: 20px; }
   }
   @media (prefers-reduced-motion: reduce) { .shot, .shot img, .stage-text > div { transition: none; } .stage-bars i.is-on::after { animation: none; transform: scaleX(1); } }
 
@@ -1394,6 +1481,10 @@ img,video{max-width:100%;height:auto}
   .step--accent p { color: #0e3236; }
   .svc-fine { margin: var(--s3) 0 0; font-size: 14px; color: var(--mute-2); }
   .svc-faq .faq-side .display { font-size: clamp(32px, 4.4vw, 60px); }
+  .text-link { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(63,217,232,.55); text-underline-offset: 3px; border-radius: 2px; }
+  .text-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .text-link:active { opacity: .7; }
+  .text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
 <body class="page-solid">
@@ -1478,7 +1569,7 @@ img,video{max-width:100%;height:auto}
       </div>
     </div>
   </div>
-  <div class="reel hero-in d2" aria-hidden="true" data-stage>
+  <div class="reel hero-in d2" aria-hidden="true" data-stage data-toast="з лендингу ">
     <div class="reel-track">
       <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">nrg-solar.com</span></div><div class="shot-view"><img src="assets/cases/s/nrg-solar-800.webp" srcset="assets/cases/s/nrg-solar-800.webp 800w, assets/cases/hq/nrg-solar-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500" fetchpriority="high"></div></div>
       <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">finestra.com.es</span></div><div class="shot-view"><img src="assets/cases/s/finestra-2-800.webp" srcset="assets/cases/s/finestra-2-800.webp 800w, assets/cases/hq/finestra-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500"></div></div>
@@ -1519,27 +1610,27 @@ img,video{max-width:100%;height:auto}
     <article class="why-card reveal d2">
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.2 12h6.3l.5-1 2 4.5 2-7 1.5 3.5h5.3"/></svg></span><span class="why-num">03</span></div>
       <h3>Клініки і салони</h3>
-      <p>Послуга, лікар чи майстер, відповіді на питання і запис на прийом.</p>
+      <p>Послуга, лікар чи майстер, відповіді на питання і <a class="text-link" href="/clinic">запис на прийом</a>.</p>
     </article>
     <article class="why-card reveal">
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span><span class="why-num">04</span></div>
       <h3>Ремонт і монтаж</h3>
-      <p>Вікна, сонячні станції, ремонт квартир: приклади робіт і заявка на замір.</p>
+      <p>Вікна, сонячні станції, ремонт квартир: <a class="text-link" href="/repair">приклади робіт і заявка на замір</a>.</p>
     </article>
     <article class="why-card reveal d1">
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="why-num">05</span></div>
       <h3>Курси і навчання</h3>
-      <p>Програма, автор, відгуки і реєстрація на одній сторінці.</p>
+      <p>Програма, автор, відгуки і <a class="text-link" href="/education">реєстрація на одній сторінці</a>.</p>
     </article>
     <article class="why-card why-card--wide reveal d2">
       <div class="why-top"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span class="why-num">06</span></div>
       <h3>Логістика і B2B</h3>
-      <p>Послуги, умови роботи, географія і запит на розрахунок. Сторінка, яку не соромно надіслати партнеру.</p>
+      <p>Послуги, умови роботи, географія і <a class="text-link" href="/logistics">запит на розрахунок</a>. Сторінка, яку не соромно надіслати партнеру.</p>
     </article>
   </div>
   <div class="svc-note reveal">
     <p><b>Багато послуг або каталог товарів?</b> Тоді краще сайт компанії чи інтернет-магазин: кожну послугу шукають у Google окремо.</p>
-    <a class="btn btn--sm" href="/#services">Інші види сайтів</a>
+    <a class="btn btn--sm" href="/corporate">Сайт компанії</a>
   </div>
 </section>
 
@@ -1672,7 +1763,7 @@ img,video{max-width:100%;height:auto}
     <h2 id="cta-title" class="display display--lg display--dark">Побачте <em class="hl">свій лендинг</em> до оплати</h2>
     <div class="cta-grid">
       <div>
-        <p class="cta-sub">Зателефонуємо за 10 хвилин. Не сподобається, нічого не винні.</p>
+        <p class="cta-sub">Зателефонуємо за 10 хвилин. Не сподобається — нічого не платите.</p>
         <form class="pill-form" data-lead="cta" novalidate><span class="sr-only" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
           <input type="hidden" name="type" value="Лендинг">
           <label class="sr-only" for="cta-phone">Ваш номер телефону</label>
@@ -1716,7 +1807,7 @@ img,video{max-width:100%;height:auto}
   </div>
   <ol class="steps">
     <li class="step reveal"><div class="step-top"><span class="step-time">10 хвилин</span></div><h3>Дзвінок</h3><p>Розпитуємо про бізнес, клієнтів і конкурентів.</p></li>
-    <li class="step step--accent reveal d1"><div class="step-top"><span class="step-time">24 години</span></div><h3>Перший екран безкоштовно</h3><p>Показуємо, яким буде ваш лендинг. Не сподобається, нічого не винні.</p></li>
+    <li class="step step--accent reveal d1"><div class="step-top"><span class="step-time">24 години</span></div><h3>Перший екран безкоштовно</h3><p>Показуємо, яким буде ваш лендинг. Не сподобається — нічого не платите.</p></li>
     <li class="step reveal d2"><div class="step-top"><span class="step-time">від 3 днів</span></div><h3>Тексти, дизайн, розробка</h3><p>Робимо всі блоки, ви погоджуєте кожен етап. Правки безкоштовні.</p></li>
     <li class="step reveal d3"><div class="step-top"><span class="step-time">Запуск</span></div><h3>Сайт онлайн</h3><p>Підключаємо домен, аналітику і заявки. Віддаємо всі доступи.</p></li>
   </ol>
@@ -1799,7 +1890,7 @@ img,video{max-width:100%;height:auto}
         </details>
         <details class="faq-item">
           <summary>Лендинг чи багатосторінковий сайт: що обрати?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
-          <div class="answer">Лендинг підходить, коли є одна головна послуга чи пропозиція і потрібна заявка. Якщо послуг багато і кожну шукають у Google окремо, краще <a class="link" href="/#services">сайт компанії</a>.</div>
+          <div class="answer">Лендинг підходить, коли є одна головна послуга чи пропозиція і потрібна заявка. Якщо послуг багато і кожну шукають у Google окремо, краще <a class="text-link" href="/corporate">сайт компанії</a>.</div>
         </details>
         <details class="faq-item">
           <summary>Чи підходить лендинг для реклами в Google та Instagram?<span class="tg" aria-hidden="true"><svg><use href="#i-plus-b"/></svg></span></summary>
@@ -1892,11 +1983,12 @@ img,video{max-width:100%;height:auto}
 
 <footer class="footer band-bg">
   <div>
-    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a><a class="link muted-link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></div>
     <a href="/" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h3>Навігація</h3><ul><li><a class="link" href="/cases">Кейси</a></li><li><a class="link" href="/#services">Послуги</a></li><li><a class="link" href="/landing" aria-current="page">Лендинг</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li></ul></div>
-  <div><h3>Соцмережі</h3><ul><li><a class="link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h3>Послуги</h3><ul><li><a class="link" href="/landing" aria-current="page">Лендинг</a></li><li><a class="link" href="/corporate">Сайт компанії</a></li><li><a class="link" href="/shop">Інтернет-магазин</a></li><li><a class="link" href="/redesign">Редизайн</a></li></ul></div>
+  <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><a class="link" href="/education">Курсів і шкіл</a></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="/cases">Кейси</a></li><li><a class="link" href="/#bonus">Бонус</a></li><li><a class="link" href="/#reviews">Відгуки</a></li><li><a class="link" href="/#faq">FAQ</a></li></ul></div>
   <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 
@@ -2495,7 +2587,7 @@ document.addEventListener('toggle', e => {
     bars.forEach((el, i) => { el.classList.remove('is-on'); el.classList.toggle('is-done', i < cur); });
     void st.offsetWidth; bars[cur].classList.add(reduce ? 'is-done' : 'is-on');
     num.textContent = String(cur + 1).padStart(2, '0');
-    toastTxt.textContent = 'з лендингу ' + caps[cur].dataset.name;
+    toastTxt.textContent = (st.dataset.toast || 'з сайту ') + caps[cur].dataset.name;
     toast.classList.remove('is-pop'); void toast.offsetWidth; toast.classList.add('is-pop');
   };
   const go = i => { cur = (i + N) % N; left = DUR; paint(); run(); };

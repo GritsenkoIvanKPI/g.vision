@@ -16,6 +16,55 @@
     <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-landing.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://gvision-agency.com/corporate</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-corporate.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/shop</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-shop.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/redesign</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-redesign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/clinic</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-clinic.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/repair</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-repair.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/education</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-education.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gvision-agency.com/logistics</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-logistics.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://gvision-agency.com/cases</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>

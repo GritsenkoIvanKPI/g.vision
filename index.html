@@ -1253,8 +1253,8 @@
   .quiz-done-icon svg { width: 24px; height: 24px; }
 
   .footer { padding: var(--s5) var(--gutter) var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .footer { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-  @media (max-width: 899px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
+  @media (min-width: 900px) { .footer { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1199px) { .footer > :first-child, .footer > :last-child { grid-column: 1 / -1; } }
   .footer h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .footer ul a, .footer .muted-link { color: var(--mute-2); font-size: 17px; padding-block: 9px; }
@@ -1331,7 +1331,7 @@
     .faq-item .answer { padding: 0 16px 18px; }
     .quiz-badge { font-size: 13px; padding-inline: 8px 12px; gap: 8px; }
   }
-  @media (min-width: 900px) { .footer { grid-template-columns: 1.4fr 1fr 1fr 1.4fr; } }
+  @media (min-width: 1200px) { .footer { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.3fr; } }
   @media (min-width: 1280px) and (max-width: 1799px) { .principles ul { grid-template-columns: 1fr; gap: var(--s3); } }
   @media (min-width: 768px) {
     .why-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-height: 0; }
@@ -1729,7 +1729,7 @@ img,video{max-width:100%;height:auto}
         <div class="pa-win pa-win--front"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-nav"><span></span><i></i><i></i><i></i></div><div class="pa-tiles"><i></i><i></i><i></i></div></div>
         <div class="pa-lang"><span>UA</span><span class="on">EN</span></div>
       </div>
-      <h3><i>02</i>Сайт компанії</h3>
+      <h3><i>02</i><a class="pc-link" href="/corporate">Сайт компанії<svg width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a></h3>
       <p class="desc">Послуги, кейси, блог і кілька мов.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
@@ -1743,7 +1743,7 @@ img,video{max-width:100%;height:auto}
         <div class="pa-win"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-grid"><i></i><i class="hot"></i><i></i><i></i><i></i><i></i></div></div>
         <span class="pa-cart"><svg><use href="#i-cart"/></svg><b>2</b></span>
       </div>
-      <h3><i>03</i>Інтернет-магазин</h3>
+      <h3><i>03</i><a class="pc-link" href="/shop">Інтернет-магазин<svg width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a></h3>
       <p class="desc">Каталог, кошик і онлайн-оплата.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
@@ -1757,7 +1757,7 @@ img,video{max-width:100%;height:auto}
         <div class="pa-win pa-win--split"><div class="pa-bar"><i></i><i></i><i></i></div><div class="pa-split"><div class="pa-old"><b></b><i></i><i></i><i></i><i></i></div><div class="pa-new"><b></b><b></b><span></span></div></div></div>
         <span class="pa-handle"><svg><use href="#i-lr"/></svg></span>
       </div>
-      <h3><i>04</i>Редизайн</h3>
+      <h3><i>04</i><a class="pc-link" href="/redesign">Редизайн<svg width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a></h3>
       <p class="desc">Новий дизайн, структура і тексти для старого сайту.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
@@ -2145,11 +2145,12 @@ img,video{max-width:100%;height:auto}
 
 <footer class="footer band-bg">
   <div>
-    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a></div>
+    <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a><a class="link muted-link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></div>
     <a href="#top" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h3>Навігація</h3><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#services">Послуги</a></li><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
-  <div><h3>Соцмережі</h3><ul><li><a class="link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h3>Послуги</h3><ul><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="/corporate">Сайт компанії</a></li><li><a class="link" href="/shop">Інтернет-магазин</a></li><li><a class="link" href="/redesign">Редизайн</a></li></ul></div>
+  <div><h3>Сайти для</h3><ul><li><a class="link" href="/clinic">Клінік і салонів</a></li><li><a class="link" href="/repair">Ремонту і монтажу</a></li><li><a class="link" href="/education">Курсів і шкіл</a></li><li><a class="link" href="/logistics">Логістики</a></li></ul></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
   <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
 
