@@ -1189,13 +1189,13 @@
   .faq-more { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 15px; color: var(--mute-2); }
   @media (min-width: 1024px) { .faq-more { display: none; } }
 
-  .contact-grid { margin-top: var(--head); display: grid; gap: var(--block); }
+  .contact-grid { display: grid; gap: var(--block); }
   .contact-copy { order: 1; } .contact-form { order: 2; } .contact-grid > .direct { order: 3; margin-top: 0; }
   @media (min-width: 1024px) {
-    .contact-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: var(--s6); row-gap: var(--s3); }
-    .contact-copy { grid-area: 1 / 1; } .contact-grid > .direct { grid-area: 2 / 1; align-self: start; } .contact-form { grid-area: 1 / 2 / 3 / 3; }
+    .contact-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; align-items: center; column-gap: var(--s6); row-gap: var(--s4); }
+    .contact-copy { grid-area: 1 / 1; align-self: end; } .contact-grid > .direct { grid-area: 2 / 1; align-self: start; } .contact-form { grid-area: 1 / 2 / 3 / 3; align-self: center; }
   }
-  .contact-grid .lead { margin: 0; max-width: 560px; }
+  .contact-grid .lead { margin: var(--head) 0 0; max-width: 560px; }
   .direct { margin-top: var(--s3); display: grid; gap: 10px; max-width: 440px; }
   .direct a {
     position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
@@ -2070,10 +2070,9 @@ img,video{max-width:100%;height:auto}
 </section>
 
 <section id="contact" class="section band-bg wrap">
-  <h2 class="display display--xl reveal">Перший екран<br><em class="hl">вже сьогодні</em></h2>
-
   <div class="contact-grid">
     <div class="contact-copy">
+      <h2 class="display display--xl reveal">Перший екран<br><em class="hl">вже сьогодні</em></h2>
       <p class="lead reveal">Зателефонуємо за 10 хвилин і безкоштовно зробимо перший екран.</p>
     </div>
     <div class="direct reveal d1">
