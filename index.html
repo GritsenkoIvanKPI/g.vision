@@ -1174,7 +1174,7 @@
     font-family: var(--f-display); font-weight: 600; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; letter-spacing: -0.015em; color: var(--white);
   }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  .faq-item summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 18px; }
   .faq-item:not([open]):hover { transform: translateY(-2px); }
   .faq-item:active { transform: scale(.995); }
   .faq-item .tg { flex: none; margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); color: var(--white); transition: transform .6s var(--spring); }
@@ -2581,13 +2581,13 @@ img,video{max-width:100%;height:auto}
       if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
     });
   });
-  document.querySelectorAll('.faq-panel').forEach(panel => {
-    panel.addEventListener('toggle', e => {
-      if (!e.target.open) return;
-      panel.querySelectorAll('.faq-item[open]').forEach(d => { if (d !== e.target) d.open = false; });
-    }, true);
-  });
 })();
+
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.open || !d.classList || !d.classList.contains('faq-item')) return;
+  document.querySelectorAll('.faq-item[open]').forEach(x => { if (x !== d) x.open = false; });
+}, true);
 </script>
 <script>
 (() => {
