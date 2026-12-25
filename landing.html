@@ -341,10 +341,10 @@
     .hero-media { left: 18%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
     .hero-media img { object-position: 0 40%; }
   }
-  @media (min-width: 1680px) { .hero-ctas { flex-wrap: nowrap; } }
-  @media (min-width: 1860px) {
-    .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s6); }
-    .hero-steps { order: 0; flex: 0 1 auto; flex-wrap: nowrap; justify-content: flex-start; gap: var(--s4); padding-bottom: 15px; }
+  @media (min-width: 1680px) {
+    .hero-ctas { flex-wrap: nowrap; }
+    .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s5); }
+    .hero-steps { order: 0; flex: 1; flex-wrap: nowrap; max-width: 760px; justify-content: space-between; gap: var(--s3); padding-bottom: 15px; }
     .hero-steps li { gap: 12px; font-size: 16px; }
     .hero-steps svg { width: 24px; height: 24px; padding: 5px; }
   }
