@@ -683,6 +683,14 @@
   .price-card h3 i { font-style: normal; font-size: 14px; color: var(--accent); }
   .price-card .desc { margin-top: 10px; margin-bottom: 0; font-size: 16px; line-height: 1.55; color: #c9cbd1; }
   .pc-term { margin-top: auto; padding-top: 22px; }
+  .pc-link { display: inline-flex; align-items: center; gap: 8px; color: inherit; border-radius: 4px; transition: color .3s var(--ease-out); }
+  .pc-link svg { width: 16px; height: 16px; color: var(--accent); transition: transform .45s var(--spring); }
+  .pc-link:hover { color: var(--accent); }
+  .pc-link:hover svg { transform: translate(3px,-3px); }
+  .pc-link:active svg { transform: translate(1px,-1px) scale(.92); }
+  .pc-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .price-card--accent .pc-link svg { color: currentColor; }
+  .price-card--accent .pc-link:hover { color: inherit; opacity: .72; }
   .pc-term-label { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute-2); }
   .pc-term-label svg { width: 15px; height: 15px; }
   .pc-term-value { display: block; margin-top: 6px; font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
@@ -1692,7 +1700,7 @@ img,video{max-width:100%;height:auto}
         <div class="pa-toast pa-toast--ghost"></div>
         <div class="pa-toast"><span class="pa-tick"><svg><use href="#i-check"/></svg></span><span class="pa-tt"><strong>Нова заявка</strong><small>з сайту</small></span></div>
       </div>
-      <h3><i>01</i>Лендинг</h3>
+      <h3><i>01</i><a class="pc-link" href="/landing">Лендинг<svg width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a></h3>
       <p class="desc">Одна сторінка, що перетворює відвідувачів на заявки.</p>
       <div class="pc-term">
         <span class="pc-term-label"><svg><use href="#i-clock"/></svg>Термін</span>
@@ -2127,7 +2135,7 @@ img,video{max-width:100%;height:auto}
     <div class="stack"><h3>Хочете поговорити?</h3><a class="link muted-link" href="https://t.me/website_gritsenko" target="_blank" rel="noopener" aria-label="Telegram @website_gritsenko">@website_gritsenko</a></div>
     <a href="#top" class="brand" aria-label="G.Vision — на головну"><img src="assets/logo-g-132.webp" alt="" width="40" height="40"><span>G.Vision</span></a>
   </div>
-  <div><h3>Навігація</h3><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#services">Послуги</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Навігація</h3><ul><li><a class="link" href="#cases">Кейси</a></li><li><a class="link" href="#services">Послуги</a></li><li><a class="link" href="/landing">Лендинг</a></li><li><a class="link" href="#bonus">Бонус</a></li><li><a class="link" href="#reviews">Відгуки</a></li><li><a class="link" href="#faq">FAQ</a></li></ul></div>
   <div><h3>Соцмережі</h3><ul><li><a class="link" href="https://www.instagram.com/gritsenko.design" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   <div><h3>Юридичне</h3><ul><li><a class="link" href="/privacy">Політика конфіденційності</a></li><li><a class="link" href="/terms">Умови використання</a></li></ul><p class="copy">© 2026 G.Vision. Усі права захищені.</p></div>
 </footer>
