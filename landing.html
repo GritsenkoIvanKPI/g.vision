@@ -109,7 +109,7 @@
  ]
 }
 </script>
-<link rel="preload" as="image" href="assets/cases/s/nrg-solar-800.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/cases/s/nrg-solar-800.webp" imagesrcset="assets/cases/s/nrg-solar-800.webp 800w, assets/cases/hq/nrg-solar-1760.webp 1760w" imagesizes="(min-width: 768px) 58vw, 92vw" fetchpriority="high">
 <link rel="preload" href="assets/fonts/Actay-Regular-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ActayWide-Bold-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1303,7 +1303,7 @@ img,video{max-width:100%;height:auto}
   .shot { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: #111113; border: 1px solid rgba(255,255,255,.12);
     box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 50px 90px -46px rgba(0,0,0,.95), 0 22px 44px -28px rgba(8,145,178,.4);
     transform: translateX(calc(var(--p, 0) * 80%)) scale(calc(1 - var(--a, 0) * .14)); opacity: 0;
-    transition: transform 1.1s var(--spring), opacity .7s var(--ease-out); will-change: transform, opacity; }
+    transition: transform 1.1s var(--spring), opacity .7s var(--ease-out); backface-visibility: hidden; }
   .shot[data-vis="0"] { opacity: 1; z-index: 3; }
   .shot[data-vis="1"] { opacity: .38; z-index: 2; }
   .shot[data-vis="2"] { opacity: 0; z-index: 1; }
@@ -1314,8 +1314,7 @@ img,video{max-width:100%;height:auto}
   .shot-url { margin: 0 auto; padding: 4px 16px; border-radius: var(--pill); background: #131316; border: 1px solid #2e2d33; font-size: 12px; line-height: 1.3; color: var(--mute-2); }
   .shot-url::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #3ddc84; vertical-align: 1px; }
   .shot-view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
-  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.001); transition: transform 6s linear; }
-  .shot[data-vis="0"] img { transform: scale(1.05); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
   .svc-toast { position: absolute; right: -9%; top: 60%; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px;
     background: #f4f4f2; color: var(--on-accent); box-shadow: 0 24px 40px -18px rgba(0,0,0,.85), 0 3px 8px -3px rgba(0,0,0,.4); }
@@ -1481,12 +1480,12 @@ img,video{max-width:100%;height:auto}
   </div>
   <div class="reel hero-in d2" aria-hidden="true" data-stage>
     <div class="reel-track">
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">nrg-solar.com</span></div><div class="shot-view"><img src="assets/cases/s/nrg-solar-800.webp" alt="" width="800" height="500" fetchpriority="high"></div></div>
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">finestra.com.es</span></div><div class="shot-view"><img src="assets/cases/s/finestra-2-800.webp" alt="" width="800" height="500"></div></div>
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">canicotoilettage.com</span></div><div class="shot-view"><img src="assets/cases/s/canicotoilettage-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">kirenaskinstudio.com</span></div><div class="shot-view"><img src="assets/cases/s/kirenaskinstudio-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">projectdeliverylab.com</span></div><div class="shot-view"><img src="assets/cases/s/projectdeliverylab-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
-      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">ecopfo.net.ua</span></div><div class="shot-view"><img src="assets/cases/s/ecopfo-800.webp" alt="" width="800" height="500"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">nrg-solar.com</span></div><div class="shot-view"><img src="assets/cases/s/nrg-solar-800.webp" srcset="assets/cases/s/nrg-solar-800.webp 800w, assets/cases/hq/nrg-solar-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500" fetchpriority="high"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">finestra.com.es</span></div><div class="shot-view"><img src="assets/cases/s/finestra-2-800.webp" srcset="assets/cases/s/finestra-2-800.webp 800w, assets/cases/hq/finestra-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">canicotoilettage.com</span></div><div class="shot-view"><img src="assets/cases/s/canicotoilettage-800.webp" srcset="assets/cases/s/canicotoilettage-800.webp 800w, assets/cases/hq/canicotoilettage-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">kirenaskinstudio.com</span></div><div class="shot-view"><img src="assets/cases/s/kirenaskinstudio-800.webp" srcset="assets/cases/s/kirenaskinstudio-800.webp 800w, assets/cases/hq/kirenaskinstudio-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">projectdeliverylab.com</span></div><div class="shot-view"><img src="assets/cases/s/projectdeliverylab-800.webp" srcset="assets/cases/s/projectdeliverylab-800.webp 800w, assets/cases/hq/projectdeliverylab-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-vis="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">ecopfo.net.ua</span></div><div class="shot-view"><img src="assets/cases/s/ecopfo-800.webp" srcset="assets/cases/s/ecopfo-800.webp 800w, assets/cases/hq/ecopfo-1760.webp 1760w" sizes="(min-width: 768px) 58vw, 92vw" alt="" width="800" height="500"></div></div>
       <div class="svc-toast"><span class="pa-tick"><svg><use href="#i-check"/></svg></span><span><b>Нова заявка</b><small data-stage-toast>з лендингу Energy Solar</small></span></div>
     </div>
     <div class="reel-cap"><span class="stage-n"><b data-stage-n>01</b> / 06</span><div class="stage-text"><div class="is-on" data-name="Energy Solar"><strong>Energy Solar</strong><span>Сонячні станції з розрахунком вартості</span></div><div data-name="Finestra"><strong>Finestra</strong><span>Вікна ПВХ в Іспанії, заявка на прорахунок</span></div><div data-name="CaniCo"><strong>CaniCo</strong><span>Грумінг-салон у Франції, запис онлайн</span></div><div data-name="Kiréna"><strong>Kiréna</strong><span>Студія догляду за шкірою в Братиславі</span></div><div data-name="Project Delivery Lab"><strong>Project Delivery Lab</strong><span>Онлайн-курс з IT Project Management</span></div><div data-name="Індекс ОПФО"><strong>Індекс ОПФО</strong><span>Інтерактивний індекс для фонду</span></div></div><div class="stage-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2503,8 +2502,6 @@ document.addEventListener('toggle', e => {
   const run = () => { clearTimeout(timer); timer = null; if (reduce || !visible || hover) return; started = Date.now(); timer = setTimeout(() => go(cur + 1), left); };
   const pause = () => { if (timer) { clearTimeout(timer); timer = null; left = Math.max(300, left - (Date.now() - started)); } st.classList.add('is-paused'); };
   const resume = () => { if (!visible || hover) return; st.classList.remove('is-paused'); run(); };
-  track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; pause(); } });
-  track.addEventListener('pointerleave', () => { if (hover) { hover = false; resume(); } });
   shots.forEach((el, i) => el.addEventListener('click', () => { if (el.dataset.vis === '1') { hover = false; go(i); } }));
   new IntersectionObserver(([en]) => { visible = en.isIntersecting && !document.hidden; visible ? resume() : pause(); }, { threshold: .2 }).observe(st);
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; visible ? resume() : pause(); });
