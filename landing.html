@@ -1280,7 +1280,7 @@ img,video{max-width:100%;height:auto}
 </style>
 <style>
   .svc-hero { position: relative; padding: calc(var(--header-h) + var(--s5)) var(--gutter) var(--s6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: center; }
-  @media (min-width: 1024px) { .svc-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--s6); padding-bottom: var(--s7); } }
+  @media (min-width: 1024px) { .svc-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); padding-bottom: var(--s7); } }
   .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 var(--s3); font-size: 15px; line-height: 1.3; color: var(--mute-2); }
   .crumbs a { position: relative; color: var(--white); text-decoration: none; transition: opacity .3s var(--ease-out); }
   .crumbs a:hover { opacity: .75; }
@@ -1293,29 +1293,68 @@ img,video{max-width:100%;height:auto}
   .svc-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s4); }
   @media (max-width: 559px) { .svc-ctas .btn { width: 100%; white-space: normal; text-align: center; height: auto; min-height: 56px; padding-block: 14px; line-height: 1.25; } }
 
-  .svc-art { position: relative; aspect-ratio: 6 / 5; max-width: 720px; width: 100%; justify-self: center; isolation: isolate; }
-  .svc-art::before { content: ""; position: absolute; inset: 8% 4% 2%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(63,217,232,.22), rgba(63,217,232,.06) 60%, transparent); filter: blur(30px); }
-  .shot { position: absolute; overflow: hidden; border-radius: 14px; background: #111113; border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 40px 80px -40px rgba(0,0,0,.9), 0 18px 36px -24px rgba(8,145,178,.35); }
-  .shot-bar { display: flex; gap: 5px; padding: 9px 12px; background: #1d1c21; border-bottom: 1px solid #2e2d33; }
+  .svc-art { position: relative; aspect-ratio: 6 / 5; max-width: 760px; width: 100%; justify-self: center; isolation: isolate; perspective: 1600px; }
+  .svc-art::before { content: ""; position: absolute; inset: 6% 2% 10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(63,217,232,.24), rgba(63,217,232,.07) 58%, transparent); filter: blur(34px); }
+  .deck { position: absolute; left: 0; top: 15%; width: 88%; aspect-ratio: 16 / 11; transform: rotateY(-7deg) rotateX(3deg); transform-origin: 0 50%; transform-style: preserve-3d; }
+  .shot { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: #111113; border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 50px 90px -46px rgba(0,0,0,.95), 0 22px 44px -28px rgba(8,145,178,.4);
+    transform-origin: 100% 0; transition: transform 1.15s var(--spring), opacity .8s var(--ease-out); will-change: transform, opacity; }
+  .shot-bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; background: #1d1c21; border-bottom: 1px solid #2e2d33; }
   .shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: #4a4950; }
   .shot-bar i:first-child { background: var(--accent); }
-  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-  .shot--back { right: 0; top: 2%; width: 72%; transform: rotate(4deg); opacity: .6; }
-  .shot--front { left: 0; bottom: 10%; width: 84%; }
-  .svc-toast { position: absolute; right: 2%; bottom: 2%; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px;
-    background: #f4f4f2; color: var(--on-accent); box-shadow: 0 24px 40px -18px rgba(0,0,0,.85), 0 3px 8px -3px rgba(0,0,0,.4); animation: svc-float 6s ease-in-out infinite alternate; }
+  .shot-url { margin: 0 auto; padding: 3px 14px; border-radius: var(--pill); background: #131316; border: 1px solid #2e2d33; font-size: 11px; line-height: 1.3; color: var(--mute-2); letter-spacing: .01em; }
+  .shot-url::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #3ddc84; vertical-align: 1px; }
+  .shot-view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.001); transition: transform 6s linear; }
+  .shot[data-pos="0"] img { transform: scale(1.06); }
+  .shot[data-pos="0"] { z-index: 4; transform: none; opacity: 1; }
+  .shot[data-pos="1"] { z-index: 3; transform: translate3d(7%, -11%, -60px) scale(.92); opacity: .62; }
+  .shot[data-pos="2"] { z-index: 2; transform: translate3d(13%, -21%, -120px) scale(.84); opacity: .32; }
+  .shot[data-pos="3"], .shot[data-pos="4"] { z-index: 1; transform: translate3d(18%, -30%, -180px) scale(.76); opacity: 0; }
+  .shot[data-pos="5"] { z-index: 5; transform: translate3d(-10%, 8%, 40px) scale(1.04); opacity: 0; }
+  .shot[data-pos="4"], .shot[data-pos="3"] { transition: transform 0s, opacity .4s; }
+  .shot[data-pos="5"] { transition: transform 1.15s var(--spring), opacity .38s var(--ease-out); }
+
+  .stage-cap { position: absolute; left: 3%; bottom: 0; z-index: 6; width: min(62%, 380px); padding: 16px 18px 14px; border-radius: 18px;
+    background: rgba(20,20,23,.82); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 50px -28px rgba(0,0,0,.95); }
+  .stage-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: var(--mute-2); }
+  .stage-meta b { color: var(--accent); font-weight: 600; }
+  .stage-text { position: relative; height: 52px; margin-top: 10px; }
+  .stage-text > div { position: absolute; inset: 0; opacity: 0; transform: translateY(8px); transition: transform .7s var(--spring), opacity .45s var(--ease-out); }
+  .stage-text > div.is-on { opacity: 1; transform: none; transition-delay: .15s; }
+  .stage-text strong { display: block; font-family: var(--f-display); font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; color: var(--white); }
+  .stage-text span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--mute-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 12px; }
+  .stage-bars i { position: relative; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255,255,255,.12); }
+  .stage-bars i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+  .stage-bars i.is-done::after { transform: scaleX(1); }
+  .stage-bars i.is-on::after { animation: stage-fill var(--stage-dur, 4.2s) linear forwards; }
+  .svc-art.is-paused .stage-bars i.is-on::after { animation-play-state: paused; }
+  @keyframes stage-fill { to { transform: scaleX(1); } }
+
+  .svc-toast { position: absolute; right: 0; top: 46%; z-index: 7; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px;
+    background: #f4f4f2; color: var(--on-accent); box-shadow: 0 24px 40px -18px rgba(0,0,0,.85), 0 3px 8px -3px rgba(0,0,0,.4); }
+  .svc-toast.is-pop { animation: toast-pop .9s var(--spring) both; }
+  @keyframes toast-pop { 0% { opacity: 0; transform: translateY(14px) scale(.9); } 100% { opacity: 1; transform: none; } }
   .svc-toast .pa-tick { width: 38px; height: 38px; border-radius: 11px; color: var(--on-accent); }
   .svc-toast .pa-tick svg { width: 20px; height: 20px; }
   .svc-toast b { display: block; font-size: 16px; font-weight: 600; line-height: 1.2; }
   .svc-toast small { display: block; font-size: 13px; line-height: 1.3; color: #6b6b70; }
-  .svc-chip { position: absolute; left: 4%; top: 4%; z-index: 3; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: var(--pill);
+  .svc-chip { position: absolute; left: 3%; top: 0; z-index: 7; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: var(--pill);
     background: rgba(17,17,19,.78); border: 1px solid rgba(255,255,255,.16); font-size: 14px; line-height: 1.2; white-space: nowrap; backdrop-filter: blur(8px);
     box-shadow: 0 16px 30px -18px rgba(0,0,0,.9); animation: svc-float 7s ease-in-out -2s infinite alternate-reverse; }
   .svc-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(63,217,232,.18); }
-  @keyframes svc-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-  @media (max-width: 479px) { .svc-toast { padding: 8px 14px 8px 8px; gap: 10px; } .svc-toast .pa-tick { width: 32px; height: 32px; } .svc-toast b { font-size: 14px; } .svc-toast small { font-size: 12px; } .svc-chip { font-size: 13px; } }
-  @media (prefers-reduced-motion: reduce) { .svc-toast, .svc-chip { animation: none; } }
+  @keyframes svc-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  @media (max-width: 767px) {
+    .svc-art { aspect-ratio: 1 / 1.14; }
+    .deck { top: 12%; width: 90%; transform: none; }
+    .stage-cap { left: 0; width: 82%; padding: 12px 14px 11px; }
+    .stage-text { height: 58px; } .stage-text strong { font-size: 16px; } .stage-text span { font-size: 12.5px; white-space: normal; }
+    .svc-toast { top: auto; bottom: 40%; padding: 8px 14px 8px 8px; gap: 10px; } .svc-toast .pa-tick { width: 32px; height: 32px; } .svc-toast b { font-size: 14px; } .svc-toast small { font-size: 12px; }
+    .svc-chip { left: 0; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-chip { animation: none; } .shot, .shot img, .stage-text > div { transition: none; } .stage-bars i.is-on::after { animation: none; transform: scaleX(1); } }
 
   .svc-note { margin-top: var(--s3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding: var(--s3); border-radius: 20px;
     border: 1px dashed #4a4950; background: rgba(38,37,42,.5); }
@@ -1436,11 +1475,18 @@ img,video{max-width:100%;height:auto}
       <a class="btn" href="#cases">Лендинги з портфоліо</a>
     </div>
   </div>
-  <div class="svc-art hero-in d2" aria-hidden="true">
-    <div class="shot shot--back"><div class="shot-bar"><i></i><i></i><i></i></div><img src="assets/cases/s/finestra-2-800.webp" alt="" width="800" height="500"></div>
-    <div class="shot shot--front"><div class="shot-bar"><i></i><i></i><i></i></div><img src="assets/cases/s/nrg-solar-800.webp" alt="" width="800" height="500" fetchpriority="high"></div>
+  <div class="svc-art hero-in d2" aria-hidden="true" data-stage>
+    <div class="deck">
+      <div class="shot" data-pos="0"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">nrg-solar.com</span></div><div class="shot-view"><img src="assets/cases/s/nrg-solar-800.webp" alt="" width="800" height="500" fetchpriority="high"></div></div>
+      <div class="shot" data-pos="1"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">finestra.com.es</span></div><div class="shot-view"><img src="assets/cases/s/finestra-2-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-pos="2"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">canicotoilettage.com</span></div><div class="shot-view"><img src="assets/cases/s/canicotoilettage-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-pos="3"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">kirenaskinstudio.com</span></div><div class="shot-view"><img src="assets/cases/s/kirenaskinstudio-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-pos="4"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">projectdeliverylab.com</span></div><div class="shot-view"><img src="assets/cases/s/projectdeliverylab-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+      <div class="shot" data-pos="5"><div class="shot-bar"><i></i><i></i><i></i><span class="shot-url">ecopfo.net.ua</span></div><div class="shot-view"><img src="assets/cases/s/ecopfo-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+    </div>
     <span class="svc-chip">Перший екран за добу</span>
-    <div class="svc-toast"><span class="pa-tick"><svg><use href="#i-check"/></svg></span><span><b>Нова заявка</b><small>з лендингу · щойно</small></span></div>
+    <div class="stage-cap"><div class="stage-meta"><span>Лендинги G.Vision</span><span><b data-stage-n>01</b> / 06</span></div><div class="stage-text"><div class="is-on" data-name="Energy Solar"><strong>Energy Solar</strong><span>Сонячні станції з розрахунком вартості</span></div><div data-name="Finestra"><strong>Finestra</strong><span>Вікна ПВХ в Іспанії, заявка на прорахунок</span></div><div data-name="CaniCo"><strong>CaniCo</strong><span>Грумінг-салон у Франції, запис онлайн</span></div><div data-name="Kiréna"><strong>Kiréna</strong><span>Студія догляду за шкірою, запис</span></div><div data-name="Project Delivery Lab"><strong>Project Delivery Lab</strong><span>Онлайн-курс з IT Project Management</span></div><div data-name="Індекс ОПФО"><strong>Індекс ОПФО</strong><span>Інтерактивний індекс для фонду</span></div></div><div class="stage-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="svc-toast"><span class="pa-tick"><svg><use href="#i-check"/></svg></span><span><b>Нова заявка</b><small data-stage-toast>з лендингу Energy Solar</small></span></div>
   </div>
 </section>
 <div class="trust trust--cards wrap band-bg" aria-label="Лендинги G.Vision у цифрах">
@@ -2424,6 +2470,36 @@ document.addEventListener('toggle', e => {
   let raf = 0;
   const draw = () => { raf = 0; g.style.transform = `translate3d(0, ${-(scrollY * .12 % 64)}px, 0)`; };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+})();
+</script>
+<script>
+(() => {
+  const st = document.querySelector('[data-stage]');
+  if (!st) return;
+  const shots = [...st.querySelectorAll('.shot')], caps = [...st.querySelectorAll('.stage-text > div')], bars = [...st.querySelectorAll('.stage-bars i')];
+  const num = st.querySelector('[data-stage-n]'), toastTxt = st.querySelector('[data-stage-toast]'), toast = st.querySelector('.svc-toast');
+  const N = shots.length, DUR = 4200;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, left = DUR, started = 0, visible = true, hover = false;
+  st.style.setProperty('--stage-dur', DUR + 'ms');
+  const paint = () => {
+    shots.forEach((el, i) => el.dataset.pos = (i - cur + N) % N);
+    caps.forEach((el, i) => el.classList.toggle('is-on', i === cur));
+    bars.forEach((el, i) => { el.classList.remove('is-on'); el.classList.toggle('is-done', i < cur); });
+    void st.offsetWidth; if (!reduce) bars[cur].classList.add('is-on'); else bars[cur].classList.add('is-done');
+    num.textContent = String(cur + 1).padStart(2, '0');
+    toastTxt.textContent = 'з лендингу ' + caps[cur].dataset.name;
+    toast.classList.remove('is-pop'); void toast.offsetWidth; toast.classList.add('is-pop');
+  };
+  const next = () => { cur = (cur + 1) % N; left = DUR; paint(); run(); };
+  const run = () => { clearTimeout(timer); if (reduce || !visible || hover) return; started = Date.now(); timer = setTimeout(next, left); };
+  const pause = () => { if (timer) { clearTimeout(timer); timer = null; left = Math.max(300, left - (Date.now() - started)); } st.classList.add('is-paused'); };
+  const resume = () => { if (!visible || hover) return; st.classList.remove('is-paused'); run(); };
+  st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; pause(); } });
+  st.addEventListener('pointerleave', () => { if (hover) { hover = false; resume(); } });
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting && !document.hidden; visible ? resume() : pause(); }, { threshold: .25 }).observe(st);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; visible ? resume() : pause(); });
+  paint(); run();
 })();
 </script>
 </body>
