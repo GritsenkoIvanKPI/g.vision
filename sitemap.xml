@@ -9,21 +9,21 @@
     <image:image><image:loc>https://gvision-agency.com/assets/founder.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://gvision-agency.com/cases.html</loc>
+    <loc>https://gvision-agency.com/cases</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://gvision-agency.com/assets/og/gvision-cases-34.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://gvision-agency.com/privacy.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://gvision-agency.com/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://gvision-agency.com/terms.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://gvision-agency.com/terms</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
